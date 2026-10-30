@@ -1,0 +1,1218 @@
+{
+  "hall": {
+    "length": 95,
+    "width": 30,
+    "height": 8.5
+  },
+  "lidar_scan": {
+    "height_m": 1.954,
+    "slice_tolerance_m": 0.08,
+    "basis": "DePHAN M360 on BS recordings (20261013\u201320261018); lidar.config position_m.z=1.954"
+  },
+  "ceiling_markers": {
+    "enabled": true,
+    "assignment": "simulation/config/bs_markers.yaml",
+    "z": 7.08,
+    "coordinate_units": "assignment.yaml legacy centimetres; divided by 100 for simulation metres",
+    "size_source": "assignment.yaml flag field (marker diameter in metres)",
+    "mounting": "Frozen world heights; explicit height_m in bs_markers.yaml overrides label policy.",
+    "label_heights_m": {
+      "dryer": 2.75,
+      "cage": 3.7
+    }
+  },
+  "dimension_basis": {
+    "width": "30 m: user supplied",
+    "length": "95 m: user-corrected warehouse length",
+    "height": "8.5 m: visual estimate",
+    "lidar_slice_m": "1.954 m from real BS Cartographer runs; geometry checks use this horizontal slice"
+  },
+  "spawn": [
+    5,
+    6.5,
+    0,
+    0,
+    0,
+    0
+  ],
+  "real_run_alignment": {
+    "reference_run": "20261015_004629_tail_10min_18m_forks_down_3cm_wb1385",
+    "warehouse_spawn_xy": [
+      5,
+      6.5
+    ],
+    "cartographer_spawn_xy": [
+      1.077619,
+      0.254129
+    ],
+    "rotation_deg": 153,
+    "display_policy": "Warehouse overlays clip trajectory to x\u2208[0,length], y\u2208[0,width]; rigid SLAM paths may leave the hall in raw alignment.",
+    "coverage_note": "Real BS lidar maps cover roughly the first ~50 m of the 95 m hall; the east end is often incomplete in single passes."
+  },
+  "north_entrances": {
+    "left": [
+      6.0,
+      12.0
+    ],
+    "right": null,
+    "clear_corridor_y": [
+      26,
+      30
+    ],
+    "basis": "Left north-wall door at X=[6, 12] on Y=30. Second entrance is on the east wall."
+  },
+  "east_entrance": {
+    "y": [
+      22.0,
+      28.0
+    ],
+    "basis": "East door at Y=[22, 28] on X=95 (6 m wide)."
+  },
+  "empty_apron": {
+    "bounds": [
+      0,
+      4.5,
+      11,
+      30
+    ],
+    "note": "Mostly empty, excluding the restroom, small NW booth and fixed warehouse objects."
+  },
+  "work_annex": {
+    "booths": [
+      {
+        "bounds": [
+          0.0,
+          27.0,
+          6.0,
+          30.0
+        ],
+        "height": 3.0,
+        "door_y": 27.0
+      }
+    ],
+    "basis": "Only one small booth at ((0,30),(6,27)); the former large work-annex zone was removed."
+  },
+  "north_wall_rolls": {
+    "y": 29.45,
+    "x_start": 13.0,
+    "x_end": 90.0,
+    "pitch": 2.8,
+    "radius": 0.55,
+    "length": 1.15,
+    "skip_ranges": [
+      [
+        6.0,
+        12.0
+      ],
+      [
+        32,
+        37
+      ],
+      [
+        66,
+        75
+      ]
+    ],
+    "basis": "Simplified paper spools along the north wall (cheap cylinders, no mesh)."
+  },
+  "measured": {
+    "oven_pen_corridor_m": 3.3,
+    "beam_pitch_m": 6.0,
+    "pallet": {
+      "width": 1.25,
+      "height": 1.4,
+      "depth": 1.05
+    },
+    "oven": {
+      "width": 1.63,
+      "height": 2.75,
+      "depth": 8.0
+    }
+  },
+  "chambers": {
+    "start_x": 36,
+    "count": 12,
+    "pitch": 1.63,
+    "depth": 8.0,
+    "height": 2.75,
+    "door_width": 1.45,
+    "open_indices": [
+      0,
+      3,
+      7,
+      10
+    ]
+  },
+  "warming_staging": {
+    "bounds": [
+      36.0,
+      11.3,
+      45.78,
+      17.3
+    ],
+    "pen_count": 6,
+    "pallets": [
+      [
+        36.815,
+        14.3,
+        3
+      ],
+      [
+        38.445,
+        14.3,
+        4
+      ],
+      [
+        40.075,
+        14.3,
+        3
+      ],
+      [
+        41.705,
+        14.3,
+        4
+      ],
+      [
+        43.335,
+        14.3,
+        3
+      ],
+      [
+        44.965,
+        14.3,
+        4
+      ]
+    ],
+    "basis": "Six open beam-frame pallet pens opposite the ovens, each oven-width (1.63 m) and oven-height (2.75 m), with tall wrapped pallet stacks inside. No solid walls; open to the south aisle.",
+    "pen_height_m": 2.75
+  },
+  "rack_groups": [
+    {
+      "x": [
+        38,
+        41,
+        44,
+        47
+      ],
+      "y": 23,
+      "yaw": 1.57079632679
+    }
+  ],
+  "rear_stacks": [
+    [
+      51.2,
+      16.3,
+      5,
+      1.57079632679
+    ],
+    [
+      51.2,
+      18.1,
+      4,
+      0.0
+    ],
+    [
+      51.2,
+      21,
+      3,
+      1.57079632679
+    ],
+    [
+      51.2,
+      22.8,
+      5,
+      0.0
+    ],
+    [
+      51.2,
+      24.6,
+      4,
+      1.57079632679
+    ],
+    [
+      51.2,
+      27,
+      3,
+      0.0
+    ],
+    [
+      51.2,
+      28.8,
+      5,
+      1.57079632679
+    ],
+    [
+      53,
+      14.5,
+      4,
+      1.57079632679
+    ],
+    [
+      53,
+      16.3,
+      3,
+      0.0
+    ],
+    [
+      53,
+      18.1,
+      5,
+      1.57079632679
+    ],
+    [
+      53,
+      21,
+      4,
+      0.0
+    ],
+    [
+      53,
+      22.8,
+      3,
+      1.57079632679
+    ],
+    [
+      53,
+      24.6,
+      5,
+      0.0
+    ],
+    [
+      53,
+      27,
+      4,
+      1.57079632679
+    ],
+    [
+      53,
+      28.8,
+      3,
+      0.0
+    ],
+    [
+      55,
+      14.5,
+      5,
+      0.0
+    ],
+    [
+      55,
+      16.3,
+      4,
+      1.57079632679
+    ],
+    [
+      55,
+      18.1,
+      3,
+      0.0
+    ],
+    [
+      55,
+      22.8,
+      4,
+      0.0
+    ],
+    [
+      55,
+      24.6,
+      3,
+      1.57079632679
+    ],
+    [
+      55,
+      27,
+      5,
+      0.0
+    ],
+    [
+      55,
+      28.8,
+      4,
+      1.57079632679
+    ],
+    [
+      58.4,
+      14.5,
+      3,
+      1.57079632679
+    ],
+    [
+      58.4,
+      16.3,
+      5,
+      0.0
+    ],
+    [
+      58.4,
+      21,
+      3,
+      0.0
+    ],
+    [
+      58.4,
+      22.8,
+      5,
+      1.57079632679
+    ],
+    [
+      58.4,
+      24.6,
+      4,
+      0.0
+    ],
+    [
+      58.4,
+      27,
+      3,
+      1.57079632679
+    ],
+    [
+      58.4,
+      28.8,
+      5,
+      0.0
+    ],
+    [
+      60.2,
+      14.5,
+      4,
+      0.0
+    ],
+    [
+      60.2,
+      16.3,
+      3,
+      1.57079632679
+    ],
+    [
+      60.2,
+      18.1,
+      5,
+      0.0
+    ],
+    [
+      60.2,
+      21,
+      4,
+      1.57079632679
+    ],
+    [
+      60.2,
+      22.8,
+      3,
+      0.0
+    ],
+    [
+      60.2,
+      24.6,
+      5,
+      1.57079632679
+    ],
+    [
+      60.2,
+      27,
+      4,
+      0.0
+    ],
+    [
+      60.2,
+      28.8,
+      3,
+      1.57079632679
+    ],
+    [
+      62,
+      14.5,
+      5,
+      1.57079632679
+    ],
+    [
+      62,
+      16.3,
+      4,
+      0.0
+    ],
+    [
+      62,
+      18.1,
+      3,
+      1.57079632679
+    ],
+    [
+      62,
+      21,
+      5,
+      0.0
+    ],
+    [
+      62,
+      22.8,
+      4,
+      1.57079632679
+    ],
+    [
+      62,
+      24.6,
+      3,
+      0.0
+    ],
+    [
+      62,
+      28.8,
+      4,
+      0.0
+    ],
+    [
+      63.8,
+      14.5,
+      3,
+      0.0
+    ],
+    [
+      63.8,
+      16.3,
+      5,
+      1.57079632679
+    ],
+    [
+      63.8,
+      18.1,
+      4,
+      0.0
+    ],
+    [
+      63.8,
+      21,
+      3,
+      1.57079632679
+    ],
+    [
+      63.8,
+      22.8,
+      5,
+      0.0
+    ],
+    [
+      63.8,
+      24.6,
+      4,
+      1.57079632679
+    ],
+    [
+      63.8,
+      27,
+      3,
+      0.0
+    ],
+    [
+      63.8,
+      28.8,
+      5,
+      1.57079632679
+    ]
+  ],
+  "paper_rolls": [
+    [
+      30.5,
+      28.2,
+      0.75,
+      0.65,
+      1.4500000000000002
+    ],
+    [
+      38,
+      28.2,
+      0.75,
+      0.9,
+      1.4500000000000002
+    ],
+    [
+      40.5,
+      28.2,
+      0.85,
+      0.65,
+      1.57
+    ],
+    [
+      43,
+      28.2,
+      0.95,
+      0.9,
+      1.69
+    ],
+    [
+      48,
+      28.2,
+      0.85,
+      0.9,
+      1.57
+    ],
+    [
+      18.5,
+      24,
+      0.85,
+      0.7,
+      0.0
+    ],
+    [
+      23,
+      23,
+      0.85,
+      0.7,
+      0.25
+    ],
+    [
+      27,
+      23,
+      0.85,
+      0.7,
+      0.5
+    ],
+    [
+      20,
+      27.8,
+      0.85,
+      0.7,
+      0.75
+    ],
+    [
+      61.8,
+      7,
+      0.85,
+      0.7,
+      1.0
+    ],
+    [
+      64,
+      9,
+      0.85,
+      0.7,
+      1.25
+    ]
+  ],
+  "robot_cell": [
+    30.9,
+    14.3,
+    4.8,
+    6
+  ],
+  "robot_fence_open": "-y",
+  "robot_pallet_places": [
+    [
+      29.8,
+      12.6
+    ],
+    [
+      32.0,
+      12.6
+    ]
+  ],
+  "north_wall_boxes": {
+    "y": 29.35,
+    "x_start": 13,
+    "x_end": 87,
+    "pitch": 3.6,
+    "skip_ranges": [
+      [
+        6.0,
+        12.0
+      ],
+      [
+        32,
+        37
+      ],
+      [
+        66,
+        75
+      ],
+      [
+        88,
+        95
+      ]
+    ],
+    "basis": "Fewer cardboard cartons along the north wall; paper spools fill most of the wall. Aisle at Y=26\u201328 stays clear."
+  },
+  "extended_storage": {
+    "x0": 66.7,
+    "x1": 87.5,
+    "dx": 1.52,
+    "y0": 12.8,
+    "y1": 24.35,
+    "dy": 1.46,
+    "skip_mod": 0,
+    "wrapped_every": 4,
+    "aisle_y": [
+      10.5,
+      13
+    ],
+    "basis": "Dense pallet mountains inside ((66,25),(88,12)); east end stays clear."
+  },
+  "south_storage": {
+    "x0": 82.4,
+    "x1": 94.0,
+    "dx": 1.48,
+    "y0": 1.15,
+    "y1": 8.15,
+    "dy": 1.4,
+    "skip_mod": 0,
+    "wrapped_every": 5,
+    "basis": "Tight pallet mountains in ((82,9),(99,0))."
+  },
+  "pallet_row_regions": [
+    {
+      "bounds": [
+        47.5,
+        12,
+        57.5,
+        18
+      ],
+      "gap_x": 0.45,
+      "gap_y": 0.38
+    }
+  ],
+  "clutter_regions": [
+    {
+      "tag": "north_of_buffers",
+      "bounds": [
+        36.0,
+        18.1,
+        45.0,
+        21.0
+      ],
+      "gx": 1.75,
+      "gy": 1.35
+    },
+    {
+      "tag": "west_production",
+      "bounds": [
+        21.0,
+        19.5,
+        30.0,
+        21.0
+      ],
+      "gx": 1.75,
+      "gy": 1.35
+    },
+    {
+      "tag": "after_ovens_north",
+      "bounds": [
+        51.0,
+        21.0,
+        66.0,
+        25.2
+      ],
+      "gx": 1.65,
+      "gy": 1.4
+    },
+    {
+      "tag": "southwest_stock",
+      "bounds": [
+        12.0,
+        0.4,
+        18.0,
+        5.8
+      ],
+      "gx": 1.55,
+      "gy": 1.35
+    },
+    {
+      "tag": "northwest_stock",
+      "bounds": [
+        0.4,
+        18.0,
+        6.0,
+        21.0
+      ],
+      "gx": 1.5,
+      "gy": 1.25
+    },
+    {
+      "tag": "west_wall_stock",
+      "bounds": [
+        1.8,
+        9.2,
+        3.2,
+        15.0
+      ],
+      "gx": 1.25,
+      "gy": 1.35
+    },
+    {
+      "tag": "south_service_clutter",
+      "bounds": [
+        57.0,
+        0.4,
+        66.0,
+        8.4
+      ],
+      "gx": 2.15,
+      "gy": 2.05
+    },
+    {
+      "tag": "machine_bay_clutter",
+      "style": "machine_bay",
+      "bounds": [
+        56.0,
+        12.0,
+        65.0,
+        20.0
+      ],
+      "gx": 1.45,
+      "gy": 1.35
+    }
+  ],
+  "straight_machines": [
+    [
+      72,
+      3.1,
+      0,
+      8.0
+    ],
+    [
+      64,
+      18,
+      0,
+      7.0
+    ],
+    [
+      61.5,
+      13.5,
+      0,
+      8.0
+    ]
+  ],
+  "remove_aabbs": [
+    [
+      [
+        32,
+        27
+      ],
+      [
+        37,
+        24
+      ]
+    ],
+    [
+      [
+        99,
+        27
+      ],
+      [
+        104,
+        12
+      ]
+    ],
+    [
+      [
+        66,
+        27
+      ],
+      [
+        75,
+        29.9
+      ]
+    ]
+  ],
+  "machines": [
+    [
+      22,
+      3.8,
+      0
+    ],
+    [
+      26,
+      3.8,
+      0
+    ],
+    [
+      31,
+      3.8,
+      0
+    ]
+  ],
+  "unwinders": [
+    [
+      21,
+      25,
+      0
+    ],
+    [
+      25,
+      25,
+      0
+    ]
+  ],
+  "trolleys": [
+    [
+      19.5,
+      20.5,
+      1.57,
+      "dark"
+    ],
+    [
+      27.5,
+      20.8,
+      0,
+      "vertical"
+    ],
+    [
+      21,
+      22.5,
+      1.57,
+      "dark"
+    ],
+    [
+      25,
+      21,
+      0,
+      "empty"
+    ],
+    [
+      17.5,
+      8.5,
+      1.57,
+      "vertical"
+    ]
+  ],
+  "bs_details": {
+    "pallet_jacks": [],
+    "storage_cabinets": [
+      [
+        20,
+        14.2,
+        0
+      ]
+    ],
+    "wall_fans": [
+      [
+        38,
+        29.72,
+        4.2
+      ],
+      [
+        44,
+        29.72,
+        4.2
+      ],
+      [
+        50,
+        29.72,
+        4.2
+      ],
+      [
+        56,
+        29.72,
+        4.2
+      ]
+    ],
+    "roller_conveyors": [
+      [
+        7.0,
+        11.0,
+        0,
+        2.8
+      ]
+    ],
+    "basis": "Long-video audit: hand pallet jack around 35 s, blue storage cabinet around 50 s, wall exhaust fans around 350\u2013375 s.",
+    "pallet_stacks": [
+      [
+        57.2,
+        14.6,
+        4,
+        0
+      ],
+      [
+        58.8,
+        19.2,
+        5,
+        0
+      ],
+      [
+        63.5,
+        14.8,
+        4,
+        0
+      ],
+      [
+        56.8,
+        16.5,
+        3,
+        0
+      ],
+      [
+        48.7,
+        18.7,
+        4,
+        0
+      ],
+      [
+        50.3,
+        20.2,
+        5,
+        0
+      ],
+      [
+        51.9,
+        18.7,
+        4,
+        0
+      ],
+      [
+        53.4,
+        20.2,
+        5,
+        0
+      ]
+    ],
+    "paper_rolls": [
+      [
+        59.5,
+        15.2,
+        0.5,
+        0.7,
+        0
+      ],
+      [
+        62.2,
+        19.0,
+        0.55,
+        0.8,
+        1.57
+      ],
+      [
+        57.8,
+        18.5,
+        0.45,
+        0.6,
+        0.8
+      ]
+    ]
+  },
+  "route": [
+    {
+      "t": 0,
+      "xy": [
+        5,
+        6.5
+      ],
+      "note": "Beside SW toilet cutout on real lidar maps (y>4.5 m, north of restroom block). Short loop stays in free apron.",
+      "turns_deg": 720,
+      "via_to_next": [
+        [
+          7.5,
+          6.5
+        ],
+        [
+          7.5,
+          8
+        ],
+        [
+          5.5,
+          8
+        ],
+        [
+          5.5,
+          6.5
+        ],
+        [
+          5,
+          6.5
+        ]
+      ]
+    },
+    {
+      "t": 40,
+      "xy": [
+        12,
+        12
+      ],
+      "note": "Approximate user-corrected waypoint."
+    },
+    {
+      "t": 70,
+      "xy": [
+        15,
+        11
+      ],
+      "note": "Approximate user-corrected waypoint."
+    },
+    {
+      "t": 100,
+      "xy": [
+        24,
+        13
+      ],
+      "note": "Open production floor, rolls and equipment."
+    },
+    {
+      "t": 125,
+      "xy": [
+        30,
+        10
+      ],
+      "note": "Approach to the robot and oven aisle.",
+      "via_to_next": [
+        [
+          34.5,
+          10
+        ]
+      ]
+    },
+    {
+      "t": 160,
+      "xy": [
+        34.5,
+        21
+      ],
+      "note": "Turn at the north end of the robot-buffer passage.",
+      "turns_deg": 180
+    },
+    {
+      "t": 190,
+      "xy": [
+        34.5,
+        10
+      ],
+      "note": "Returned south through the same passage."
+    },
+    {
+      "t": 250,
+      "xy": [
+        60,
+        10
+      ],
+      "note": "Walk east along the oven aisle; several rotations near the endpoint.",
+      "turns_deg": 540
+    },
+    {
+      "t": 295,
+      "xy": [
+        46.5,
+        10
+      ],
+      "note": "East of the six oven-width pens, then slip west between racks toward the north aisle.",
+      "via_to_next": [
+        [
+          46.5,
+          18.2
+        ],
+        [
+          45.5,
+          18.8
+        ]
+      ]
+    },
+    {
+      "t": 325,
+      "xy": [
+        45.5,
+        27
+      ],
+      "note": "Moved north to the wall-side return aisle and turned west.",
+      "turns_deg": 180
+    },
+    {
+      "t": 355,
+      "xy": [
+        35,
+        27
+      ],
+      "note": "Westbound along the north side."
+    },
+    {
+      "t": 410,
+      "xy": [
+        35,
+        10
+      ],
+      "note": "Final southbound segment and recording end."
+    }
+  ],
+  "notes": "Topological reconstruction from sampled video, not visual odometry. All XY, object counts and detailed sizes remain estimates except 30 m width and length >60 m.",
+  "static_plan": {
+    "source": "simulation/reference/bs/Untitled.jpg",
+    "grid_m": 3,
+    "registration": "Image bottom edge -> Y=0, left edge -> X=0. Hall width is ten cells. Approximate tracing, not a survey.",
+    "restroom": {
+      "bounds": [
+        0,
+        0,
+        12,
+        4.5
+      ],
+      "height": 3.2,
+      "basis": "SW cutout on real lidar maps; robot starts just north of the north wall (y\u22484.5 m), not inside the volume."
+    },
+    "work_area": {
+      "bounds": [
+        18,
+        0,
+        36,
+        9
+      ]
+    },
+    "fixed_machine": {
+      "enabled": true,
+      "outline": [
+        [
+          14,
+          22.5
+        ],
+        [
+          18.5,
+          22.5
+        ],
+        [
+          18.5,
+          15
+        ],
+        [
+          14.5,
+          12
+        ],
+        [
+          11.8,
+          15
+        ],
+        [
+          14,
+          18
+        ]
+      ],
+      "height": 2.0,
+      "label": "Tube assembly machine restored at its original position."
+    },
+    "buffer_bounds": [
+      36.0,
+      11.3,
+      45.78,
+      17.3
+    ],
+    "extra_work_areas": [
+      [
+        56,
+        0,
+        78,
+        6
+      ]
+    ],
+    "toilet_stairs": {
+      "bounds": [
+        0.0,
+        4.5,
+        1.0,
+        8.5
+      ],
+      "height": 3.2,
+      "ascend": "-y",
+      "note": "1 m wide, flush to west wall; rises south onto restroom roof at Y=4.5."
+    },
+    "buffer_gap_m": 2.7,
+    "robot_identification": "4.8 m rectangle is the robot cage. South fence and south conveyor removed; two pallet pens sit inside the open south side. Robot shifted north toward the remaining conveyor.",
+    "column_points": [],
+    "column_basis": "No interior columns. Sketch dots are not structural columns.",
+    "unknown_region": "Question mark on right of sketch is unsurveyed; video-derived storage retained."
+  },
+  "route_basis": "User-corrected waypoints; timing and turns are correlated with visible robot, oven, production-machine, pallet-stack and wall-side-roll landmarks."
+}

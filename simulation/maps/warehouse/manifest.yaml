@@ -1,0 +1,4 @@
+id: warehouse
+name: OpenRobotics warehouse
+kind: main
+world: world.sdf

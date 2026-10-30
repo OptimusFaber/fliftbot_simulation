@@ -1,0 +1,23 @@
+# ROS 2 / colcon build products
+/build/
+/install/
+/log/
+
+# Python tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Simulation runtime state and generated recordings
+/simulation/models/.runtime/
+/simulation/.runtime/
+/recordings/
+/outputs/
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

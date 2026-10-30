@@ -1,0 +1,4 @@
+id: test_polygon
+name: Test polygon
+kind: test
+world: world.sdf

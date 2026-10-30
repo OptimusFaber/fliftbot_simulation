@@ -1,0 +1,24 @@
+{
+  "description": "Safe insert pads — fork tips clear of bumper/mast vs pallet face",
+  "map_bounds_m": {"x": [-3.25, 3.25], "y": [-6.25, 6.25]},
+  "work_corridor_m": {"x": [-1.2, 1.2], "y": [0.5, 5.0]},
+  "stations": {
+    "A": {"pallet_xy": [-2.475, 3.6], "forks_face_yaw": 0.0},
+    "B": {"pallet_xy": [2.475, 1.2], "forks_face_yaw": 3.14159}
+  },
+  "pads": {
+    "HOME": [0.0, 2.5],
+    "CLEAR": [0.0, 2.0],
+    "TURN_A": [0.0, 3.6],
+    "ALIGN_A": [-0.50, 3.6],
+    "INSERT_A": [-1.50, 3.6],
+    "TURN_B": [0.0, 1.2],
+    "ALIGN_B": [0.50, 1.2],
+    "INSERT_B": [1.50, 1.2]
+  },
+  "notes": [
+    "ALIGN: fork tips just outside pallet face",
+    "INSERT: shallow so mast/bumper do not enter pallet volume",
+    "FORK_CARRY_X=-1.05 seats cargo on forks, not inside chassis"
+  ]
+}

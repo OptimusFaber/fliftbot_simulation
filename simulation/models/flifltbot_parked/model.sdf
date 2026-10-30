@@ -1,0 +1,774 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <!--
+    flifltbot / handler_bot — geometry from docs/draw_handler_bot_dimensions.py (plan)
+
+    Origin (model XY) = rear ICR = midpoint between rear fork wheels.
+    +X = head / dock lidars,  −X = fork tips,  +Y = left.
+    Floor z = 0.  base_link is at z = 0.10; drive-wheel axis z = 0.115.
+
+    Dock lidars 4A/4B:   x = +1.71, y = ±0.428, z = 0.135 (stand bottom 0.10 on corpus), FOV 270°
+    Up lidar 5:          x = +1.015 forks down; calibrated x = +0.985 forks up.
+                         The spawned SDF is the forks-down geometry.
+    Corpus 6:            0.64 × 0.73 × 0.80, clearance 0.025 (+3 cm toward forks)
+    Boards 7/8:          height 0.075, top z = 0.10 (lidar mount face)
+    Forks 9A/9B:         length 1.14, width 0.17, gap 0.20, bottom z = 5 cm
+                         wheel slots at origin so Ø8 load wheels sit in the tines
+    Rear wheels:         Ø0.08 on a chassis (основа) linked to corpus 6; 0.01 gap F/B
+    Drive wheel:         Ø0.23 at x = 1.410 (measured from rear-axle origin)
+    Rear ICR:            midpoint of bogie wheels — yaw axis / model XY origin
+    Fork lift:           0–20 cm prismatic; forks down origin→body = 97.5 cm,
+                         forks up (15 cm lift) origin→body = 94.5 cm
+  -->
+  <model name="flifltbot_parked">
+    <pose>0 0 0 0 0 0</pose>
+    <static>true</static>
+    <self_collide>false</self_collide>
+
+    <frame name="base_footprint" attached_to="base_link">
+      <pose>0 0 -0.10 0 0 0</pose>
+    </frame>
+
+    <link name="base_link">
+      <pose>0 0 0.10 0 0 0</pose>
+      <inertial>
+        <pose>1.295 0 0.33 0 0 0</pose>
+        <mass>800</mass>
+        <inertia>
+          <ixx>80</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>250</iyy><iyz>0</iyz>
+          <izz>280</izz>
+        </inertia>
+      </inertial>
+
+      <!-- 6 корпус -->
+      <visual name="body_visual">
+        <pose>1.295 0 0.325 0 0 0</pose>
+        <geometry><box><size>0.64 0.73 0.80</size></box></geometry>
+        <material>
+          <ambient>0.77 0.78 0.80 1</ambient>
+          <diffuse>0.77 0.78 0.80 1</diffuse>
+        </material>
+      </visual>
+      <collision name="body_collision">
+        <pose>1.295 0 0.325 0 0 0</pose>
+        <geometry><box><size>0.64 0.73 0.80</size></box></geometry>
+      </collision>
+
+      <!-- 7A / 7B борты: 7.5 cm, top at 10 cm (lidar mount) -->
+      <visual name="side_left_visual">
+        <pose>1.295 0.4075 -0.0375 0 0 0</pose>
+        <geometry><box><size>0.64 0.085 0.075</size></box></geometry>
+        <material>
+          <ambient>0.36 0.38 0.40 1</ambient>
+          <diffuse>0.36 0.38 0.40 1</diffuse>
+        </material>
+      </visual>
+      <collision name="side_left_collision">
+        <pose>1.295 0.4075 -0.0375 0 0 0</pose>
+        <geometry><box><size>0.64 0.085 0.075</size></box></geometry>
+      </collision>
+      <visual name="side_right_visual">
+        <pose>1.295 -0.4075 -0.0375 0 0 0</pose>
+        <geometry><box><size>0.64 0.085 0.075</size></box></geometry>
+        <material>
+          <ambient>0.36 0.38 0.40 1</ambient>
+          <diffuse>0.36 0.38 0.40 1</diffuse>
+        </material>
+      </visual>
+      <collision name="side_right_collision">
+        <pose>1.295 -0.4075 -0.0375 0 0 0</pose>
+        <geometry><box><size>0.64 0.085 0.075</size></box></geometry>
+      </collision>
+
+      <!-- 8 передний борт -->
+      <visual name="front_board_visual">
+        <pose>1.705 0 -0.0375 0 0 0</pose>
+        <geometry><box><size>0.18 0.90 0.075</size></box></geometry>
+        <material>
+          <ambient>0.36 0.38 0.40 1</ambient>
+          <diffuse>0.36 0.38 0.40 1</diffuse>
+        </material>
+      </visual>
+      <collision name="front_board_collision">
+        <pose>1.705 0 -0.0375 0 0 0</pose>
+        <geometry><box><size>0.18 0.90 0.075</size></box></geometry>
+      </collision>
+
+      <!-- 9A / 9B вилы are a separate fork_carriage (prismatic Z). -->
+      <!-- Wheel chassis (основа): load wheels + rails to corpus 6 rear. -->
+      <visual name="bogie_cross">
+        <pose>0 0 -0.0675 0 0 0</pose>
+        <geometry><box><size>0.06 0.32 0.025</size></box></geometry>
+        <material>
+          <ambient>0.22 0.28 0.31 1</ambient>
+          <diffuse>0.22 0.28 0.31 1</diffuse>
+        </material>
+      </visual>
+      <visual name="cheek_left_inner">
+        <pose>0 0.145 -0.060 0 0 0</pose>
+        <geometry><box><size>0.20 0.025 0.04</size></box></geometry>
+        <material>
+          <ambient>0.22 0.28 0.31 1</ambient>
+          <diffuse>0.22 0.28 0.31 1</diffuse>
+        </material>
+      </visual>
+      <visual name="cheek_left_outer">
+        <pose>0 0.225 -0.060 0 0 0</pose>
+        <geometry><box><size>0.20 0.025 0.04</size></box></geometry>
+        <material>
+          <ambient>0.22 0.28 0.31 1</ambient>
+          <diffuse>0.22 0.28 0.31 1</diffuse>
+        </material>
+      </visual>
+      <visual name="cheek_right_inner">
+        <pose>0 -0.145 -0.060 0 0 0</pose>
+        <geometry><box><size>0.20 0.025 0.04</size></box></geometry>
+        <material>
+          <ambient>0.22 0.28 0.31 1</ambient>
+          <diffuse>0.22 0.28 0.31 1</diffuse>
+        </material>
+      </visual>
+      <visual name="cheek_right_outer">
+        <pose>0 -0.225 -0.060 0 0 0</pose>
+        <geometry><box><size>0.20 0.025 0.04</size></box></geometry>
+        <material>
+          <ambient>0.22 0.28 0.31 1</ambient>
+          <diffuse>0.22 0.28 0.31 1</diffuse>
+        </material>
+      </visual>
+      <visual name="rail_left">
+        <pose>0.5375 0.185 -0.0675 0 0 0</pose>
+        <geometry><box><size>0.875 0.07 0.025</size></box></geometry>
+        <material>
+          <ambient>0.22 0.28 0.31 1</ambient>
+          <diffuse>0.22 0.28 0.31 1</diffuse>
+        </material>
+      </visual>
+      <visual name="rail_right">
+        <pose>0.5375 -0.185 -0.0675 0 0 0</pose>
+        <geometry><box><size>0.875 0.07 0.025</size></box></geometry>
+        <material>
+          <ambient>0.22 0.28 0.31 1</ambient>
+          <diffuse>0.22 0.28 0.31 1</diffuse>
+        </material>
+      </visual>
+      <visual name="rail_heel">
+        <pose>0.92 0 -0.0675 0 0 0</pose>
+        <geometry><box><size>0.08 0.37 0.025</size></box></geometry>
+        <material>
+          <ambient>0.22 0.28 0.31 1</ambient>
+          <diffuse>0.22 0.28 0.31 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- visual rear wheels Ø8 on the bogie (collision is on the drive joints at x=0) -->
+      <visual name="fork_wheel_lb">
+        <pose>-0.045 0.185 -0.06 1.5708 0 0</pose>
+        <geometry><cylinder><radius>0.04</radius><length>0.05</length></cylinder></geometry>
+        <material>
+          <ambient>0.07 0.07 0.07 1</ambient>
+          <diffuse>0.07 0.07 0.07 1</diffuse>
+        </material>
+      </visual>
+      <visual name="fork_wheel_lf">
+        <pose>0.045 0.185 -0.06 1.5708 0 0</pose>
+        <geometry><cylinder><radius>0.04</radius><length>0.05</length></cylinder></geometry>
+        <material>
+          <ambient>0.07 0.07 0.07 1</ambient>
+          <diffuse>0.07 0.07 0.07 1</diffuse>
+        </material>
+      </visual>
+      <visual name="fork_wheel_rb">
+        <pose>-0.045 -0.185 -0.06 1.5708 0 0</pose>
+        <geometry><cylinder><radius>0.04</radius><length>0.05</length></cylinder></geometry>
+        <material>
+          <ambient>0.07 0.07 0.07 1</ambient>
+          <diffuse>0.07 0.07 0.07 1</diffuse>
+        </material>
+      </visual>
+      <visual name="fork_wheel_rf">
+        <pose>0.045 -0.185 -0.06 1.5708 0 0</pose>
+        <geometry><cylinder><radius>0.04</radius><length>0.05</length></cylinder></geometry>
+        <material>
+          <ambient>0.07 0.07 0.07 1</ambient>
+          <diffuse>0.07 0.07 0.07 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- 1A / 1B стойки -->
+      <visual name="post_left_visual">
+        <pose>1.31 0.385 0.665 0 0 0</pose>
+        <geometry><box><size>0.04 0.04 0.70</size></box></geometry>
+        <material>
+          <ambient>0.54 0.56 0.59 1</ambient>
+          <diffuse>0.54 0.56 0.59 1</diffuse>
+        </material>
+      </visual>
+      <collision name="post_left_collision">
+        <pose>1.31 0.385 0.665 0 0 0</pose>
+        <geometry><box><size>0.04 0.04 0.70</size></box></geometry>
+      </collision>
+      <visual name="post_right_visual">
+        <pose>1.31 -0.385 0.665 0 0 0</pose>
+        <geometry><box><size>0.04 0.04 0.70</size></box></geometry>
+        <material>
+          <ambient>0.54 0.56 0.59 1</ambient>
+          <diffuse>0.54 0.56 0.59 1</diffuse>
+        </material>
+      </visual>
+      <collision name="post_right_collision">
+        <pose>1.31 -0.385 0.665 0 0 0</pose>
+        <geometry><box><size>0.04 0.04 0.70</size></box></geometry>
+      </collision>
+
+      <!-- 2A / 2B трубы -->
+      <visual name="arm_left_visual">
+        <pose>1.16 0.385 0.995 0 0 0</pose>
+        <geometry><box><size>0.30 0.04 0.04</size></box></geometry>
+        <material>
+          <ambient>0.54 0.56 0.59 1</ambient>
+          <diffuse>0.54 0.56 0.59 1</diffuse>
+        </material>
+      </visual>
+      <visual name="arm_right_visual">
+        <pose>1.16 -0.385 0.995 0 0 0</pose>
+        <geometry><box><size>0.30 0.04 0.04</size></box></geometry>
+        <material>
+          <ambient>0.54 0.56 0.59 1</ambient>
+          <diffuse>0.54 0.56 0.59 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- 3 перемычка: at 2A/2B fork-side ends (x=1.01), under 3C rear -->
+      <visual name="crossbar_visual">
+        <pose>1.01 0 0.995 0 0 0</pose>
+        <geometry><box><size>0.04 0.81 0.04</size></box></geometry>
+        <material>
+          <ambient>0.54 0.56 0.59 1</ambient>
+          <diffuse>0.54 0.56 0.59 1</diffuse>
+        </material>
+      </visual>
+      <collision name="crossbar_collision">
+        <pose>1.01 0 0.995 0 0 0</pose>
+        <geometry><box><size>0.04 0.81 0.04</size></box></geometry>
+      </collision>
+      <!-- 1C tiller: Ø8 stem, 6 cm U-tubes, ~15° toward +X / operator. -->
+      <visual name="tiller_base_visual">
+        <pose>1.31 0 0.775 0 0 0</pose>
+        <geometry><box><size>0.16 0.14 0.10</size></box></geometry>
+        <material>
+          <ambient>0.43 0.45 0.48 1</ambient>
+          <diffuse>0.43 0.45 0.48 1</diffuse>
+        </material>
+      </visual>
+      <visual name="tiller_stem_visual">
+        <pose>1.364 0 1.028 0 0.26 0</pose>
+        <geometry><cylinder><radius>0.04</radius><length>0.42</length></cylinder></geometry>
+        <material>
+          <ambient>0.43 0.45 0.48 1</ambient>
+          <diffuse>0.43 0.45 0.48 1</diffuse>
+        </material>
+      </visual>
+      <visual name="tiller_yoke">
+        <pose>1.418 0 1.231 0 0.26 0</pose>
+        <geometry><box><size>0.07 0.26 0.06</size></box></geometry>
+        <material>
+          <ambient>0.43 0.45 0.48 1</ambient>
+          <diffuse>0.43 0.45 0.48 1</diffuse>
+        </material>
+      </visual>
+      <visual name="tiller_arm_left">
+        <pose>1.476 0.10 1.215 0 0.26 0</pose>
+        <geometry><box><size>0.12 0.06 0.06</size></box></geometry>
+        <material>
+          <ambient>0.43 0.45 0.48 1</ambient>
+          <diffuse>0.43 0.45 0.48 1</diffuse>
+        </material>
+      </visual>
+      <visual name="tiller_arm_right">
+        <pose>1.476 -0.10 1.215 0 0.26 0</pose>
+        <geometry><box><size>0.12 0.06 0.06</size></box></geometry>
+        <material>
+          <ambient>0.43 0.45 0.48 1</ambient>
+          <diffuse>0.43 0.45 0.48 1</diffuse>
+        </material>
+      </visual>
+      <visual name="tiller_grip">
+        <pose>1.534 0 1.200 0 0.26 0</pose>
+        <geometry><box><size>0.06 0.26 0.06</size></box></geometry>
+        <material>
+          <ambient>0.43 0.45 0.48 1</ambient>
+          <diffuse>0.43 0.45 0.48 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- Forks lift 0–20 cm (prismatic Z). Rest: tine bottom = 5 cm. Wheels stay on the chassis. -->
+    <link name="fork_carriage">
+      <pose>0.92 0 0.08 0 0 0</pose>
+      <inertial>
+        <mass>18.0</mass>
+        <inertia>
+          <ixx>0.45</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.45</iyy><iyz>0</iyz>
+          <izz>0.55</izz>
+        </inertia>
+      </inertial>
+      <collision name="carriage">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry><box><size>0.12 0.53 0.08</size></box></geometry>
+      </collision>
+      <visual name="carriage">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry><box><size>0.12 0.53 0.08</size></box></geometry>
+        <material>
+          <ambient>0.22 0.28 0.31 1</ambient>
+          <diffuse>0.35 0.36 0.37 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="fork_lift_joint" type="prismatic">
+      <parent>base_link</parent>
+      <child>fork_carriage</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <dynamics><damping>80</damping><friction>30</friction></dynamics>
+        <limit>
+          <lower>0.0</lower>
+          <upper>0.20</upper>
+          <effort>12000</effort>
+          <velocity>0.25</velocity>
+        </limit>
+      </axis>
+    </joint>
+
+    <link name="fork_left">
+      <pose>0.385 0.185 0.08 0 0 0</pose>
+      <inertial>
+        <mass>14.0</mass>
+        <inertia>
+          <ixx>0.04</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>1.52</iyy><iyz>0</iyz>
+          <izz>1.55</izz>
+        </inertia>
+      </inertial>
+      <!-- tine: after wheel slot → carriage. Bottom at z=5 cm. -->
+      <collision name="fork">
+        <pose>0.115 0 0 0 0 0</pose>
+        <geometry><box><size>0.80 0.17 0.06</size></box></geometry>
+        <surface>
+          <friction><ode><mu>1.8</mu><mu2>1.8</mu2></ode></friction>
+        </surface>
+      </collision>
+      <collision name="fork_nose">
+        <pose>-0.5075 0 0 0 0 0</pose>
+        <geometry><box><size>0.045 0.16 0.055</size></box></geometry>
+      </collision>
+      <collision name="fork_slot_inner">
+        <pose>-0.385 -0.0625 0 0 0 0</pose>
+        <geometry><box><size>0.20 0.045 0.06</size></box></geometry>
+      </collision>
+      <collision name="fork_slot_outer">
+        <pose>-0.385 0.0625 0 0 0 0</pose>
+        <geometry><box><size>0.20 0.045 0.06</size></box></geometry>
+      </collision>
+      <visual name="fork">
+        <pose>0.115 0 0 0 0 0</pose>
+        <geometry><box><size>0.80 0.17 0.06</size></box></geometry>
+        <material>
+          <ambient>0.83 0.63 0.09 1</ambient>
+          <diffuse>0.83 0.63 0.09 1</diffuse>
+        </material>
+      </visual>
+      <visual name="nose">
+        <pose>-0.5075 0 0 0 0 0</pose>
+        <geometry><box><size>0.045 0.16 0.055</size></box></geometry>
+        <material>
+          <ambient>0.83 0.63 0.09 1</ambient>
+          <diffuse>0.83 0.63 0.09 1</diffuse>
+        </material>
+      </visual>
+      <visual name="slot_inner">
+        <pose>-0.385 -0.0625 0 0 0 0</pose>
+        <geometry><box><size>0.20 0.045 0.06</size></box></geometry>
+        <material>
+          <ambient>0.83 0.63 0.09 1</ambient>
+          <diffuse>0.83 0.63 0.09 1</diffuse>
+        </material>
+      </visual>
+      <visual name="slot_outer">
+        <pose>-0.385 0.0625 0 0 0 0</pose>
+        <geometry><box><size>0.20 0.045 0.06</size></box></geometry>
+        <material>
+          <ambient>0.83 0.63 0.09 1</ambient>
+          <diffuse>0.83 0.63 0.09 1</diffuse>
+        </material>
+      </visual>
+      <visual name="point">
+        <pose>-0.55 0 0 0 0 0</pose>
+        <geometry><box><size>0.04 0.09 0.04</size></box></geometry>
+        <material>
+          <ambient>0.83 0.63 0.09 1</ambient>
+          <diffuse>0.83 0.63 0.09 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="fork_left_joint" type="fixed">
+      <parent>fork_carriage</parent>
+      <child>fork_left</child>
+    </joint>
+
+    <link name="fork_right">
+      <pose>0.385 -0.185 0.08 0 0 0</pose>
+      <inertial>
+        <mass>14.0</mass>
+        <inertia>
+          <ixx>0.04</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>1.52</iyy><iyz>0</iyz>
+          <izz>1.55</izz>
+        </inertia>
+      </inertial>
+      <collision name="fork">
+        <pose>0.115 0 0 0 0 0</pose>
+        <geometry><box><size>0.80 0.17 0.06</size></box></geometry>
+        <surface>
+          <friction><ode><mu>1.8</mu><mu2>1.8</mu2></ode></friction>
+        </surface>
+      </collision>
+      <collision name="fork_nose">
+        <pose>-0.5075 0 0 0 0 0</pose>
+        <geometry><box><size>0.045 0.16 0.055</size></box></geometry>
+      </collision>
+      <collision name="fork_slot_inner">
+        <pose>-0.385 0.0625 0 0 0 0</pose>
+        <geometry><box><size>0.20 0.045 0.06</size></box></geometry>
+      </collision>
+      <collision name="fork_slot_outer">
+        <pose>-0.385 -0.0625 0 0 0 0</pose>
+        <geometry><box><size>0.20 0.045 0.06</size></box></geometry>
+      </collision>
+      <visual name="fork">
+        <pose>0.115 0 0 0 0 0</pose>
+        <geometry><box><size>0.80 0.17 0.06</size></box></geometry>
+        <material>
+          <ambient>0.83 0.63 0.09 1</ambient>
+          <diffuse>0.83 0.63 0.09 1</diffuse>
+        </material>
+      </visual>
+      <visual name="nose">
+        <pose>-0.5075 0 0 0 0 0</pose>
+        <geometry><box><size>0.045 0.16 0.055</size></box></geometry>
+        <material>
+          <ambient>0.83 0.63 0.09 1</ambient>
+          <diffuse>0.83 0.63 0.09 1</diffuse>
+        </material>
+      </visual>
+      <visual name="slot_inner">
+        <pose>-0.385 0.0625 0 0 0 0</pose>
+        <geometry><box><size>0.20 0.045 0.06</size></box></geometry>
+        <material>
+          <ambient>0.83 0.63 0.09 1</ambient>
+          <diffuse>0.83 0.63 0.09 1</diffuse>
+        </material>
+      </visual>
+      <visual name="slot_outer">
+        <pose>-0.385 -0.0625 0 0 0 0</pose>
+        <geometry><box><size>0.20 0.045 0.06</size></box></geometry>
+        <material>
+          <ambient>0.83 0.63 0.09 1</ambient>
+          <diffuse>0.83 0.63 0.09 1</diffuse>
+        </material>
+      </visual>
+      <visual name="point">
+        <pose>-0.55 0 0 0 0 0</pose>
+        <geometry><box><size>0.04 0.09 0.04</size></box></geometry>
+        <material>
+          <ambient>0.83 0.63 0.09 1</ambient>
+          <diffuse>0.83 0.63 0.09 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="fork_right_joint" type="fixed">
+      <parent>fork_carriage</parent>
+      <child>fork_right</child>
+    </joint>
+
+    <!-- Free-rolling pair at the rear ICR.  The front central wheel is both
+         steered and driven through physical joints below. -->
+    <link name="left_wheel_link">
+      <pose>0 0.185 0.04 0 0 0</pose>
+      <inertial>
+        <mass>8</mass>
+        <inertia>
+          <ixx>0.01</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.016</iyy><iyz>0</iyz><izz>0.01</izz>
+        </inertia>
+      </inertial>
+      <collision name="left_wheel_collision">
+        <pose>0 0 0 1.5708 0 0</pose>
+        <geometry><cylinder><radius>0.04</radius><length>0.05</length></cylinder></geometry>
+        <surface>
+          <friction><ode><mu>0.8</mu><mu2>1.5</mu2><fdir1>1 0 0</fdir1></ode></friction>
+          <contact><ode><kp>1e6</kp><kd>100</kd></ode></contact>
+        </surface>
+      </collision>
+    </link>
+
+    <link name="right_wheel_link">
+      <pose>0 -0.185 0.04 0 0 0</pose>
+      <inertial>
+        <mass>8</mass>
+        <inertia>
+          <ixx>0.01</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.016</iyy><iyz>0</iyz><izz>0.01</izz>
+        </inertia>
+      </inertial>
+      <collision name="right_wheel_collision">
+        <pose>0 0 0 1.5708 0 0</pose>
+        <geometry><cylinder><radius>0.04</radius><length>0.05</length></cylinder></geometry>
+        <surface>
+          <friction><ode><mu>0.8</mu><mu2>1.5</mu2><fdir1>1 0 0</fdir1></ode></friction>
+          <contact><ode><kp>1e6</kp><kd>100</kd></ode></contact>
+        </surface>
+      </collision>
+    </link>
+
+    <!-- Steering knuckle for the physical head drive wheel. -->
+    <link name="drive_steering_link">
+      <pose>1.410 0 0.115 0 0 0</pose>
+      <inertial>
+        <mass>4</mass>
+        <inertia>
+          <ixx>0.02</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.02</iyy><iyz>0</iyz><izz>0.02</izz>
+        </inertia>
+      </inertial>
+    </link>
+
+    <!-- Head drive Ø23 + side Ø10: physical drive + low-friction supports. -->
+    <link name="drive_wheel_link">
+      <pose relative_to="drive_steering_link">0 0 0 0 0 0</pose>
+      <inertial>
+        <mass>12</mass>
+        <inertia>
+          <ixx>0.06</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.10</iyy><iyz>0</iyz><izz>0.06</izz>
+        </inertia>
+      </inertial>
+      <visual name="drive_wheel_visual">
+        <pose>0 0 0 1.5708 0 0</pose>
+        <geometry><cylinder><radius>0.115</radius><length>0.08</length></cylinder></geometry>
+        <material>
+          <ambient>0.78 0.16 0.16 1</ambient>
+          <diffuse>0.78 0.16 0.16 1</diffuse>
+        </material>
+      </visual>
+      <collision name="drive_wheel_collision">
+        <pose>0 0 0 1.5708 0 0</pose>
+        <geometry><cylinder><radius>0.115</radius><length>0.08</length></cylinder></geometry>
+        <surface>
+          <friction>
+            <ode><mu>1.5</mu><mu2>0.08</mu2><fdir1>1 0 0</fdir1></ode>
+          </friction>
+          <contact><ode><kp>1e7</kp><kd>200</kd></ode></contact>
+        </surface>
+      </collision>
+    </link>
+
+    <link name="side_left_caster">
+      <!-- Caster pivot is ahead of the wheel axle; trail lets the roller
+           align freely instead of locking the chassis laterally. -->
+      <pose>1.460 0.34 0.05 0 0 0</pose>
+      <inertial><mass>1</mass><inertia><ixx>0.002</ixx><iyy>0.002</iyy><izz>0.002</izz></inertia></inertial>
+    </link>
+    <link name="side_left_link">
+      <pose relative_to="side_left_caster">-0.050 0 0 0 0 0</pose>
+      <inertial>
+        <mass>3</mass>
+        <inertia>
+          <ixx>0.004</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.006</iyy><iyz>0</iyz><izz>0.004</izz>
+        </inertia>
+      </inertial>
+      <visual name="side_left_visual">
+        <pose>0 0 0 1.5708 0 0</pose>
+        <geometry><cylinder><radius>0.05</radius><length>0.09</length></cylinder></geometry>
+        <material>
+          <ambient>0.26 0.26 0.26 1</ambient>
+          <diffuse>0.26 0.26 0.26 1</diffuse>
+        </material>
+      </visual>
+      <collision name="side_left_collision">
+        <geometry><sphere><radius>0.05</radius></sphere></geometry>
+        <surface>
+          <!-- Passive caster: contact is retained, but lateral scrub must be
+               very small so the swivel joint can align under load. -->
+          <friction><ode><mu>0.03</mu><mu2>0.03</mu2></ode></friction>
+        </surface>
+      </collision>
+    </link>
+
+    <link name="side_right_caster">
+      <pose>1.460 -0.34 0.05 0 0 0</pose>
+      <inertial><mass>1</mass><inertia><ixx>0.002</ixx><iyy>0.002</iyy><izz>0.002</izz></inertia></inertial>
+    </link>
+    <link name="side_right_link">
+      <pose relative_to="side_right_caster">-0.050 0 0 0 0 0</pose>
+      <inertial>
+        <mass>3</mass>
+        <inertia>
+          <ixx>0.004</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.006</iyy><iyz>0</iyz><izz>0.004</izz>
+        </inertia>
+      </inertial>
+      <visual name="side_right_visual">
+        <pose>0 0 0 1.5708 0 0</pose>
+        <geometry><cylinder><radius>0.05</radius><length>0.09</length></cylinder></geometry>
+        <material>
+          <ambient>0.26 0.26 0.26 1</ambient>
+          <diffuse>0.26 0.26 0.26 1</diffuse>
+        </material>
+      </visual>
+      <collision name="side_right_collision">
+        <geometry><sphere><radius>0.05</radius></sphere></geometry>
+        <surface>
+          <friction><ode><mu>0.03</mu><mu2>0.03</mu2></ode></friction>
+        </surface>
+      </collision>
+    </link>
+
+    <!-- 4A left dock lidar: stand on corpus, floor → bottom = 0.10, center z = 0.135 -->
+    <link name="lidar_left">
+      <pose>1.71 0.385 0.135 0 0 0.785398</pose>
+      <inertial>
+        <mass>0.2</mass>
+        <inertia>
+          <ixx>0.0001</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.0001</iyy><iyz>0</iyz><izz>0.0001</izz>
+        </inertia>
+      </inertial>
+      <visual name="lidar_left_visual">
+        <geometry><cylinder><radius>0.025</radius><length>0.03</length></cylinder></geometry>
+        <material>
+          <ambient>0.08 0.40 0.75 1</ambient>
+          <diffuse>0.08 0.40 0.75 1</diffuse>
+        </material>
+      </visual>
+      <visual name="lidar_left_stand">
+        <pose>0 0 -0.025 0 0 -0.785398</pose>
+        <geometry><box><size>0.05 0.05 0.02</size></box></geometry>
+        <material>
+          <ambient>0.30 0.32 0.34 1</ambient>
+          <diffuse>0.30 0.32 0.34 1</diffuse>
+        </material>
+      </visual>
+      <collision name="lidar_left_collision">
+        <geometry><cylinder><radius>0.025</radius><length>0.03</length></cylinder></geometry>
+      </collision>
+    </link>
+
+    <link name="lidar_right">
+      <pose>1.71 -0.385 0.135 0 0 -0.785398</pose>
+      <inertial>
+        <mass>0.2</mass>
+        <inertia>
+          <ixx>0.0001</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.0001</iyy><iyz>0</iyz><izz>0.0001</izz>
+        </inertia>
+      </inertial>
+      <visual name="lidar_right_visual">
+        <geometry><cylinder><radius>0.025</radius><length>0.03</length></cylinder></geometry>
+        <material>
+          <ambient>0.42 0.11 0.60 1</ambient>
+          <diffuse>0.42 0.11 0.60 1</diffuse>
+        </material>
+      </visual>
+      <visual name="lidar_right_stand">
+        <pose>0 0 -0.025 0 0 0.785398</pose>
+        <geometry><box><size>0.05 0.05 0.02</size></box></geometry>
+        <material>
+          <ambient>0.30 0.32 0.34 1</ambient>
+          <diffuse>0.30 0.32 0.34 1</diffuse>
+        </material>
+      </visual>
+      <collision name="lidar_right_collision">
+        <geometry><cylinder><radius>0.025</radius><length>0.03</length></cylinder></geometry>
+      </collision>
+    </link>
+
+    <joint name="left_wheel_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>left_wheel_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.79769e+308</lower>
+          <upper>1.79769e+308</upper>
+          <effort>400</effort>
+          <velocity>20</velocity>
+        </limit>
+        <dynamics><damping>0.01</damping><friction>0.0</friction></dynamics>
+      </axis>
+    </joint>
+    <joint name="right_wheel_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>right_wheel_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.79769e+308</lower>
+          <upper>1.79769e+308</upper>
+          <effort>400</effort>
+          <velocity>20</velocity>
+        </limit>
+        <dynamics><damping>0.01</damping><friction>0.0</friction></dynamics>
+      </axis>
+    </joint>
+    <joint name="drive_steering_joint" type="revolute">
+      <parent>base_link</parent><child>drive_steering_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>-1.5707963</lower><upper>1.5707963</upper><effort>5000</effort><velocity>1.5707963</velocity></limit>
+        <!-- Smooth steering actuator; excessive stiffness makes the tall
+             pallet stacker rock whenever the wheel angle changes. -->
+        <dynamics><damping>8</damping><friction>1</friction></dynamics>
+      </axis>
+    </joint>
+    <joint name="drive_wheel_joint" type="revolute">
+      <parent>drive_steering_link</parent><child>drive_wheel_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.79769e+308</lower><upper>1.79769e+308</upper>
+          <effort>2500</effort><velocity>10</velocity>
+        </limit>
+        <dynamics><damping>0.1</damping><friction>0.0</friction></dynamics>
+      </axis>
+    </joint>
+    <joint name="side_left_caster_joint" type="revolute">
+      <parent>base_link</parent><child>side_left_caster</child>
+      <axis><xyz>0 0 1</xyz><limit><lower>-1.79769e+308</lower><upper>1.79769e+308</upper><effort>100</effort><velocity>20</velocity></limit><dynamics><damping>3</damping><friction>0.2</friction></dynamics></axis>
+    </joint>
+    <joint name="side_left_joint" type="revolute">
+      <parent>side_left_caster</parent><child>side_left_link</child>
+      <axis><xyz>0 1 0</xyz><limit><lower>-1.79769e+308</lower><upper>1.79769e+308</upper><effort>100</effort><velocity>20</velocity></limit><dynamics><damping>0.02</damping><friction>0.0</friction></dynamics></axis>
+    </joint>
+    <joint name="side_right_caster_joint" type="revolute">
+      <parent>base_link</parent><child>side_right_caster</child>
+      <axis><xyz>0 0 1</xyz><limit><lower>-1.79769e+308</lower><upper>1.79769e+308</upper><effort>100</effort><velocity>20</velocity></limit><dynamics><damping>3</damping><friction>0.2</friction></dynamics></axis>
+    </joint>
+    <joint name="side_right_joint" type="revolute">
+      <parent>side_right_caster</parent><child>side_right_link</child>
+      <axis><xyz>0 1 0</xyz><limit><lower>-1.79769e+308</lower><upper>1.79769e+308</upper><effort>100</effort><velocity>20</velocity></limit><dynamics><damping>0.02</damping><friction>0.0</friction></dynamics></axis>
+    </joint>
+    <joint name="lidar_left_joint" type="fixed">
+      <parent>base_link</parent><child>lidar_left</child>
+    </joint>
+    <joint name="lidar_right_joint" type="fixed">
+      <parent>base_link</parent><child>lidar_right</child>
+    </joint>
+    <!-- The joint controller drives the physical wheel.  Contact physics still
+         determines chassis motion; feedback is always read from the joint. -->
+  </model>
+</sdf>

@@ -1,0 +1,22 @@
+{
+  "profile": "sim_factor_legacy",
+  "purpose": "Historical simulator factor baseline; algorithm from archieve",
+  "implementation": "archived mapping pipeline (original workspace path unavailable)",
+  "method": "factor",
+  "source": "sim",
+  "cameras": ["up"],
+  "parameters": {
+    "use_encoder": true,
+    "deskew_mode": "full_se2",
+    "synthesize_beam_times": true,
+    "factor_mode": true,
+    "frontend_icp": "submap",
+    "lidar_seq_target": "submap",
+    "submap_keyframes": 10,
+    "estimate_scale": false,
+    "calibrate_dt": false,
+    "skip_turn_wz": 0.15,
+    "map_min_hits": 5
+  },
+  "coordinate_policy": "evaluate raw and rigid SE(2)-normalized maps; never scale or reflect"
+}

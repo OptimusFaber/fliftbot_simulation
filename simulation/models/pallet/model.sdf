@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <!--
+    test-model-2 pallet — EUR 1.20 x 0.80 x 0.15 m.
+    Dynamic physical cargo. The mission never changes its pose: the forks lift
+    it through collision contact. Fork tunnels run between three visual runners.
+  -->
+  <model name="wooden_pallet_0_8x1_2">
+    <static>false</static>
+    <self_collide>false</self_collide>
+
+    <link name="pallet">
+      <inertial>
+        <pose>0 0 0.075 0 0 0</pose>
+        <mass>25.0</mass>
+        <inertia>
+          <ixx>1.380</ixx><iyy>3.047</iyy><izz>4.333</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+        </inertia>
+      </inertial>
+
+      <visual name="top_board_1"><pose>-0.525 0 0.125 0 0 0</pose><geometry><box><size>0.145 0.80 0.05</size></box></geometry><material><ambient>0.32 0.16 0.055 1</ambient><diffuse>0.62 0.34 0.12 1</diffuse></material></visual>
+      <visual name="top_board_2"><pose>-0.350 0 0.125 0 0 0</pose><geometry><box><size>0.145 0.80 0.05</size></box></geometry><material><ambient>0.32 0.16 0.055 1</ambient><diffuse>0.62 0.34 0.12 1</diffuse></material></visual>
+      <visual name="top_board_3"><pose>-0.175 0 0.125 0 0 0</pose><geometry><box><size>0.145 0.80 0.05</size></box></geometry><material><ambient>0.32 0.16 0.055 1</ambient><diffuse>0.62 0.34 0.12 1</diffuse></material></visual>
+      <visual name="top_board_4"><pose>0.000 0 0.125 0 0 0</pose><geometry><box><size>0.145 0.80 0.05</size></box></geometry><material><ambient>0.32 0.16 0.055 1</ambient><diffuse>0.62 0.34 0.12 1</diffuse></material></visual>
+      <visual name="top_board_5"><pose>0.175 0 0.125 0 0 0</pose><geometry><box><size>0.145 0.80 0.05</size></box></geometry><material><ambient>0.32 0.16 0.055 1</ambient><diffuse>0.62 0.34 0.12 1</diffuse></material></visual>
+      <visual name="top_board_6"><pose>0.350 0 0.125 0 0 0</pose><geometry><box><size>0.145 0.80 0.05</size></box></geometry><material><ambient>0.32 0.16 0.055 1</ambient><diffuse>0.62 0.34 0.12 1</diffuse></material></visual>
+      <visual name="top_board_7"><pose>0.525 0 0.125 0 0 0</pose><geometry><box><size>0.145 0.80 0.05</size></box></geometry><material><ambient>0.32 0.16 0.055 1</ambient><diffuse>0.62 0.34 0.12 1</diffuse></material></visual>
+
+      <!-- Runners support the dynamic pallet on the floor.  Their collision
+           geometry leaves two fork tunnels centred at y=±0.1825 m. -->
+      <visual name="runner_left">
+        <pose>0 -0.35 0.05 0 0 0</pose>
+        <geometry><box><size>1.20 0.10 0.10</size></box></geometry>
+        <material><ambient>0.28 0.14 0.05 1</ambient><diffuse>0.55 0.30 0.10 1</diffuse></material>
+      </visual>
+      <collision name="runner_left_collision">
+        <pose>0 -0.35 0.05 0 0 0</pose>
+        <geometry><box><size>1.20 0.10 0.10</size></box></geometry>
+      </collision>
+      <visual name="runner_center">
+        <pose>0 0 0.05 0 0 0</pose>
+        <geometry><box><size>1.20 0.145 0.10</size></box></geometry>
+        <material><ambient>0.28 0.14 0.05 1</ambient><diffuse>0.55 0.30 0.10 1</diffuse></material>
+      </visual>
+      <collision name="runner_center_collision">
+        <pose>0 0 0.05 0 0 0</pose>
+        <geometry><box><size>1.20 0.145 0.10</size></box></geometry>
+      </collision>
+      <visual name="runner_right">
+        <pose>0 0.35 0.05 0 0 0</pose>
+        <geometry><box><size>1.20 0.10 0.10</size></box></geometry>
+        <material><ambient>0.28 0.14 0.05 1</ambient><diffuse>0.55 0.30 0.10 1</diffuse></material>
+      </visual>
+      <collision name="runner_right_collision">
+        <pose>0 0.35 0.05 0 0 0</pose>
+        <geometry><box><size>1.20 0.10 0.10</size></box></geometry>
+      </collision>
+
+      <!-- Deck underside is z=0.14; fork top at zero lift is z=0.13. -->
+      <collision name="deck_collision">
+        <pose>0 0 0.155 0 0 0</pose>
+        <geometry><box><size>1.20 0.80 0.03</size></box></geometry>
+      </collision>
+
+    </link>
+  </model>
+</sdf>

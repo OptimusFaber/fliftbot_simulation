@@ -1,0 +1,137 @@
+# fliftbot_simulation
+
+Единый каталог симуляции Fliftbot: Gazebo Fortress, модель робота, все миры,
+ROS↔Gazebo bridge, управление, replay и синхронная запись датчиков.
+Базовый запуск самодостаточен: соседние проекты и локальный Fuel-кэш не нужны.
+
+| Каталог | Ответственность |
+|---|---|
+| `fliftbot_simulation` | Робот в симуляции, миры, датчики, teleop, replay и симуляционные записи |
+| `fliftbot_map_build` | Офлайн-построение карты из записей |
+| `fliftbot_mapping` / `realtime_mapping` | Существующие алгоритмы mapping и live-локализация |
+| `DePHAN_LiDAR` | Драйвер и запись физического DePHAN |
+
+`fliftbot_sim` — сохранённое имя установленного ROS-пакета. Физическая запись
+и live-локализация остаются в соответствующих драйверах и проектах.
+
+## Установка и запуск
+
+Проверенная среда: Ubuntu 22.04, ROS 2 Humble, Ignition Gazebo Fortress,
+системный Python 3.10 (`/usr/bin/python3`). GPU-датчикам нужен работающий
+рендеринг и драйвер, включая запуск сервера через `--headless`.
+
+Клонируйте репозиторий как `WORKSPACE/fliftbot_simulation`. Сборочные каталоги
+создаются рядом: `WORKSPACE/{build,install,log}`.
+
+```bash
+cd WORKSPACE/fliftbot_simulation
+source /opt/ros/humble/setup.bash
+# rosdep должен быть установлен и инициализирован в системе
+rosdep install --from-paths . --ignore-src -r -y --rosdistro humble
+./sim.sh build
+./sim.sh verify
+
+# Терминал 1: мир, робот, bridge и контроллеры одной командой
+./sim.sh up room dephan --lidar-rate 25 --odom-rate 20
+
+# Терминал 2: управление
+./sim.sh teleop
+
+# Терминал 3: проверка живых датчиков
+./sim.sh check
+```
+
+`up` ждёт как минимум двух разных simulation timestamps на `/clock`, `/odom`,
+`/lidar_top/scan`, `/camera_up/image`, `/wheel_odometry` и `/wheel_encoder_odom`.
+При ошибке возвращает ненулевой код и путь к логам. Ctrl+C завершает запущенные
+им процессы Gazebo и ROS. Повторный `up` для того же каталога данных отклоняется.
+
+```bash
+./sim.sh up warehouse 2d
+./sim.sh up bs pandar --headless
+./sim.sh up test_polygon 2d --headless --duration 5
+./sim.sh maps
+./sim.sh help
+```
+
+`--duration` у `up` задаёт секунды **wall time после готовности** для smoke-проверки.
+Частоты лидара: 10/20 Гц; 25 Гц только для DePHAN. Колёсная одометрия: 10/20 Гц.
+По умолчанию: `warehouse`, `2d`, лидар 10 Гц, одометрия 20 Гц.
+
+Прежние команды `scripts/simulator/{gazebo,bridges,teleop}.sh` сохранены для
+раздельного запуска. После смены мира или лидара перезапустите симуляцию и bridge.
+
+## Все карты и данные
+
+| Мир | Назначение | Файл |
+|---|---|---|
+| `warehouse` | Склад с моделями OpenRobotics/MovAi | `simulation/maps/warehouse/world.sdf` |
+| `room` | Измеренная комната; alias `real_room` | `simulation/maps/room/world.sdf` |
+| `bs` | Склад 95 × 30 м с потолочными метками | `simulation/maps/bs/world.sdf` |
+| `test_polygon` | Тестовый полигон | `simulation/maps/test_polygon/world.sdf` |
+| `loader_polygon` | Калибровочный мир | `simulation/experiments/worlds/loader_polygon.sdf` |
+| `wheel_calibration` | Проверка колёсной модели | `simulation/experiments/worlds/wheel_calibration.sdf` |
+
+Все исходные миры, локальные модели, meshes, текстуры, справочные карты BS и
+JSONL-траектории сохранены. Шесть моделей из Fuel включены обычными файлами;
+абсолютных ссылок на `~/.ignition` нет. Источники перечислены в
+[`THIRD_PARTY.md`](THIRD_PARTY.md). Подробный каталог —
+[`simulation/maps/README.md`](simulation/maps/README.md).
+
+Исходный внешний `assignment.yaml` отсутствовал ещё до объединения.
+155 меток сохранены в `simulation/config/bs_markers.yaml` из существующего
+`bs/world.sdf`: коды, координаты, размеры и фактические высоты. Исходные имена
+меток не восстанавливались; локальные имена обозначают группы высот.
+Генератор BS использует этот snapshot. Готовые миры не изменялись.
+
+Сырые записи и результаты других проектов остаются в `../ros-data`;
+они не являются мирами Gazebo и не включаются в Git.
+Утверждённых Nav2-карт в `simulation/maps/*/navigation` сейчас нет.
+Существующие reference occupancy-карты BS находятся в `simulation/reference/bs`.
+
+## Запись и replay
+
+После `up`, в другом терминале:
+
+```bash
+# WHEEL_HZ CAMERA_HZ [OUTPUT_DIR [DURATION_S]]
+./sim.sh record 20 10 /tmp/sim_run 10
+
+# Для room: готовый GT-трек включён в репозиторий
+./sim.sh replay
+```
+
+Запись: `lidar/horizon/*.npz`, `lidar/encoder.jsonl`, `lidar/odom.json`,
+`lidar/lidar.config`; `camera/nav_video.mp4`, timestamps, колёсные данные и
+калибровка; общий `recording_manifest.json`. Длительность записи измеряется
+в **simulation time**. Колёсные данные берутся из измеренных joint state,
+GT `/odom` сохраняется отдельно.
+
+По умолчанию: `../ros-data/recordings/sim/YYYYMMDD/HHMMSS_LIDAR_SCENE`.
+Переопределение для всех команд: `export ROS_DATA_ROOT=/path/to/ros-data`.
+Логи `up` и активный профиль: `$ROS_DATA_ROOT/.runtime/`.
+
+Симулятор сохраняет прежний NPZ/JSONL-формат. Поддержка этого формата в новых
+офлайн-конвертерах проверяется отдельно; объединение каталогов не меняет
+`fliftbot_map_build`, live-локализацию или запись физического DePHAN.
+Старые SLAM/replay-сценарии и опциональная постобработка через
+`fliftbot_mapping` описаны в [`docs/legacy_workflows.md`](docs/legacy_workflows.md).
+
+## Проверки и GitHub
+
+```bash
+./sim.sh verify
+./sim.sh build
+./sim.sh up room dephan --headless --lidar-rate 25 --duration 3
+```
+
+`verify` проверяет контрольные суммы миров, моделей, reference-карт и треков,
+локальные URI и COLLADA-текстуры, Python/Bash-синтаксис, установку ресурсов
+через setuptools и регрессионные тесты кинематики, торможения, replay и датчиков.
+Тот же offline-набор выполняется GitHub Actions. Для него достаточно
+`python3-{numpy,yaml,opencv,pytest,setuptools}`; ROS не требуется.
+
+Проверки миграции: [`docs/VALIDATION.md`](docs/VALIDATION.md).
+Сборочные выходы, runtime-модели, видео новых запусков и записи исключены
+через `.gitignore`. Репозиторий публикуется отдельно от общего workspace;
+`origin` настроен на `OptimusFaber/fliftbot_simulation`.

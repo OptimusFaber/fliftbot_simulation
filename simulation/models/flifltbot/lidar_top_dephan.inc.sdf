@@ -1,0 +1,106 @@
+    <!-- DePHAN M360, mechanical 2D lidar.
+         The link origin is the optical scan plane: (1.37, +0.315, 2.04) m
+         from the rear-wheel rotation centre.  Visual dimensions follow the
+         112 x 109 x 215 mm housing; geometry is intentionally primitive so
+         the sensor remains cheap to render. -->
+    <link name="lidar_top">
+      <pose>1.37 0.315 2.04 0 0 0</pose>
+      <inertial>
+        <mass>1.5</mass>
+        <inertia>
+          <ixx>0.006</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.006</iyy><iyz>0</iyz><izz>0.003</izz>
+        </inertia>
+      </inertial>
+
+      <!-- White lower electronics housing. -->
+      <visual name="dephan_body_visual">
+        <pose>0 0 -0.1075 0 0 0</pose>
+        <geometry><cylinder><radius>0.056</radius><length>0.145</length></cylinder></geometry>
+        <material>
+          <ambient>0.78 0.80 0.82 1</ambient>
+          <diffuse>0.88 0.90 0.92 1</diffuse>
+          <specular>0.25 0.25 0.25 1</specular>
+        </material>
+      </visual>
+      <!-- Slightly wider shoulder below the rotating optical head. -->
+      <visual name="dephan_shoulder_visual">
+        <pose>0 0 -0.0475 0 0 0</pose>
+        <geometry><cylinder><radius>0.061</radius><length>0.025</length></cylinder></geometry>
+        <material>
+          <ambient>0.76 0.78 0.80 1</ambient>
+          <diffuse>0.86 0.88 0.90 1</diffuse>
+        </material>
+      </visual>
+      <!-- Dark translucent-looking scan window and top cap. -->
+      <visual name="dephan_scan_window_visual">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry><cylinder><radius>0.0545</radius><length>0.070</length></cylinder></geometry>
+        <material>
+          <ambient>0.025 0.035 0.045 1</ambient>
+          <diffuse>0.055 0.075 0.090 1</diffuse>
+          <specular>0.65 0.65 0.65 1</specular>
+        </material>
+      </visual>
+      <visual name="dephan_top_cap_visual">
+        <pose>0 0 0.038 0 0 0</pose>
+        <geometry><cylinder><radius>0.056</radius><length>0.008</length></cylinder></geometry>
+        <material>
+          <ambient>0.14 0.14 0.15 1</ambient>
+          <diffuse>0.20 0.20 0.21 1</diffuse>
+        </material>
+      </visual>
+      <!-- Vertical tube: from the DePHAN underside down to the 2A extension
+           directly below the scan plane. -->
+      <visual name="dephan_mount_visual">
+        <pose>0 0 -0.5625 0 0 0</pose>
+        <geometry><cylinder><radius>0.022</radius><length>0.765</length></cylinder></geometry>
+        <material>
+          <ambient>0.24 0.26 0.28 1</ambient>
+          <diffuse>0.32 0.34 0.36 1</diffuse>
+        </material>
+      </visual>
+      <!-- 2A extends from its original end (1.31, .385, 1.095) to the
+           vertical DePHAN projection (1.37, .315, 1.095). -->
+      <visual name="dephan_2a_extension_visual">
+        <pose>-0.030 0.035 -0.945 0 1.5708 -0.86217</pose>
+        <geometry><cylinder><radius>0.022</radius><length>0.0922</length></cylinder></geometry>
+        <material>
+          <ambient>0.24 0.26 0.28 1</ambient>
+          <diffuse>0.32 0.34 0.36 1</diffuse>
+        </material>
+      </visual>
+      <!-- Diagonal tube: from the DePHAN underside to the opposite lower
+           arm 2B.  It stays in front of 3C (X >= 1.31), never through it. -->
+      <visual name="dephan_crossbar_brace_visual">
+        <pose>-0.030 -0.350 -0.5625 0 2.3990 -1.6563</pose>
+        <geometry><cylinder><radius>0.022</radius><length>1.0382</length></cylinder></geometry>
+        <material>
+          <ambient>0.24 0.26 0.28 1</ambient>
+          <diffuse>0.32 0.34 0.36 1</diffuse>
+        </material>
+      </visual>
+      <collision name="dephan_body_collision">
+        <pose>0 0 -0.0725 0 0 0</pose>
+        <geometry><cylinder><radius>0.056</radius><length>0.215</length></cylinder></geometry>
+      </collision>
+
+      <sensor name="scan_top" type="gpu_lidar">
+        <always_on>true</always_on>
+        <update_rate>__LIDAR_RATE__</update_rate>
+        <topic>lidar_top/scan</topic>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>2300</samples>
+              <resolution>1</resolution>
+              <min_angle>-3.14159265</min_angle>
+              <max_angle>3.14159265</max_angle>
+            </horizontal>
+          </scan>
+          <range><min>0.05</min><max>150.0</max><resolution>0.001</resolution></range>
+          <noise><type>gaussian</type><mean>0.0</mean><stddev>0.02</stddev></noise>
+        </lidar>
+        <ignition_frame_id>lidar_top</ignition_frame_id>
+      </sensor>
+    </link>

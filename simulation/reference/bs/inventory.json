@@ -1,0 +1,9001 @@
+{
+  "hall": {
+    "length": 95,
+    "width": 30,
+    "height": 8.5
+  },
+  "mesh_triangles": {
+    "core_bundle": 9600,
+    "shelf_bundle": 2160,
+    "paper_roll": 320,
+    "single_core": 96
+  },
+  "batch_mesh_triangles": {
+    "scene_batch_000": 12,
+    "scene_batch_001": 36,
+    "scene_batch_002": 12,
+    "scene_batch_003": 36,
+    "scene_batch_004": 288,
+    "scene_batch_005": 48,
+    "scene_batch_006": 12,
+    "scene_batch_007": 12,
+    "scene_batch_008": 12,
+    "scene_batch_009": 12,
+    "scene_batch_010": 36,
+    "scene_batch_011": 12,
+    "scene_batch_012": 48,
+    "scene_batch_013": 72,
+    "scene_batch_014": 360,
+    "scene_batch_015": 16704,
+    "scene_batch_016": 1040,
+    "scene_batch_017": 2928,
+    "scene_batch_018": 2868,
+    "scene_batch_019": 8048,
+    "scene_batch_020": 11624,
+    "scene_batch_021": 11148,
+    "scene_batch_022": 12,
+    "scene_batch_023": 12,
+    "scene_batch_024": 3672,
+    "scene_batch_025": 712,
+    "scene_batch_026": 540
+  },
+  "batch_tile_size_m": 1000.0,
+  "models": [
+    {
+      "name": "restroom_block",
+      "kind": "restroom",
+      "pose": [
+        6.0,
+        2.25,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        12,
+        4.5
+      ]
+    },
+    {
+      "name": "toilet_stairs",
+      "kind": "stairs",
+      "pose": [
+        0.5,
+        6.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.0,
+        4.0
+      ]
+    },
+    {
+      "name": "fixed_machine_outline",
+      "kind": "fixed_machine",
+      "pose": [
+        15.15,
+        17.25,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        6.7,
+        10.5
+      ]
+    },
+    {
+      "name": "pallet_buffer_0",
+      "kind": "buffers",
+      "pose": [
+        36.815,
+        14.3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.5699999999999998,
+        5.85
+      ]
+    },
+    {
+      "name": "pallet_buffer_1",
+      "kind": "buffers",
+      "pose": [
+        38.445,
+        14.3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.5699999999999998,
+        5.85
+      ]
+    },
+    {
+      "name": "pallet_buffer_2",
+      "kind": "buffers",
+      "pose": [
+        40.075,
+        14.3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.5699999999999998,
+        5.85
+      ]
+    },
+    {
+      "name": "pallet_buffer_3",
+      "kind": "buffers",
+      "pose": [
+        41.705,
+        14.3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.5699999999999998,
+        5.85
+      ]
+    },
+    {
+      "name": "pallet_buffer_4",
+      "kind": "buffers",
+      "pose": [
+        43.335,
+        14.3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.5699999999999998,
+        5.85
+      ]
+    },
+    {
+      "name": "pallet_buffer_5",
+      "kind": "buffers",
+      "pose": [
+        44.965,
+        14.3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.5699999999999998,
+        5.85
+      ]
+    },
+    {
+      "name": "heating_chamber_0",
+      "kind": "chambers",
+      "pose": [
+        36.815,
+        4.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.63,
+        8.0
+      ]
+    },
+    {
+      "name": "heating_chamber_1",
+      "kind": "chambers",
+      "pose": [
+        38.445,
+        4.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.63,
+        8.0
+      ]
+    },
+    {
+      "name": "heating_chamber_2",
+      "kind": "chambers",
+      "pose": [
+        40.075,
+        4.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.63,
+        8.0
+      ]
+    },
+    {
+      "name": "heating_chamber_3",
+      "kind": "chambers",
+      "pose": [
+        41.705,
+        4.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.63,
+        8.0
+      ]
+    },
+    {
+      "name": "heating_chamber_4",
+      "kind": "chambers",
+      "pose": [
+        43.335,
+        4.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.63,
+        8.0
+      ]
+    },
+    {
+      "name": "heating_chamber_5",
+      "kind": "chambers",
+      "pose": [
+        44.965,
+        4.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.63,
+        8.0
+      ]
+    },
+    {
+      "name": "heating_chamber_6",
+      "kind": "chambers",
+      "pose": [
+        46.595,
+        4.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.63,
+        8.0
+      ]
+    },
+    {
+      "name": "heating_chamber_7",
+      "kind": "chambers",
+      "pose": [
+        48.225,
+        4.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.63,
+        8.0
+      ]
+    },
+    {
+      "name": "heating_chamber_8",
+      "kind": "chambers",
+      "pose": [
+        49.855,
+        4.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.63,
+        8.0
+      ]
+    },
+    {
+      "name": "heating_chamber_9",
+      "kind": "chambers",
+      "pose": [
+        51.485,
+        4.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.63,
+        8.0
+      ]
+    },
+    {
+      "name": "heating_chamber_10",
+      "kind": "chambers",
+      "pose": [
+        53.114999999999995,
+        4.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.63,
+        8.0
+      ]
+    },
+    {
+      "name": "heating_chamber_11",
+      "kind": "chambers",
+      "pose": [
+        54.745,
+        4.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.63,
+        8.0
+      ]
+    },
+    {
+      "name": "robot_safety_cell",
+      "kind": "robot_cell",
+      "pose": [
+        30.9,
+        14.3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        4.8,
+        6
+      ]
+    },
+    {
+      "name": "robot_pallet_place_0",
+      "kind": "robot_pallet_places",
+      "pose": [
+        29.8,
+        12.6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.4500000000000002,
+        1.5
+      ]
+    },
+    {
+      "name": "robot_pallet_place_1",
+      "kind": "robot_pallet_places",
+      "pose": [
+        32.0,
+        12.6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.4500000000000002,
+        1.5
+      ]
+    },
+    {
+      "name": "ceiling_marker_000_16367",
+      "kind": "ceiling_markers",
+      "pose": [
+        30.0,
+        13.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_001_1285",
+      "kind": "ceiling_markers",
+      "pose": [
+        33.0,
+        13.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_002_33",
+      "kind": "ceiling_markers",
+      "pose": [
+        36.0,
+        13.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_003_27",
+      "kind": "ceiling_markers",
+      "pose": [
+        57.0,
+        8.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_004_14831",
+      "kind": "ceiling_markers",
+      "pose": [
+        54.0,
+        8.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_005_645",
+      "kind": "ceiling_markers",
+      "pose": [
+        51.0,
+        8.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_006_31711",
+      "kind": "ceiling_markers",
+      "pose": [
+        48.0,
+        8.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_007_9",
+      "kind": "ceiling_markers",
+      "pose": [
+        45.0,
+        8.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_008_15163",
+      "kind": "ceiling_markers",
+      "pose": [
+        42.0,
+        8.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_009_31743",
+      "kind": "ceiling_markers",
+      "pose": [
+        39.0,
+        8.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_010_73",
+      "kind": "ceiling_markers",
+      "pose": [
+        36.0,
+        8.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_011_133",
+      "kind": "ceiling_markers",
+      "pose": [
+        33.0,
+        8.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_012_3171",
+      "kind": "ceiling_markers",
+      "pose": [
+        30.0,
+        8.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_013_15871",
+      "kind": "ceiling_markers",
+      "pose": [
+        27.0,
+        8.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_014_21847",
+      "kind": "ceiling_markers",
+      "pose": [
+        24.0,
+        8.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_015_2047",
+      "kind": "ceiling_markers",
+      "pose": [
+        21.0,
+        8.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_016_11475",
+      "kind": "ceiling_markers",
+      "pose": [
+        18.0,
+        8.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_017_69",
+      "kind": "ceiling_markers",
+      "pose": [
+        15.0,
+        8.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_018_16127",
+      "kind": "ceiling_markers",
+      "pose": [
+        57.0,
+        11.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_019_16351",
+      "kind": "ceiling_markers",
+      "pose": [
+        54.0,
+        11.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_020_1",
+      "kind": "ceiling_markers",
+      "pose": [
+        51.0,
+        11.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_021_11711",
+      "kind": "ceiling_markers",
+      "pose": [
+        48.0,
+        11.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_022_32767",
+      "kind": "ceiling_markers",
+      "pose": [
+        45.0,
+        11.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_023_127",
+      "kind": "ceiling_markers",
+      "pose": [
+        42.0,
+        11.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_024_385",
+      "kind": "ceiling_markers",
+      "pose": [
+        39.0,
+        11.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_025_22527",
+      "kind": "ceiling_markers",
+      "pose": [
+        36.0,
+        11.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_026_30583",
+      "kind": "ceiling_markers",
+      "pose": [
+        33.0,
+        11.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_027_28671",
+      "kind": "ceiling_markers",
+      "pose": [
+        30.0,
+        11.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_028_19",
+      "kind": "ceiling_markers",
+      "pose": [
+        27.0,
+        11.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_029_261",
+      "kind": "ceiling_markers",
+      "pose": [
+        24.0,
+        11.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_030_2193",
+      "kind": "ceiling_markers",
+      "pose": [
+        21.0,
+        11.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_031_24511",
+      "kind": "ceiling_markers",
+      "pose": [
+        18.0,
+        11.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_032_28543",
+      "kind": "ceiling_markers",
+      "pose": [
+        15.0,
+        11.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_033_517",
+      "kind": "ceiling_markers",
+      "pose": [
+        3.0,
+        6.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_034_49",
+      "kind": "ceiling_markers",
+      "pose": [
+        3.0,
+        9.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_035_6425",
+      "kind": "ceiling_markers",
+      "pose": [
+        3.0,
+        12.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_036_16095",
+      "kind": "ceiling_markers",
+      "pose": [
+        3.0,
+        15.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_037_24255",
+      "kind": "ceiling_markers",
+      "pose": [
+        3.0,
+        18.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_038_85",
+      "kind": "ceiling_markers",
+      "pose": [
+        3.0,
+        21.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_039_1185",
+      "kind": "ceiling_markers",
+      "pose": [
+        3.0,
+        24.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_040_14135",
+      "kind": "ceiling_markers",
+      "pose": [
+        3.0,
+        27.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_041_10837",
+      "kind": "ceiling_markers",
+      "pose": [
+        6.0,
+        6.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_042_511",
+      "kind": "ceiling_markers",
+      "pose": [
+        6.0,
+        9.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_043_585",
+      "kind": "ceiling_markers",
+      "pose": [
+        6.0,
+        12.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_044_15855",
+      "kind": "ceiling_markers",
+      "pose": [
+        6.0,
+        15.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_045_21887",
+      "kind": "ceiling_markers",
+      "pose": [
+        6.0,
+        18.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_046_3",
+      "kind": "ceiling_markers",
+      "pose": [
+        6.0,
+        21.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_047_4883",
+      "kind": "ceiling_markers",
+      "pose": [
+        6.0,
+        24.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_048_11565",
+      "kind": "ceiling_markers",
+      "pose": [
+        6.0,
+        27.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_049_22359",
+      "kind": "ceiling_markers",
+      "pose": [
+        9.0,
+        6.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_050_22447",
+      "kind": "ceiling_markers",
+      "pose": [
+        9.0,
+        9.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_051_24055",
+      "kind": "ceiling_markers",
+      "pose": [
+        9.0,
+        12.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_052_5",
+      "kind": "ceiling_markers",
+      "pose": [
+        9.0,
+        15.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_053_13107",
+      "kind": "ceiling_markers",
+      "pose": [
+        9.0,
+        18.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_054_30687",
+      "kind": "ceiling_markers",
+      "pose": [
+        9.0,
+        21.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_055_765",
+      "kind": "ceiling_markers",
+      "pose": [
+        9.0,
+        24.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_056_3855",
+      "kind": "ceiling_markers",
+      "pose": [
+        9.0,
+        27.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_057_2313",
+      "kind": "ceiling_markers",
+      "pose": [
+        12.0,
+        6.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_058_28655",
+      "kind": "ceiling_markers",
+      "pose": [
+        12.0,
+        9.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_059_255",
+      "kind": "ceiling_markers",
+      "pose": [
+        12.0,
+        12.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_060_265",
+      "kind": "ceiling_markers",
+      "pose": [
+        12.0,
+        15.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_061_10023",
+      "kind": "ceiling_markers",
+      "pose": [
+        12.0,
+        18.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_062_23551",
+      "kind": "ceiling_markers",
+      "pose": [
+        12.0,
+        21.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_063_10965",
+      "kind": "ceiling_markers",
+      "pose": [
+        12.0,
+        24.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_064_1105",
+      "kind": "ceiling_markers",
+      "pose": [
+        12.0,
+        27.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "name": "ceiling_marker_065_28159",
+      "kind": "ceiling_markers",
+      "pose": [
+        36.8,
+        12.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_066_9435",
+      "kind": "ceiling_markers",
+      "pose": [
+        36.8,
+        13.25,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_067_15",
+      "kind": "ceiling_markers",
+      "pose": [
+        36.8,
+        14.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_068_15359",
+      "kind": "ceiling_markers",
+      "pose": [
+        36.8,
+        15.75,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_069_16375",
+      "kind": "ceiling_markers",
+      "pose": [
+        36.8,
+        17.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_070_16191",
+      "kind": "ceiling_markers",
+      "pose": [
+        38.44,
+        12.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_071_6343",
+      "kind": "ceiling_markers",
+      "pose": [
+        38.44,
+        13.25,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_072_771",
+      "kind": "ceiling_markers",
+      "pose": [
+        38.44,
+        14.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_073_28607",
+      "kind": "ceiling_markers",
+      "pose": [
+        38.44,
+        15.75,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_074_28639",
+      "kind": "ceiling_markers",
+      "pose": [
+        38.44,
+        17.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_075_2805",
+      "kind": "ceiling_markers",
+      "pose": [
+        40.08,
+        12.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_076_1057",
+      "kind": "ceiling_markers",
+      "pose": [
+        40.08,
+        13.25,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_077_23387",
+      "kind": "ceiling_markers",
+      "pose": [
+        40.08,
+        14.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_078_153",
+      "kind": "ceiling_markers",
+      "pose": [
+        40.08,
+        15.75,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_079_65",
+      "kind": "ceiling_markers",
+      "pose": [
+        40.08,
+        17.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_080_4421",
+      "kind": "ceiling_markers",
+      "pose": [
+        41.72,
+        12.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_081_1799",
+      "kind": "ceiling_markers",
+      "pose": [
+        41.72,
+        13.25,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_082_32511",
+      "kind": "ceiling_markers",
+      "pose": [
+        41.72,
+        14.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_083_7399",
+      "kind": "ceiling_markers",
+      "pose": [
+        41.72,
+        15.75,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_084_161",
+      "kind": "ceiling_markers",
+      "pose": [
+        41.72,
+        17.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_085_23515",
+      "kind": "ceiling_markers",
+      "pose": [
+        43.36,
+        12.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_086_145",
+      "kind": "ceiling_markers",
+      "pose": [
+        43.36,
+        13.25,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_087_31",
+      "kind": "ceiling_markers",
+      "pose": [
+        43.36,
+        14.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_088_24447",
+      "kind": "ceiling_markers",
+      "pose": [
+        43.36,
+        15.75,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_089_14335",
+      "kind": "ceiling_markers",
+      "pose": [
+        43.36,
+        17.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_090_28407",
+      "kind": "ceiling_markers",
+      "pose": [
+        45.0,
+        12.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_091_97",
+      "kind": "ceiling_markers",
+      "pose": [
+        45.0,
+        13.25,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_092_137",
+      "kind": "ceiling_markers",
+      "pose": [
+        45.0,
+        14.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_093_1365",
+      "kind": "ceiling_markers",
+      "pose": [
+        45.0,
+        15.75,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_094_16379",
+      "kind": "ceiling_markers",
+      "pose": [
+        45.0,
+        17.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_095_577",
+      "kind": "ceiling_markers",
+      "pose": [
+        36.8,
+        0.6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_096_14043",
+      "kind": "ceiling_markers",
+      "pose": [
+        36.8,
+        2.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_097_12285",
+      "kind": "ceiling_markers",
+      "pose": [
+        36.8,
+        4.3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_098_4369",
+      "kind": "ceiling_markers",
+      "pose": [
+        36.8,
+        6.15,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_099_7967",
+      "kind": "ceiling_markers",
+      "pose": [
+        36.8,
+        8.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_100_35",
+      "kind": "ceiling_markers",
+      "pose": [
+        38.43636363636363,
+        0.6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_101_14799",
+      "kind": "ceiling_markers",
+      "pose": [
+        38.43636363636363,
+        2.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_102_32639",
+      "kind": "ceiling_markers",
+      "pose": [
+        38.43636363636363,
+        4.3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_103_693",
+      "kind": "ceiling_markers",
+      "pose": [
+        38.43636363636363,
+        6.15,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_104_9947",
+      "kind": "ceiling_markers",
+      "pose": [
+        38.43636363636363,
+        8.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_105_21",
+      "kind": "ceiling_markers",
+      "pose": [
+        40.07272727272727,
+        0.6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_106_5397",
+      "kind": "ceiling_markers",
+      "pose": [
+        40.07272727272727,
+        2.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_107_32255",
+      "kind": "ceiling_markers",
+      "pose": [
+        40.07272727272727,
+        4.3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_108_7",
+      "kind": "ceiling_markers",
+      "pose": [
+        40.07272727272727,
+        6.15,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_109_6375",
+      "kind": "ceiling_markers",
+      "pose": [
+        40.07272727272727,
+        8.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_110_23295",
+      "kind": "ceiling_markers",
+      "pose": [
+        41.709090909090904,
+        0.6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_111_4095",
+      "kind": "ceiling_markers",
+      "pose": [
+        41.709090909090904,
+        2.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_112_521",
+      "kind": "ceiling_markers",
+      "pose": [
+        41.709090909090904,
+        4.3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_113_273",
+      "kind": "ceiling_markers",
+      "pose": [
+        41.709090909090904,
+        6.15,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_114_24415",
+      "kind": "ceiling_markers",
+      "pose": [
+        41.709090909090904,
+        8.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_115_30719",
+      "kind": "ceiling_markers",
+      "pose": [
+        43.345454545454544,
+        0.6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_116_14031",
+      "kind": "ceiling_markers",
+      "pose": [
+        43.345454545454544,
+        2.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_117_165",
+      "kind": "ceiling_markers",
+      "pose": [
+        43.345454545454544,
+        4.3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_118_22015",
+      "kind": "ceiling_markers",
+      "pose": [
+        43.345454545454544,
+        6.15,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_119_28087",
+      "kind": "ceiling_markers",
+      "pose": [
+        43.345454545454544,
+        8.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_120_17",
+      "kind": "ceiling_markers",
+      "pose": [
+        44.98181818181818,
+        0.6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_121_519",
+      "kind": "ceiling_markers",
+      "pose": [
+        44.98181818181818,
+        2.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_122_16255",
+      "kind": "ceiling_markers",
+      "pose": [
+        44.98181818181818,
+        4.3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_123_16319",
+      "kind": "ceiling_markers",
+      "pose": [
+        44.98181818181818,
+        6.15,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_124_67",
+      "kind": "ceiling_markers",
+      "pose": [
+        44.98181818181818,
+        8.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_125_13",
+      "kind": "ceiling_markers",
+      "pose": [
+        46.61818181818182,
+        0.6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_126_297",
+      "kind": "ceiling_markers",
+      "pose": [
+        46.61818181818182,
+        2.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_127_24571",
+      "kind": "ceiling_markers",
+      "pose": [
+        46.61818181818182,
+        4.3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_128_775",
+      "kind": "ceiling_markers",
+      "pose": [
+        46.61818181818182,
+        6.15,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_129_561",
+      "kind": "ceiling_markers",
+      "pose": [
+        46.61818181818182,
+        8.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_130_14331",
+      "kind": "ceiling_markers",
+      "pose": [
+        48.25454545454545,
+        0.6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_131_15999",
+      "kind": "ceiling_markers",
+      "pose": [
+        48.25454545454545,
+        2.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_132_1041",
+      "kind": "ceiling_markers",
+      "pose": [
+        48.25454545454545,
+        4.3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_133_45",
+      "kind": "ceiling_markers",
+      "pose": [
+        48.25454545454545,
+        6.15,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_134_8191",
+      "kind": "ceiling_markers",
+      "pose": [
+        48.25454545454545,
+        8.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_135_24575",
+      "kind": "ceiling_markers",
+      "pose": [
+        49.89090909090909,
+        0.6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_136_15351",
+      "kind": "ceiling_markers",
+      "pose": [
+        49.89090909090909,
+        2.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_137_129",
+      "kind": "ceiling_markers",
+      "pose": [
+        49.89090909090909,
+        4.3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_138_28095",
+      "kind": "ceiling_markers",
+      "pose": [
+        49.89090909090909,
+        6.15,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_139_30591",
+      "kind": "ceiling_markers",
+      "pose": [
+        49.89090909090909,
+        8.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_140_41",
+      "kind": "ceiling_markers",
+      "pose": [
+        51.527272727272724,
+        0.6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_141_5461",
+      "kind": "ceiling_markers",
+      "pose": [
+        51.527272727272724,
+        2.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_142_1023",
+      "kind": "ceiling_markers",
+      "pose": [
+        51.527272727272724,
+        4.3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_143_22191",
+      "kind": "ceiling_markers",
+      "pose": [
+        51.527272727272724,
+        6.15,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_144_1161",
+      "kind": "ceiling_markers",
+      "pose": [
+        51.527272727272724,
+        8.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_145_2121",
+      "kind": "ceiling_markers",
+      "pose": [
+        53.16363636363636,
+        0.6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_146_28383",
+      "kind": "ceiling_markers",
+      "pose": [
+        53.16363636363636,
+        2.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_147_16383",
+      "kind": "ceiling_markers",
+      "pose": [
+        53.16363636363636,
+        4.3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_148_21845",
+      "kind": "ceiling_markers",
+      "pose": [
+        53.16363636363636,
+        6.15,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_149_99",
+      "kind": "ceiling_markers",
+      "pose": [
+        53.16363636363636,
+        8.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_150_1155",
+      "kind": "ceiling_markers",
+      "pose": [
+        54.8,
+        0.6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_151_28143",
+      "kind": "ceiling_markers",
+      "pose": [
+        54.8,
+        2.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_152_2181",
+      "kind": "ceiling_markers",
+      "pose": [
+        54.8,
+        4.3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_153_257",
+      "kind": "ceiling_markers",
+      "pose": [
+        54.8,
+        6.15,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "ceiling_marker_154_28527",
+      "kind": "ceiling_markers",
+      "pose": [
+        54.8,
+        8.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "core_rack_0_0",
+      "kind": "racks",
+      "pose": [
+        38,
+        23,
+        0,
+        0,
+        0,
+        1.57079632679
+      ],
+      "footprint": [
+        2.2,
+        1.5
+      ]
+    },
+    {
+      "name": "core_rack_0_1",
+      "kind": "racks",
+      "pose": [
+        41,
+        23,
+        0,
+        0,
+        0,
+        1.57079632679
+      ],
+      "footprint": [
+        2.2,
+        1.5
+      ]
+    },
+    {
+      "name": "core_rack_0_2",
+      "kind": "racks",
+      "pose": [
+        44,
+        23,
+        0,
+        0,
+        0,
+        1.57079632679
+      ],
+      "footprint": [
+        2.2,
+        1.5
+      ]
+    },
+    {
+      "name": "core_rack_0_3",
+      "kind": "racks",
+      "pose": [
+        47,
+        23,
+        0,
+        0,
+        0,
+        1.57079632679
+      ],
+      "footprint": [
+        2.2,
+        1.5
+      ]
+    },
+    {
+      "name": "rear_core_stack_wrapped_00",
+      "kind": "wrapped_stock",
+      "pose": [
+        66.7,
+        12.8,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_01",
+      "kind": "rear_stock",
+      "pose": [
+        66.7,
+        14.26,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_02",
+      "kind": "rear_stock",
+      "pose": [
+        66.7,
+        15.72,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_03",
+      "kind": "rear_stock",
+      "pose": [
+        66.7,
+        20.1,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_04",
+      "kind": "rear_stock",
+      "pose": [
+        66.7,
+        21.56,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_05",
+      "kind": "rear_stock",
+      "pose": [
+        66.7,
+        23.02,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_06",
+      "kind": "rear_stock",
+      "pose": [
+        68.22,
+        12.8,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_07",
+      "kind": "rear_stock",
+      "pose": [
+        68.22,
+        14.26,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_08",
+      "kind": "rear_stock",
+      "pose": [
+        68.22,
+        15.72,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_wrapped_09",
+      "kind": "wrapped_stock",
+      "pose": [
+        68.22,
+        17.18,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_10",
+      "kind": "rear_stock",
+      "pose": [
+        68.22,
+        18.64,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_11",
+      "kind": "rear_stock",
+      "pose": [
+        68.22,
+        20.1,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_12",
+      "kind": "rear_stock",
+      "pose": [
+        68.22,
+        21.56,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_wrapped_13",
+      "kind": "wrapped_stock",
+      "pose": [
+        68.22,
+        23.02,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_14",
+      "kind": "rear_stock",
+      "pose": [
+        69.74,
+        12.8,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_15",
+      "kind": "rear_stock",
+      "pose": [
+        69.74,
+        14.26,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_wrapped_16",
+      "kind": "wrapped_stock",
+      "pose": [
+        69.74,
+        15.72,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_17",
+      "kind": "rear_stock",
+      "pose": [
+        69.74,
+        17.18,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_18",
+      "kind": "rear_stock",
+      "pose": [
+        69.74,
+        18.64,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_19",
+      "kind": "rear_stock",
+      "pose": [
+        69.74,
+        20.1,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_wrapped_20",
+      "kind": "wrapped_stock",
+      "pose": [
+        69.74,
+        21.56,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_21",
+      "kind": "rear_stock",
+      "pose": [
+        69.74,
+        23.02,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_22",
+      "kind": "rear_stock",
+      "pose": [
+        71.26,
+        12.8,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_wrapped_23",
+      "kind": "wrapped_stock",
+      "pose": [
+        71.26,
+        14.26,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_24",
+      "kind": "rear_stock",
+      "pose": [
+        71.26,
+        15.72,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_25",
+      "kind": "rear_stock",
+      "pose": [
+        71.26,
+        17.18,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_26",
+      "kind": "rear_stock",
+      "pose": [
+        71.26,
+        18.64,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_wrapped_27",
+      "kind": "wrapped_stock",
+      "pose": [
+        71.26,
+        20.1,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_28",
+      "kind": "rear_stock",
+      "pose": [
+        71.26,
+        21.56,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_29",
+      "kind": "rear_stock",
+      "pose": [
+        71.26,
+        23.02,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_wrapped_30",
+      "kind": "wrapped_stock",
+      "pose": [
+        72.78,
+        12.8,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_31",
+      "kind": "rear_stock",
+      "pose": [
+        72.78,
+        14.26,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_32",
+      "kind": "rear_stock",
+      "pose": [
+        72.78,
+        15.72,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_33",
+      "kind": "rear_stock",
+      "pose": [
+        72.78,
+        17.18,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_wrapped_34",
+      "kind": "wrapped_stock",
+      "pose": [
+        72.78,
+        18.64,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_35",
+      "kind": "rear_stock",
+      "pose": [
+        72.78,
+        20.1,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_36",
+      "kind": "rear_stock",
+      "pose": [
+        72.78,
+        21.56,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_37",
+      "kind": "rear_stock",
+      "pose": [
+        72.78,
+        23.02,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_38",
+      "kind": "rear_stock",
+      "pose": [
+        74.3,
+        12.8,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_39",
+      "kind": "rear_stock",
+      "pose": [
+        74.3,
+        14.26,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_40",
+      "kind": "rear_stock",
+      "pose": [
+        74.3,
+        15.72,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_wrapped_41",
+      "kind": "wrapped_stock",
+      "pose": [
+        74.3,
+        17.18,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_42",
+      "kind": "rear_stock",
+      "pose": [
+        74.3,
+        18.64,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_43",
+      "kind": "rear_stock",
+      "pose": [
+        74.3,
+        20.1,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_44",
+      "kind": "rear_stock",
+      "pose": [
+        74.3,
+        21.56,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_wrapped_45",
+      "kind": "wrapped_stock",
+      "pose": [
+        74.3,
+        23.02,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_46",
+      "kind": "rear_stock",
+      "pose": [
+        75.82,
+        12.8,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_47",
+      "kind": "rear_stock",
+      "pose": [
+        75.82,
+        14.26,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_wrapped_48",
+      "kind": "wrapped_stock",
+      "pose": [
+        75.82,
+        15.72,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_49",
+      "kind": "rear_stock",
+      "pose": [
+        75.82,
+        17.18,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_50",
+      "kind": "rear_stock",
+      "pose": [
+        75.82,
+        18.64,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_51",
+      "kind": "rear_stock",
+      "pose": [
+        75.82,
+        20.1,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_wrapped_52",
+      "kind": "wrapped_stock",
+      "pose": [
+        75.82,
+        21.56,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_53",
+      "kind": "rear_stock",
+      "pose": [
+        75.82,
+        23.02,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_54",
+      "kind": "rear_stock",
+      "pose": [
+        77.34,
+        12.8,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_wrapped_55",
+      "kind": "wrapped_stock",
+      "pose": [
+        77.34,
+        14.26,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_56",
+      "kind": "rear_stock",
+      "pose": [
+        77.34,
+        15.72,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_57",
+      "kind": "rear_stock",
+      "pose": [
+        77.34,
+        17.18,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_58",
+      "kind": "rear_stock",
+      "pose": [
+        77.34,
+        18.64,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_wrapped_59",
+      "kind": "wrapped_stock",
+      "pose": [
+        77.34,
+        20.1,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_60",
+      "kind": "rear_stock",
+      "pose": [
+        77.34,
+        21.56,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_61",
+      "kind": "rear_stock",
+      "pose": [
+        77.34,
+        23.02,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_wrapped_62",
+      "kind": "wrapped_stock",
+      "pose": [
+        78.86,
+        12.8,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_63",
+      "kind": "rear_stock",
+      "pose": [
+        78.86,
+        14.26,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_64",
+      "kind": "rear_stock",
+      "pose": [
+        78.86,
+        15.72,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_65",
+      "kind": "rear_stock",
+      "pose": [
+        78.86,
+        17.18,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_wrapped_66",
+      "kind": "wrapped_stock",
+      "pose": [
+        78.86,
+        18.64,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_67",
+      "kind": "rear_stock",
+      "pose": [
+        78.86,
+        20.1,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_68",
+      "kind": "rear_stock",
+      "pose": [
+        78.86,
+        21.56,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_69",
+      "kind": "rear_stock",
+      "pose": [
+        78.86,
+        23.02,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_70",
+      "kind": "rear_stock",
+      "pose": [
+        80.38,
+        12.8,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_71",
+      "kind": "rear_stock",
+      "pose": [
+        80.38,
+        14.26,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_72",
+      "kind": "rear_stock",
+      "pose": [
+        80.38,
+        15.72,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_wrapped_73",
+      "kind": "wrapped_stock",
+      "pose": [
+        80.38,
+        17.18,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_74",
+      "kind": "rear_stock",
+      "pose": [
+        80.38,
+        18.64,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_75",
+      "kind": "rear_stock",
+      "pose": [
+        80.38,
+        20.1,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_76",
+      "kind": "rear_stock",
+      "pose": [
+        80.38,
+        21.56,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_wrapped_77",
+      "kind": "wrapped_stock",
+      "pose": [
+        80.38,
+        23.02,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_78",
+      "kind": "rear_stock",
+      "pose": [
+        81.9,
+        12.8,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_79",
+      "kind": "rear_stock",
+      "pose": [
+        81.9,
+        14.26,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_wrapped_80",
+      "kind": "wrapped_stock",
+      "pose": [
+        81.9,
+        15.72,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_81",
+      "kind": "rear_stock",
+      "pose": [
+        81.9,
+        17.18,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_82",
+      "kind": "rear_stock",
+      "pose": [
+        81.9,
+        18.64,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_83",
+      "kind": "rear_stock",
+      "pose": [
+        81.9,
+        20.1,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_wrapped_84",
+      "kind": "wrapped_stock",
+      "pose": [
+        81.9,
+        21.56,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_85",
+      "kind": "rear_stock",
+      "pose": [
+        81.9,
+        23.02,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_86",
+      "kind": "rear_stock",
+      "pose": [
+        83.42,
+        12.8,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_wrapped_87",
+      "kind": "wrapped_stock",
+      "pose": [
+        83.42,
+        14.26,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_88",
+      "kind": "rear_stock",
+      "pose": [
+        83.42,
+        15.72,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_89",
+      "kind": "rear_stock",
+      "pose": [
+        83.42,
+        17.18,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_90",
+      "kind": "rear_stock",
+      "pose": [
+        83.42,
+        18.64,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_wrapped_91",
+      "kind": "wrapped_stock",
+      "pose": [
+        83.42,
+        20.1,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_92",
+      "kind": "rear_stock",
+      "pose": [
+        83.42,
+        21.56,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_93",
+      "kind": "rear_stock",
+      "pose": [
+        83.42,
+        23.02,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_wrapped_94",
+      "kind": "wrapped_stock",
+      "pose": [
+        84.94,
+        12.8,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_95",
+      "kind": "rear_stock",
+      "pose": [
+        84.94,
+        14.26,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_96",
+      "kind": "rear_stock",
+      "pose": [
+        84.94,
+        15.72,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_97",
+      "kind": "rear_stock",
+      "pose": [
+        84.94,
+        17.18,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_wrapped_98",
+      "kind": "wrapped_stock",
+      "pose": [
+        84.94,
+        18.64,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_99",
+      "kind": "rear_stock",
+      "pose": [
+        84.94,
+        20.1,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_100",
+      "kind": "rear_stock",
+      "pose": [
+        84.94,
+        21.56,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_101",
+      "kind": "rear_stock",
+      "pose": [
+        84.94,
+        23.02,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_102",
+      "kind": "rear_stock",
+      "pose": [
+        86.46,
+        12.8,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_103",
+      "kind": "rear_stock",
+      "pose": [
+        86.46,
+        14.26,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_104",
+      "kind": "rear_stock",
+      "pose": [
+        86.46,
+        15.72,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_wrapped_105",
+      "kind": "wrapped_stock",
+      "pose": [
+        86.46,
+        17.18,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_106",
+      "kind": "rear_stock",
+      "pose": [
+        86.46,
+        18.64,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_107",
+      "kind": "rear_stock",
+      "pose": [
+        86.46,
+        20.1,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_108",
+      "kind": "rear_stock",
+      "pose": [
+        86.46,
+        21.56,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "rear_core_stack_wrapped_109",
+      "kind": "wrapped_stock",
+      "pose": [
+        86.46,
+        23.02,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_wrapped_00",
+      "kind": "wrapped_stock",
+      "pose": [
+        82.4,
+        1.15,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_01",
+      "kind": "rear_stock",
+      "pose": [
+        82.4,
+        2.55,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_02",
+      "kind": "rear_stock",
+      "pose": [
+        82.4,
+        3.95,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_03",
+      "kind": "rear_stock",
+      "pose": [
+        82.4,
+        5.35,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_04",
+      "kind": "rear_stock",
+      "pose": [
+        82.4,
+        6.75,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_wrapped_05",
+      "kind": "wrapped_stock",
+      "pose": [
+        82.4,
+        8.15,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_06",
+      "kind": "rear_stock",
+      "pose": [
+        83.88,
+        1.15,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_07",
+      "kind": "rear_stock",
+      "pose": [
+        83.88,
+        2.55,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_08",
+      "kind": "rear_stock",
+      "pose": [
+        83.88,
+        3.95,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_09",
+      "kind": "rear_stock",
+      "pose": [
+        83.88,
+        5.35,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_wrapped_10",
+      "kind": "wrapped_stock",
+      "pose": [
+        83.88,
+        6.75,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_11",
+      "kind": "rear_stock",
+      "pose": [
+        83.88,
+        8.15,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_12",
+      "kind": "rear_stock",
+      "pose": [
+        85.36,
+        1.15,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_13",
+      "kind": "rear_stock",
+      "pose": [
+        85.36,
+        2.55,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_14",
+      "kind": "rear_stock",
+      "pose": [
+        85.36,
+        3.95,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_wrapped_15",
+      "kind": "wrapped_stock",
+      "pose": [
+        85.36,
+        5.35,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_16",
+      "kind": "rear_stock",
+      "pose": [
+        85.36,
+        6.75,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_17",
+      "kind": "rear_stock",
+      "pose": [
+        85.36,
+        8.15,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_18",
+      "kind": "rear_stock",
+      "pose": [
+        86.84,
+        1.15,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_19",
+      "kind": "rear_stock",
+      "pose": [
+        86.84,
+        2.55,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_wrapped_20",
+      "kind": "wrapped_stock",
+      "pose": [
+        86.84,
+        3.95,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_21",
+      "kind": "rear_stock",
+      "pose": [
+        86.84,
+        5.35,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_22",
+      "kind": "rear_stock",
+      "pose": [
+        86.84,
+        6.75,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_23",
+      "kind": "rear_stock",
+      "pose": [
+        86.84,
+        8.15,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_24",
+      "kind": "rear_stock",
+      "pose": [
+        88.32,
+        1.15,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_wrapped_25",
+      "kind": "wrapped_stock",
+      "pose": [
+        88.32,
+        2.55,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_26",
+      "kind": "rear_stock",
+      "pose": [
+        88.32,
+        3.95,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_27",
+      "kind": "rear_stock",
+      "pose": [
+        88.32,
+        5.35,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_28",
+      "kind": "rear_stock",
+      "pose": [
+        88.32,
+        6.75,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_29",
+      "kind": "rear_stock",
+      "pose": [
+        88.32,
+        8.15,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_wrapped_30",
+      "kind": "wrapped_stock",
+      "pose": [
+        89.8,
+        1.15,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_31",
+      "kind": "rear_stock",
+      "pose": [
+        89.8,
+        2.55,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_32",
+      "kind": "rear_stock",
+      "pose": [
+        89.8,
+        3.95,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_33",
+      "kind": "rear_stock",
+      "pose": [
+        89.8,
+        5.35,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_34",
+      "kind": "rear_stock",
+      "pose": [
+        89.8,
+        6.75,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_wrapped_35",
+      "kind": "wrapped_stock",
+      "pose": [
+        89.8,
+        8.15,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_36",
+      "kind": "rear_stock",
+      "pose": [
+        91.28,
+        1.15,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_37",
+      "kind": "rear_stock",
+      "pose": [
+        91.28,
+        2.55,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_38",
+      "kind": "rear_stock",
+      "pose": [
+        91.28,
+        3.95,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_39",
+      "kind": "rear_stock",
+      "pose": [
+        91.28,
+        5.35,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_wrapped_40",
+      "kind": "wrapped_stock",
+      "pose": [
+        91.28,
+        6.75,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_41",
+      "kind": "rear_stock",
+      "pose": [
+        91.28,
+        8.15,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_42",
+      "kind": "rear_stock",
+      "pose": [
+        92.76,
+        1.15,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_43",
+      "kind": "rear_stock",
+      "pose": [
+        92.76,
+        2.55,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_44",
+      "kind": "rear_stock",
+      "pose": [
+        92.76,
+        3.95,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_wrapped_45",
+      "kind": "wrapped_stock",
+      "pose": [
+        92.76,
+        5.35,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_46",
+      "kind": "rear_stock",
+      "pose": [
+        92.76,
+        6.75,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "south_core_stack_47",
+      "kind": "rear_stock",
+      "pose": [
+        92.76,
+        8.15,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "pallet_row_0_0_0",
+      "kind": "rear_stock",
+      "pose": [
+        48.25,
+        12.815,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "pallet_row_0_0_1",
+      "kind": "rear_stock",
+      "pose": [
+        48.25,
+        14.445,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "pallet_row_0_0_2",
+      "kind": "rear_stock",
+      "pose": [
+        48.25,
+        16.075,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "pallet_row_0_1_0",
+      "kind": "rear_stock",
+      "pose": [
+        49.75,
+        12.815,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "pallet_row_0_1_1",
+      "kind": "rear_stock",
+      "pose": [
+        49.75,
+        14.445,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "pallet_row_0_1_2",
+      "kind": "rear_stock",
+      "pose": [
+        49.75,
+        16.075,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "pallet_row_0_2_0",
+      "kind": "rear_stock",
+      "pose": [
+        51.25,
+        12.815,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "pallet_row_0_2_1",
+      "kind": "rear_stock",
+      "pose": [
+        51.25,
+        14.445,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "pallet_row_0_2_2",
+      "kind": "rear_stock",
+      "pose": [
+        51.25,
+        16.075,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "pallet_row_0_3_0",
+      "kind": "rear_stock",
+      "pose": [
+        52.75,
+        12.815,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "pallet_row_0_3_1",
+      "kind": "rear_stock",
+      "pose": [
+        52.75,
+        14.445,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "pallet_row_0_3_2",
+      "kind": "rear_stock",
+      "pose": [
+        52.75,
+        16.075,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "pallet_row_0_4_0",
+      "kind": "rear_stock",
+      "pose": [
+        54.25,
+        12.815,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "pallet_row_0_4_1",
+      "kind": "rear_stock",
+      "pose": [
+        54.25,
+        14.445,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "pallet_row_0_4_2",
+      "kind": "rear_stock",
+      "pose": [
+        54.25,
+        16.075,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "pallet_row_0_5_0",
+      "kind": "rear_stock",
+      "pose": [
+        55.75,
+        12.815,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "pallet_row_0_5_1",
+      "kind": "rear_stock",
+      "pose": [
+        55.75,
+        14.445,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "pallet_row_0_5_2",
+      "kind": "rear_stock",
+      "pose": [
+        55.75,
+        16.075,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "clutter_north_of_buffers_0",
+      "kind": "wall_boxes",
+      "pose": [
+        36.55,
+        18.55,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "clutter_north_of_buffers_1",
+      "kind": "work_tables",
+      "pose": [
+        36.55,
+        19.900000000000002,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.8,
+        0.9
+      ]
+    },
+    {
+      "name": "clutter_north_of_buffers_2",
+      "kind": "wall_boxes",
+      "pose": [
+        38.3,
+        18.55,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "clutter_north_of_buffers_3",
+      "kind": "work_tables",
+      "pose": [
+        38.3,
+        19.900000000000002,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.8,
+        0.9
+      ]
+    },
+    {
+      "name": "clutter_north_of_buffers_4",
+      "kind": "wall_boxes",
+      "pose": [
+        40.05,
+        18.55,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "clutter_north_of_buffers_5",
+      "kind": "work_tables",
+      "pose": [
+        40.05,
+        19.900000000000002,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.8,
+        0.9
+      ]
+    },
+    {
+      "name": "clutter_north_of_buffers_6",
+      "kind": "wall_boxes",
+      "pose": [
+        41.8,
+        18.55,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "clutter_north_of_buffers_7",
+      "kind": "work_tables",
+      "pose": [
+        41.8,
+        19.900000000000002,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.8,
+        0.9
+      ]
+    },
+    {
+      "name": "clutter_north_of_buffers_8",
+      "kind": "wall_boxes",
+      "pose": [
+        43.55,
+        18.55,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "clutter_north_of_buffers_9",
+      "kind": "work_tables",
+      "pose": [
+        43.55,
+        19.900000000000002,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.8,
+        0.9
+      ]
+    },
+    {
+      "name": "clutter_west_production_10",
+      "kind": "wall_boxes",
+      "pose": [
+        21.55,
+        19.95,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "clutter_west_production_11",
+      "kind": "paper_rolls",
+      "pose": [
+        23.3,
+        19.95,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        0.65,
+        1.1
+      ]
+    },
+    {
+      "name": "clutter_west_production_12",
+      "kind": "work_tables",
+      "pose": [
+        25.05,
+        19.95,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.8,
+        0.9
+      ]
+    },
+    {
+      "name": "clutter_west_production_13",
+      "kind": "rear_stock",
+      "pose": [
+        26.8,
+        19.95,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "clutter_west_production_14",
+      "kind": "scrap_bags",
+      "pose": [
+        28.55,
+        19.95,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "clutter_after_ovens_north_15",
+      "kind": "wall_boxes",
+      "pose": [
+        51.55,
+        21.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "clutter_after_ovens_north_16",
+      "kind": "work_tables",
+      "pose": [
+        51.55,
+        22.849999999999998,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.8,
+        0.9
+      ]
+    },
+    {
+      "name": "clutter_after_ovens_north_17",
+      "kind": "scrap_bags",
+      "pose": [
+        51.55,
+        24.249999999999996,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "clutter_after_ovens_north_18",
+      "kind": "scrap_bags",
+      "pose": [
+        53.199999999999996,
+        21.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "clutter_after_ovens_north_19",
+      "kind": "paper_rolls",
+      "pose": [
+        53.199999999999996,
+        22.849999999999998,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        0.65,
+        1.1
+      ]
+    },
+    {
+      "name": "clutter_after_ovens_north_20",
+      "kind": "rear_stock",
+      "pose": [
+        53.199999999999996,
+        24.249999999999996,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "clutter_after_ovens_north_21",
+      "kind": "rear_stock",
+      "pose": [
+        54.849999999999994,
+        21.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "clutter_after_ovens_north_22",
+      "kind": "wall_boxes",
+      "pose": [
+        54.849999999999994,
+        22.849999999999998,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "clutter_after_ovens_north_23",
+      "kind": "work_tables",
+      "pose": [
+        54.849999999999994,
+        24.249999999999996,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.8,
+        0.9
+      ]
+    },
+    {
+      "name": "clutter_after_ovens_north_24",
+      "kind": "work_tables",
+      "pose": [
+        56.49999999999999,
+        21.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.8,
+        0.9
+      ]
+    },
+    {
+      "name": "clutter_after_ovens_north_25",
+      "kind": "scrap_bags",
+      "pose": [
+        56.49999999999999,
+        22.849999999999998,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "clutter_after_ovens_north_26",
+      "kind": "paper_rolls",
+      "pose": [
+        56.49999999999999,
+        24.249999999999996,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        0.65,
+        1.1
+      ]
+    },
+    {
+      "name": "clutter_after_ovens_north_27",
+      "kind": "paper_rolls",
+      "pose": [
+        58.14999999999999,
+        21.45,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        0.65,
+        1.1
+      ]
+    },
+    {
+      "name": "clutter_after_ovens_north_28",
+      "kind": "rear_stock",
+      "pose": [
+        58.14999999999999,
+        22.849999999999998,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "clutter_after_ovens_north_29",
+      "kind": "wall_boxes",
+      "pose": [
+        58.14999999999999,
+        24.249999999999996,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "clutter_after_ovens_north_30",
+      "kind": "wall_boxes",
+      "pose": [
+        59.79999999999999,
+        21.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "clutter_after_ovens_north_31",
+      "kind": "work_tables",
+      "pose": [
+        59.79999999999999,
+        22.849999999999998,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.8,
+        0.9
+      ]
+    },
+    {
+      "name": "clutter_after_ovens_north_32",
+      "kind": "scrap_bags",
+      "pose": [
+        59.79999999999999,
+        24.249999999999996,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "clutter_after_ovens_north_33",
+      "kind": "scrap_bags",
+      "pose": [
+        61.44999999999999,
+        21.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "clutter_after_ovens_north_34",
+      "kind": "paper_rolls",
+      "pose": [
+        61.44999999999999,
+        22.849999999999998,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        0.65,
+        1.1
+      ]
+    },
+    {
+      "name": "clutter_after_ovens_north_35",
+      "kind": "rear_stock",
+      "pose": [
+        61.44999999999999,
+        24.249999999999996,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "clutter_after_ovens_north_36",
+      "kind": "rear_stock",
+      "pose": [
+        63.09999999999999,
+        21.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "clutter_after_ovens_north_37",
+      "kind": "wall_boxes",
+      "pose": [
+        63.09999999999999,
+        22.849999999999998,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "clutter_after_ovens_north_38",
+      "kind": "work_tables",
+      "pose": [
+        63.09999999999999,
+        24.249999999999996,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.8,
+        0.9
+      ]
+    },
+    {
+      "name": "clutter_after_ovens_north_39",
+      "kind": "work_tables",
+      "pose": [
+        64.74999999999999,
+        21.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.8,
+        0.9
+      ]
+    },
+    {
+      "name": "clutter_after_ovens_north_40",
+      "kind": "scrap_bags",
+      "pose": [
+        64.74999999999999,
+        22.849999999999998,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "clutter_after_ovens_north_41",
+      "kind": "paper_rolls",
+      "pose": [
+        64.74999999999999,
+        24.249999999999996,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        0.65,
+        1.1
+      ]
+    },
+    {
+      "name": "clutter_southwest_stock_42",
+      "kind": "rear_stock",
+      "pose": [
+        12.55,
+        0.8500000000000001,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "clutter_southwest_stock_43",
+      "kind": "wall_boxes",
+      "pose": [
+        12.55,
+        2.2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "clutter_southwest_stock_44",
+      "kind": "work_tables",
+      "pose": [
+        12.55,
+        3.5500000000000003,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.8,
+        0.9
+      ]
+    },
+    {
+      "name": "clutter_southwest_stock_45",
+      "kind": "scrap_bags",
+      "pose": [
+        12.55,
+        4.9,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "clutter_southwest_stock_46",
+      "kind": "paper_rolls",
+      "pose": [
+        14.100000000000001,
+        0.8500000000000001,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        0.65,
+        1.1
+      ]
+    },
+    {
+      "name": "clutter_southwest_stock_47",
+      "kind": "rear_stock",
+      "pose": [
+        14.100000000000001,
+        2.2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "clutter_southwest_stock_48",
+      "kind": "wall_boxes",
+      "pose": [
+        14.100000000000001,
+        3.5500000000000003,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "clutter_southwest_stock_49",
+      "kind": "work_tables",
+      "pose": [
+        14.100000000000001,
+        4.9,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.8,
+        0.9
+      ]
+    },
+    {
+      "name": "clutter_southwest_stock_50",
+      "kind": "scrap_bags",
+      "pose": [
+        15.650000000000002,
+        0.8500000000000001,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "clutter_southwest_stock_51",
+      "kind": "paper_rolls",
+      "pose": [
+        15.650000000000002,
+        2.2,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        0.65,
+        1.1
+      ]
+    },
+    {
+      "name": "clutter_southwest_stock_52",
+      "kind": "rear_stock",
+      "pose": [
+        15.650000000000002,
+        3.5500000000000003,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "clutter_southwest_stock_53",
+      "kind": "wall_boxes",
+      "pose": [
+        15.650000000000002,
+        4.9,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "clutter_southwest_stock_54",
+      "kind": "work_tables",
+      "pose": [
+        17.200000000000003,
+        0.8500000000000001,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.8,
+        0.9
+      ]
+    },
+    {
+      "name": "clutter_southwest_stock_55",
+      "kind": "scrap_bags",
+      "pose": [
+        17.200000000000003,
+        2.2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "clutter_southwest_stock_56",
+      "kind": "paper_rolls",
+      "pose": [
+        17.200000000000003,
+        3.5500000000000003,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        0.65,
+        1.1
+      ]
+    },
+    {
+      "name": "clutter_southwest_stock_57",
+      "kind": "rear_stock",
+      "pose": [
+        17.200000000000003,
+        4.9,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "clutter_northwest_stock_58",
+      "kind": "work_tables",
+      "pose": [
+        0.9500000000000001,
+        18.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.8,
+        0.9
+      ]
+    },
+    {
+      "name": "clutter_northwest_stock_59",
+      "kind": "scrap_bags",
+      "pose": [
+        0.9500000000000001,
+        19.7,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "clutter_northwest_stock_60",
+      "kind": "work_tables",
+      "pose": [
+        2.45,
+        18.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.8,
+        0.9
+      ]
+    },
+    {
+      "name": "clutter_northwest_stock_61",
+      "kind": "scrap_bags",
+      "pose": [
+        2.45,
+        19.7,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "clutter_northwest_stock_62",
+      "kind": "work_tables",
+      "pose": [
+        3.95,
+        18.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.8,
+        0.9
+      ]
+    },
+    {
+      "name": "clutter_northwest_stock_63",
+      "kind": "scrap_bags",
+      "pose": [
+        3.95,
+        19.7,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "clutter_northwest_stock_64",
+      "kind": "work_tables",
+      "pose": [
+        5.45,
+        18.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.8,
+        0.9
+      ]
+    },
+    {
+      "name": "clutter_northwest_stock_65",
+      "kind": "scrap_bags",
+      "pose": [
+        5.45,
+        19.7,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "clutter_west_wall_stock_66",
+      "kind": "scrap_bags",
+      "pose": [
+        2.35,
+        9.649999999999999,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "clutter_west_wall_stock_67",
+      "kind": "paper_rolls",
+      "pose": [
+        2.35,
+        10.999999999999998,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        0.65,
+        1.1
+      ]
+    },
+    {
+      "name": "clutter_west_wall_stock_68",
+      "kind": "rear_stock",
+      "pose": [
+        2.35,
+        12.349999999999998,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "clutter_west_wall_stock_69",
+      "kind": "wall_boxes",
+      "pose": [
+        2.35,
+        13.699999999999998,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "clutter_south_service_clutter_70",
+      "kind": "wall_boxes",
+      "pose": [
+        57.55,
+        0.8500000000000001,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "clutter_south_service_clutter_71",
+      "kind": "work_tables",
+      "pose": [
+        57.55,
+        2.9,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.8,
+        0.9
+      ]
+    },
+    {
+      "name": "clutter_south_service_clutter_72",
+      "kind": "scrap_bags",
+      "pose": [
+        57.55,
+        4.949999999999999,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "clutter_south_service_clutter_73",
+      "kind": "paper_rolls",
+      "pose": [
+        57.55,
+        6.999999999999999,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        0.65,
+        1.1
+      ]
+    },
+    {
+      "name": "clutter_south_service_clutter_74",
+      "kind": "rear_stock",
+      "pose": [
+        59.699999999999996,
+        0.8500000000000001,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "clutter_south_service_clutter_75",
+      "kind": "wall_boxes",
+      "pose": [
+        59.699999999999996,
+        2.9,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "clutter_south_service_clutter_76",
+      "kind": "work_tables",
+      "pose": [
+        59.699999999999996,
+        4.949999999999999,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.8,
+        0.9
+      ]
+    },
+    {
+      "name": "clutter_south_service_clutter_77",
+      "kind": "scrap_bags",
+      "pose": [
+        59.699999999999996,
+        6.999999999999999,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "clutter_south_service_clutter_78",
+      "kind": "paper_rolls",
+      "pose": [
+        61.849999999999994,
+        0.8500000000000001,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        0.65,
+        1.1
+      ]
+    },
+    {
+      "name": "clutter_south_service_clutter_79",
+      "kind": "rear_stock",
+      "pose": [
+        61.849999999999994,
+        2.9,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "clutter_south_service_clutter_80",
+      "kind": "wall_boxes",
+      "pose": [
+        61.849999999999994,
+        4.949999999999999,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "clutter_south_service_clutter_81",
+      "kind": "work_tables",
+      "pose": [
+        61.849999999999994,
+        6.999999999999999,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.8,
+        0.9
+      ]
+    },
+    {
+      "name": "clutter_south_service_clutter_82",
+      "kind": "scrap_bags",
+      "pose": [
+        63.99999999999999,
+        0.8500000000000001,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "clutter_south_service_clutter_83",
+      "kind": "paper_rolls",
+      "pose": [
+        63.99999999999999,
+        2.9,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        0.65,
+        1.1
+      ]
+    },
+    {
+      "name": "clutter_south_service_clutter_84",
+      "kind": "rear_stock",
+      "pose": [
+        63.99999999999999,
+        4.949999999999999,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "clutter_south_service_clutter_85",
+      "kind": "wall_boxes",
+      "pose": [
+        63.99999999999999,
+        6.999999999999999,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "clutter_machine_bay_clutter_86",
+      "kind": "scrap_bags",
+      "pose": [
+        56.55,
+        12.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "clutter_machine_bay_clutter_87",
+      "kind": "paper_rolls",
+      "pose": [
+        56.55,
+        13.799999999999999,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        0.65,
+        0.9
+      ]
+    },
+    {
+      "name": "clutter_machine_bay_clutter_88",
+      "kind": "rear_stock",
+      "pose": [
+        56.55,
+        15.149999999999999,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "clutter_machine_bay_clutter_89",
+      "kind": "wall_boxes",
+      "pose": [
+        56.55,
+        16.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "clutter_machine_bay_clutter_90",
+      "kind": "empty_pallets",
+      "pose": [
+        56.55,
+        17.85,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "clutter_machine_bay_clutter_91",
+      "kind": "scrap_bags",
+      "pose": [
+        56.55,
+        19.200000000000003,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "clutter_machine_bay_clutter_92",
+      "kind": "paper_rolls",
+      "pose": [
+        58.0,
+        15.149999999999999,
+        0,
+        0,
+        0,
+        1.5707963267948966
+      ],
+      "footprint": [
+        0.55,
+        1.1
+      ]
+    },
+    {
+      "name": "clutter_machine_bay_clutter_93",
+      "kind": "rear_stock",
+      "pose": [
+        58.0,
+        16.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "clutter_machine_bay_clutter_94",
+      "kind": "wall_boxes",
+      "pose": [
+        58.0,
+        17.85,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "clutter_machine_bay_clutter_95",
+      "kind": "empty_pallets",
+      "pose": [
+        58.0,
+        19.200000000000003,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "clutter_machine_bay_clutter_96",
+      "kind": "scrap_bags",
+      "pose": [
+        59.45,
+        15.149999999999999,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "clutter_machine_bay_clutter_97",
+      "kind": "paper_rolls",
+      "pose": [
+        59.45,
+        16.5,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        0.65,
+        1.3
+      ]
+    },
+    {
+      "name": "clutter_machine_bay_clutter_98",
+      "kind": "rear_stock",
+      "pose": [
+        59.45,
+        17.85,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "clutter_machine_bay_clutter_99",
+      "kind": "wall_boxes",
+      "pose": [
+        59.45,
+        19.200000000000003,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "clutter_machine_bay_clutter_100",
+      "kind": "empty_pallets",
+      "pose": [
+        60.900000000000006,
+        15.149999999999999,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "clutter_machine_bay_clutter_101",
+      "kind": "scrap_bags",
+      "pose": [
+        60.900000000000006,
+        16.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "clutter_machine_bay_clutter_102",
+      "kind": "empty_pallets",
+      "pose": [
+        62.35000000000001,
+        15.149999999999999,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "clutter_machine_bay_clutter_103",
+      "kind": "scrap_bags",
+      "pose": [
+        62.35000000000001,
+        16.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "clutter_machine_bay_clutter_104",
+      "kind": "empty_pallets",
+      "pose": [
+        63.80000000000001,
+        15.149999999999999,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "clutter_machine_bay_clutter_105",
+      "kind": "scrap_bags",
+      "pose": [
+        63.80000000000001,
+        16.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "bs_storage_cabinet_0",
+      "kind": "storage_cabinets",
+      "pose": [
+        20,
+        14.2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.55,
+        1.15
+      ]
+    },
+    {
+      "name": "bs_wall_fan_0",
+      "kind": "wall_fans",
+      "pose": [
+        38,
+        29.72,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.0,
+        0.18
+      ]
+    },
+    {
+      "name": "bs_wall_fan_1",
+      "kind": "wall_fans",
+      "pose": [
+        44,
+        29.72,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.0,
+        0.18
+      ]
+    },
+    {
+      "name": "bs_wall_fan_2",
+      "kind": "wall_fans",
+      "pose": [
+        50,
+        29.72,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.0,
+        0.18
+      ]
+    },
+    {
+      "name": "bs_wall_fan_3",
+      "kind": "wall_fans",
+      "pose": [
+        56,
+        29.72,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.0,
+        0.18
+      ]
+    },
+    {
+      "name": "bs_roller_conveyor_0",
+      "kind": "roller_conveyors",
+      "pose": [
+        7.0,
+        11.0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        2.8,
+        1.0
+      ]
+    },
+    {
+      "name": "bs_paper_roll_0",
+      "kind": "paper_rolls",
+      "pose": [
+        59.5,
+        15.2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.7,
+        1.0
+      ]
+    },
+    {
+      "name": "bs_paper_roll_1",
+      "kind": "paper_rolls",
+      "pose": [
+        62.2,
+        19.0,
+        0,
+        0,
+        0,
+        1.57
+      ],
+      "footprint": [
+        0.8,
+        1.1
+      ]
+    },
+    {
+      "name": "bs_paper_roll_2",
+      "kind": "paper_rolls",
+      "pose": [
+        57.8,
+        18.5,
+        0,
+        0,
+        0,
+        0.8
+      ],
+      "footprint": [
+        0.6,
+        0.9
+      ]
+    },
+    {
+      "name": "bs_pallet_stack_0",
+      "kind": "rear_stock",
+      "pose": [
+        57.2,
+        14.6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "bs_pallet_stack_1",
+      "kind": "rear_stock",
+      "pose": [
+        58.8,
+        19.2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "bs_pallet_stack_2",
+      "kind": "rear_stock",
+      "pose": [
+        63.5,
+        14.8,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "bs_pallet_stack_3",
+      "kind": "rear_stock",
+      "pose": [
+        56.8,
+        16.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "bs_pallet_stack_4",
+      "kind": "rear_stock",
+      "pose": [
+        48.7,
+        18.7,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "bs_pallet_stack_5",
+      "kind": "rear_stock",
+      "pose": [
+        50.3,
+        20.2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "bs_pallet_stack_6",
+      "kind": "rear_stock",
+      "pose": [
+        51.9,
+        18.7,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "bs_pallet_stack_7",
+      "kind": "rear_stock",
+      "pose": [
+        53.4,
+        20.2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "paper_roll_00",
+      "kind": "paper_rolls",
+      "pose": [
+        30.5,
+        25.0,
+        0,
+        0,
+        0,
+        1.4500000000000002
+      ],
+      "footprint": [
+        0.65,
+        1.5
+      ]
+    },
+    {
+      "name": "paper_roll_01",
+      "kind": "paper_rolls",
+      "pose": [
+        38,
+        25.0,
+        0,
+        0,
+        0,
+        1.4500000000000002
+      ],
+      "footprint": [
+        0.9,
+        1.5
+      ]
+    },
+    {
+      "name": "paper_roll_02",
+      "kind": "paper_rolls",
+      "pose": [
+        40.5,
+        25.0,
+        0,
+        0,
+        0,
+        1.57
+      ],
+      "footprint": [
+        0.65,
+        1.7
+      ]
+    },
+    {
+      "name": "paper_roll_03",
+      "kind": "paper_rolls",
+      "pose": [
+        43,
+        25.0,
+        0,
+        0,
+        0,
+        1.69
+      ],
+      "footprint": [
+        0.9,
+        1.9
+      ]
+    },
+    {
+      "name": "paper_roll_04",
+      "kind": "paper_rolls",
+      "pose": [
+        48,
+        25.0,
+        0,
+        0,
+        0,
+        1.57
+      ],
+      "footprint": [
+        0.9,
+        1.7
+      ]
+    },
+    {
+      "name": "paper_roll_05",
+      "kind": "paper_rolls",
+      "pose": [
+        18.5,
+        24,
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "footprint": [
+        0.7,
+        1.7
+      ]
+    },
+    {
+      "name": "paper_roll_06",
+      "kind": "paper_rolls",
+      "pose": [
+        23,
+        23,
+        0,
+        0,
+        0,
+        0.25
+      ],
+      "footprint": [
+        0.7,
+        1.7
+      ]
+    },
+    {
+      "name": "paper_roll_07",
+      "kind": "paper_rolls",
+      "pose": [
+        27,
+        23,
+        0,
+        0,
+        0,
+        0.5
+      ],
+      "footprint": [
+        0.7,
+        1.7
+      ]
+    },
+    {
+      "name": "paper_roll_08",
+      "kind": "paper_rolls",
+      "pose": [
+        20,
+        25.0,
+        0,
+        0,
+        0,
+        0.75
+      ],
+      "footprint": [
+        0.7,
+        1.7
+      ]
+    },
+    {
+      "name": "paper_roll_09",
+      "kind": "paper_rolls",
+      "pose": [
+        61.8,
+        7,
+        0,
+        0,
+        0,
+        1.0
+      ],
+      "footprint": [
+        0.7,
+        1.7
+      ]
+    },
+    {
+      "name": "paper_roll_10",
+      "kind": "paper_rolls",
+      "pose": [
+        64,
+        9,
+        0,
+        0,
+        0,
+        1.25
+      ],
+      "footprint": [
+        0.7,
+        1.7
+      ]
+    },
+    {
+      "name": "core_winding_machine_0",
+      "kind": "machines",
+      "pose": [
+        22,
+        3.8,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        3.2,
+        2.2
+      ]
+    },
+    {
+      "name": "core_winding_machine_1",
+      "kind": "machines",
+      "pose": [
+        26,
+        3.8,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        3.2,
+        2.2
+      ]
+    },
+    {
+      "name": "core_winding_machine_2",
+      "kind": "machines",
+      "pose": [
+        31,
+        3.8,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        3.2,
+        2.2
+      ]
+    },
+    {
+      "name": "straight_core_machine_0",
+      "kind": "machines",
+      "pose": [
+        72,
+        3.1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        8.0,
+        1.9
+      ]
+    },
+    {
+      "name": "straight_core_machine_1",
+      "kind": "machines",
+      "pose": [
+        64,
+        18,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        7.0,
+        1.9
+      ]
+    },
+    {
+      "name": "straight_core_machine_2",
+      "kind": "machines",
+      "pose": [
+        61.5,
+        13.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        8.0,
+        1.9
+      ]
+    },
+    {
+      "name": "paper_unwinder_0",
+      "kind": "unwinders",
+      "pose": [
+        21,
+        25,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        3.4,
+        2.3
+      ]
+    },
+    {
+      "name": "paper_unwinder_1",
+      "kind": "unwinders",
+      "pose": [
+        25,
+        25,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        3.4,
+        2.3
+      ]
+    },
+    {
+      "name": "core_trolley_0",
+      "kind": "trolleys",
+      "pose": [
+        19.5,
+        20.5,
+        0,
+        0,
+        0,
+        1.57
+      ],
+      "footprint": [
+        1.4,
+        1.5
+      ]
+    },
+    {
+      "name": "core_trolley_1",
+      "kind": "trolleys",
+      "pose": [
+        27.5,
+        20.8,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.4,
+        1.5
+      ]
+    },
+    {
+      "name": "core_trolley_2",
+      "kind": "trolleys",
+      "pose": [
+        21,
+        22.5,
+        0,
+        0,
+        0,
+        1.57
+      ],
+      "footprint": [
+        1.4,
+        1.5
+      ]
+    },
+    {
+      "name": "core_trolley_3",
+      "kind": "trolleys",
+      "pose": [
+        25,
+        21,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.4,
+        1.5
+      ]
+    },
+    {
+      "name": "core_trolley_4",
+      "kind": "trolleys",
+      "pose": [
+        17.5,
+        8.5,
+        0,
+        0,
+        0,
+        1.57
+      ],
+      "footprint": [
+        1.4,
+        1.5
+      ]
+    },
+    {
+      "name": "cardboard_cubbies",
+      "kind": "cubbies",
+      "pose": [
+        71,
+        5.1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        2.4,
+        0.65
+      ]
+    },
+    {
+      "name": "bulk_scrap_bag_0",
+      "kind": "scrap_bags",
+      "pose": [
+        19,
+        17,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "bulk_scrap_bag_1",
+      "kind": "scrap_bags",
+      "pose": [
+        22,
+        21.8,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "empty_pallet_stack_0",
+      "kind": "empty_pallets",
+      "pose": [
+        18.5,
+        8,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "empty_pallet_stack_1",
+      "kind": "empty_pallets",
+      "pose": [
+        77.2,
+        4.6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.1500000000000001,
+        1.35
+      ]
+    },
+    {
+      "name": "control_cabinet",
+      "kind": "cabinet",
+      "pose": [
+        34.2,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        0.5,
+        1.4
+      ]
+    },
+    {
+      "name": "east_work_box_0",
+      "kind": "wall_boxes",
+      "pose": [
+        67.3,
+        1.15,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "east_work_box_1",
+      "kind": "wall_boxes",
+      "pose": [
+        69.6,
+        1.15,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "east_work_box_2",
+      "kind": "wall_boxes",
+      "pose": [
+        74.2,
+        1.15,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "east_work_box_3",
+      "kind": "wall_boxes",
+      "pose": [
+        76.6,
+        1.15,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "work_booth_0",
+      "kind": "work_annex",
+      "pose": [
+        3.0,
+        28.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        6.0,
+        3.0
+      ]
+    },
+    {
+      "name": "north_wall_box_0",
+      "kind": "wall_boxes",
+      "pose": [
+        16.6,
+        29.35,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "north_wall_box_1",
+      "kind": "wall_boxes",
+      "pose": [
+        20.200000000000003,
+        29.35,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "north_wall_box_2",
+      "kind": "wall_boxes",
+      "pose": [
+        23.800000000000004,
+        29.35,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "north_wall_box_3",
+      "kind": "wall_boxes",
+      "pose": [
+        27.400000000000006,
+        29.35,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "north_wall_box_4",
+      "kind": "wall_boxes",
+      "pose": [
+        41.80000000000001,
+        29.35,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "north_wall_box_5",
+      "kind": "wall_boxes",
+      "pose": [
+        45.40000000000001,
+        29.35,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "north_wall_box_6",
+      "kind": "wall_boxes",
+      "pose": [
+        49.000000000000014,
+        29.35,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "north_wall_box_7",
+      "kind": "wall_boxes",
+      "pose": [
+        52.600000000000016,
+        29.35,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "north_wall_box_8",
+      "kind": "wall_boxes",
+      "pose": [
+        56.20000000000002,
+        29.35,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "north_wall_box_9",
+      "kind": "wall_boxes",
+      "pose": [
+        59.80000000000002,
+        29.35,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "north_wall_box_10",
+      "kind": "wall_boxes",
+      "pose": [
+        63.40000000000002,
+        29.35,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "north_wall_box_11",
+      "kind": "wall_boxes",
+      "pose": [
+        77.8,
+        29.35,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "north_wall_box_12",
+      "kind": "wall_boxes",
+      "pose": [
+        81.39999999999999,
+        29.35,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "north_wall_box_13",
+      "kind": "wall_boxes",
+      "pose": [
+        84.99999999999999,
+        29.35,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.75
+      ]
+    },
+    {
+      "name": "north_wall_roll_0",
+      "kind": "paper_rolls",
+      "pose": [
+        15.8,
+        29.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.7000000000000001
+      ]
+    },
+    {
+      "name": "north_wall_roll_1",
+      "kind": "paper_rolls",
+      "pose": [
+        18.6,
+        29.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.7000000000000001
+      ]
+    },
+    {
+      "name": "north_wall_roll_2",
+      "kind": "paper_rolls",
+      "pose": [
+        21.400000000000002,
+        29.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.7000000000000001
+      ]
+    },
+    {
+      "name": "north_wall_roll_3",
+      "kind": "paper_rolls",
+      "pose": [
+        24.200000000000003,
+        29.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.7000000000000001
+      ]
+    },
+    {
+      "name": "north_wall_roll_4",
+      "kind": "paper_rolls",
+      "pose": [
+        27.000000000000004,
+        29.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.7000000000000001
+      ]
+    },
+    {
+      "name": "north_wall_roll_5",
+      "kind": "paper_rolls",
+      "pose": [
+        29.800000000000004,
+        29.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.7000000000000001
+      ]
+    },
+    {
+      "name": "north_wall_roll_6",
+      "kind": "paper_rolls",
+      "pose": [
+        40.99999999999999,
+        29.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.7000000000000001
+      ]
+    },
+    {
+      "name": "north_wall_roll_7",
+      "kind": "paper_rolls",
+      "pose": [
+        43.79999999999999,
+        29.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.7000000000000001
+      ]
+    },
+    {
+      "name": "north_wall_roll_8",
+      "kind": "paper_rolls",
+      "pose": [
+        46.59999999999999,
+        29.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.7000000000000001
+      ]
+    },
+    {
+      "name": "north_wall_roll_9",
+      "kind": "paper_rolls",
+      "pose": [
+        49.399999999999984,
+        29.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.7000000000000001
+      ]
+    },
+    {
+      "name": "north_wall_roll_10",
+      "kind": "paper_rolls",
+      "pose": [
+        52.19999999999998,
+        29.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.7000000000000001
+      ]
+    },
+    {
+      "name": "north_wall_roll_11",
+      "kind": "paper_rolls",
+      "pose": [
+        54.99999999999998,
+        29.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.7000000000000001
+      ]
+    },
+    {
+      "name": "north_wall_roll_12",
+      "kind": "paper_rolls",
+      "pose": [
+        57.799999999999976,
+        29.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.7000000000000001
+      ]
+    },
+    {
+      "name": "north_wall_roll_13",
+      "kind": "paper_rolls",
+      "pose": [
+        60.59999999999997,
+        29.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.7000000000000001
+      ]
+    },
+    {
+      "name": "north_wall_roll_14",
+      "kind": "paper_rolls",
+      "pose": [
+        63.39999999999997,
+        29.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.7000000000000001
+      ]
+    },
+    {
+      "name": "north_wall_roll_15",
+      "kind": "paper_rolls",
+      "pose": [
+        77.39999999999996,
+        29.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.7000000000000001
+      ]
+    },
+    {
+      "name": "north_wall_roll_16",
+      "kind": "paper_rolls",
+      "pose": [
+        80.19999999999996,
+        29.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.7000000000000001
+      ]
+    },
+    {
+      "name": "north_wall_roll_17",
+      "kind": "paper_rolls",
+      "pose": [
+        82.99999999999996,
+        29.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.7000000000000001
+      ]
+    },
+    {
+      "name": "north_wall_roll_18",
+      "kind": "paper_rolls",
+      "pose": [
+        85.79999999999995,
+        29.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.7000000000000001
+      ]
+    },
+    {
+      "name": "north_wall_roll_19",
+      "kind": "paper_rolls",
+      "pose": [
+        88.59999999999995,
+        29.45,
+        0,
+        0,
+        0,
+        0
+      ],
+      "footprint": [
+        1.15,
+        0.7000000000000001
+      ]
+    }
+  ],
+  "route": [
+    {
+      "t": 0,
+      "xy": [
+        5,
+        6.5
+      ],
+      "note": "Beside SW toilet cutout on real lidar maps (y>4.5 m, north of restroom block). Short loop stays in free apron.",
+      "turns_deg": 720,
+      "via_to_next": [
+        [
+          7.5,
+          6.5
+        ],
+        [
+          7.5,
+          8
+        ],
+        [
+          5.5,
+          8
+        ],
+        [
+          5.5,
+          6.5
+        ],
+        [
+          5,
+          6.5
+        ]
+      ]
+    },
+    {
+      "t": 40,
+      "xy": [
+        12,
+        12
+      ],
+      "note": "Approximate user-corrected waypoint."
+    },
+    {
+      "t": 70,
+      "xy": [
+        15,
+        11
+      ],
+      "note": "Approximate user-corrected waypoint."
+    },
+    {
+      "t": 100,
+      "xy": [
+        24,
+        13
+      ],
+      "note": "Open production floor, rolls and equipment."
+    },
+    {
+      "t": 125,
+      "xy": [
+        30,
+        10
+      ],
+      "note": "Approach to the robot and oven aisle.",
+      "via_to_next": [
+        [
+          34.5,
+          10
+        ]
+      ]
+    },
+    {
+      "t": 160,
+      "xy": [
+        34.5,
+        21
+      ],
+      "note": "Turn at the north end of the robot-buffer passage.",
+      "turns_deg": 180
+    },
+    {
+      "t": 190,
+      "xy": [
+        34.5,
+        10
+      ],
+      "note": "Returned south through the same passage."
+    },
+    {
+      "t": 250,
+      "xy": [
+        60,
+        10
+      ],
+      "note": "Walk east along the oven aisle; several rotations near the endpoint.",
+      "turns_deg": 540
+    },
+    {
+      "t": 295,
+      "xy": [
+        46.5,
+        10
+      ],
+      "note": "East of the six oven-width pens, then slip west between racks toward the north aisle.",
+      "via_to_next": [
+        [
+          46.5,
+          18.2
+        ],
+        [
+          45.5,
+          18.8
+        ]
+      ]
+    },
+    {
+      "t": 325,
+      "xy": [
+        45.5,
+        27
+      ],
+      "note": "Moved north to the wall-side return aisle and turned west.",
+      "turns_deg": 180
+    },
+    {
+      "t": 355,
+      "xy": [
+        35,
+        27
+      ],
+      "note": "Westbound along the north side."
+    },
+    {
+      "t": 410,
+      "xy": [
+        35,
+        10
+      ],
+      "note": "Final southbound segment and recording end."
+    }
+  ]
+}

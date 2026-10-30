@@ -1,0 +1,103 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <!-- EUR 1200x800 pallet + stacked boxes. static=true → no free drift.
+       Collision leaves fork tunnels under the deck so forks can enter. -->
+  <model name="euro_pallet">
+    <static>true</static>
+    <pose>0 0 0 0 0 0</pose>
+    <link name="link">
+      <!-- Deck only (forks pass under) -->
+      <collision name="deck">
+        <pose>0 0 0.132 0 0 0</pose>
+        <geometry><box><size>1.20 0.80 0.024</size></box></geometry>
+      </collision>
+      <!-- Outer blocks; gap between left/right allows fork entry along X -->
+      <collision name="block_fl">
+        <pose>0.50 0.30 0.06 0 0 0</pose>
+        <geometry><box><size>0.18 0.12 0.12</size></box></geometry>
+      </collision>
+      <collision name="block_fr">
+        <pose>0.50 -0.30 0.06 0 0 0</pose>
+        <geometry><box><size>0.18 0.12 0.12</size></box></geometry>
+      </collision>
+      <collision name="block_bl">
+        <pose>-0.50 0.30 0.06 0 0 0</pose>
+        <geometry><box><size>0.18 0.12 0.12</size></box></geometry>
+      </collision>
+      <collision name="block_br">
+        <pose>-0.50 -0.30 0.06 0 0 0</pose>
+        <geometry><box><size>0.18 0.12 0.12</size></box></geometry>
+      </collision>
+      <!-- Cargo volume for lidar -->
+      <collision name="boxes">
+        <pose>0 0 0.40 0 0 0</pose>
+        <geometry><box><size>1.00 0.70 0.50</size></box></geometry>
+      </collision>
+
+      <visual name="deck">
+        <pose>0 0 0.132 0 0 0</pose>
+        <geometry><box><size>1.20 0.80 0.024</size></box></geometry>
+        <material>
+          <ambient>0.62 0.45 0.22 1</ambient>
+          <diffuse>0.72 0.52 0.28 1</diffuse>
+        </material>
+      </visual>
+      <visual name="block_fl">
+        <pose>0.50 0.30 0.06 0 0 0</pose>
+        <geometry><box><size>0.18 0.12 0.12</size></box></geometry>
+        <material><ambient>0.55 0.38 0.18 1</ambient><diffuse>0.65 0.45 0.22 1</diffuse></material>
+      </visual>
+      <visual name="block_fr">
+        <pose>0.50 -0.30 0.06 0 0 0</pose>
+        <geometry><box><size>0.18 0.12 0.12</size></box></geometry>
+        <material><ambient>0.55 0.38 0.18 1</ambient><diffuse>0.65 0.45 0.22 1</diffuse></material>
+      </visual>
+      <visual name="block_fc">
+        <pose>0.50 0 0.06 0 0 0</pose>
+        <geometry><box><size>0.18 0.14 0.12</size></box></geometry>
+        <material><ambient>0.55 0.38 0.18 1</ambient><diffuse>0.65 0.45 0.22 1</diffuse></material>
+      </visual>
+      <visual name="block_bl">
+        <pose>-0.50 0.30 0.06 0 0 0</pose>
+        <geometry><box><size>0.18 0.12 0.12</size></box></geometry>
+        <material><ambient>0.55 0.38 0.18 1</ambient><diffuse>0.65 0.45 0.22 1</diffuse></material>
+      </visual>
+      <visual name="block_br">
+        <pose>-0.50 -0.30 0.06 0 0 0</pose>
+        <geometry><box><size>0.18 0.12 0.12</size></box></geometry>
+        <material><ambient>0.55 0.38 0.18 1</ambient><diffuse>0.65 0.45 0.22 1</diffuse></material>
+      </visual>
+      <visual name="block_bc">
+        <pose>-0.50 0 0.06 0 0 0</pose>
+        <geometry><box><size>0.18 0.14 0.12</size></box></geometry>
+        <material><ambient>0.55 0.38 0.18 1</ambient><diffuse>0.65 0.45 0.22 1</diffuse></material>
+      </visual>
+
+      <!-- Stacked boxes on pallet -->
+      <visual name="box_a">
+        <pose>-0.22 0.12 0.30 0 0 0.15</pose>
+        <geometry><box><size>0.48 0.40 0.32</size></box></geometry>
+        <material>
+          <ambient>0.70 0.55 0.30 1</ambient>
+          <diffuse>0.85 0.68 0.38 1</diffuse>
+        </material>
+      </visual>
+      <visual name="box_b">
+        <pose>0.26 -0.08 0.28 0 0 -0.2</pose>
+        <geometry><box><size>0.42 0.38 0.28</size></box></geometry>
+        <material>
+          <ambient>0.55 0.42 0.28 1</ambient>
+          <diffuse>0.72 0.55 0.35 1</diffuse>
+        </material>
+      </visual>
+      <visual name="box_c">
+        <pose>0.05 0.05 0.52 0 0 0.05</pose>
+        <geometry><box><size>0.55 0.45 0.22</size></box></geometry>
+        <material>
+          <ambient>0.62 0.48 0.28 1</ambient>
+          <diffuse>0.78 0.60 0.36 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,150 @@
+panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Enabled: true
+      Name: Grid
+      Cell Size: 1
+      Color: 160; 160; 164
+      Plane Cell Count: 20
+    - Class: rviz_default_plugins/TF
+      Enabled: true
+      Name: TF
+      Marker Scale: 0.35
+      Show Arrows: false
+      Show Axes: true
+      Show Names: true
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 10
+        Min Value: -10
+      Axis: Z
+      Channel Name: intensity
+      Class: rviz_default_plugins/PointCloud2
+      Color Transformer: AxisColor
+      Decay Time: 0
+      Enabled: true
+      Name: LidarTopCloud
+      Position Transformer: XYZ
+      Size (Pixels): 4
+      Size (m): 0.05
+      Style: Points
+      Topic:
+        Value: /lidar_top/points
+        Depth: 10
+        Reliability Policy: Reliable
+      Use Fixed Frame: true
+    - Alpha: 1
+      Class: rviz_default_plugins/LaserScan
+      Enabled: true
+      Name: LidarTop
+      Topic:
+        Value: /lidar_top/scan
+        Depth: 10
+        Reliability Policy: Reliable
+      Size (m): 0.08
+      Style: Flat Squares
+      Color Transformer: FlatColor
+      Color: 255; 80; 80
+      Position Transformer: XYZ
+      Use Fixed Frame: true
+    - Alpha: 0.95
+      Class: rviz_default_plugins/LaserScan
+      Enabled: true
+      Name: LidarLeft
+      Topic:
+        Value: /lidar_left/scan
+        Depth: 10
+        Reliability Policy: Reliable
+      Size (m): 0.06
+      Style: Points
+      Color Transformer: FlatColor
+      Color: 0; 255; 0
+      Position Transformer: XYZ
+      Use Fixed Frame: true
+    - Alpha: 0.95
+      Class: rviz_default_plugins/LaserScan
+      Enabled: true
+      Name: LidarRight
+      Topic:
+        Value: /lidar_right/scan
+        Depth: 10
+        Reliability Policy: Reliable
+      Size (m): 0.06
+      Style: Points
+      Color Transformer: FlatColor
+      Color: 80; 160; 255
+      Position Transformer: XYZ
+      Use Fixed Frame: true
+    - Class: rviz_default_plugins/Odometry
+      Enabled: true
+      Name: Odometry
+      Topic:
+        Value: /odom
+        Depth: 10
+        Reliability Policy: Reliable
+      Keep: 80
+      Shape:
+        Value: Arrow
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Max Value: 1
+      Median window: 5
+      Min Value: 0
+      Name: Stereo
+      Normalize Range: false
+      Topic: /camera_stereo/image
+      Unreliable: true
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 10
+        Min Value: -10
+      Axis: Z
+      Channel Name: rgb
+      Class: rviz_default_plugins/PointCloud2
+      Color Transformer: RGB8
+      Decay Time: 0
+      Enabled: false
+      Name: StereoCloud
+      Position Transformer: XYZ
+      Size (Pixels): 3
+      Size (m): 0.04
+      Style: Points
+      Topic:
+        Value: /camera_stereo/points
+        Depth: 5
+        Reliability Policy: Reliable
+      Use Fixed Frame: true
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: base_footprint
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/FocusCamera
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 12
+      Focal Point:
+        X: 0.5
+        Y: 0
+        Z: 0.3
+      Pitch: 0.6
+      Yaw: 0.8
+Window Geometry:
+  Height: 900
+  Width: 1400

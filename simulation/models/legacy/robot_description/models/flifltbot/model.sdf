@@ -1,0 +1,364 @@
+<?xml version="1.0"?>
+<sdf version="1.7">
+  <!--
+    Handler / pallet-stacker robot.
+
+    Coordinate convention:
+      +X = rear of robot
+      -X = forks / forward direction
+      +Y = robot left
+      +Z = up
+
+    The current revision keeps the visual style of the previous model but fixes:
+      * both LiDARs are rigidly attached to the chassis and their scan planes are
+        0.10 m above the floor, with zero roll/pitch;
+      * the upper sensor/mast assembly is physically connected to the body;
+      * the fork carriage is a real prismatic joint and can lift/lower the forks;
+      * fork geometry leaves enough clearance for the supplied 0.8 x 1.2 m pallet.
+  -->
+  <model name="flifltbot">
+    <static>false</static>
+    <self_collide>false</self_collide>
+    <allow_auto_disable>false</allow_auto_disable>
+
+    <!-- Total nominal curb mass = 450 kg. Payload is not included. -->
+    <link name="base_link">
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.38 0 0.34 0 0 0</pose>
+        <mass>376.6</mass>
+        <inertia>
+          <ixx>55.0</ixx><iyy>42.0</iyy><izz>70.0</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+        </inertia>
+      </inertial>
+
+      <!-- Main lower chassis: 0.824 m nominal body width. -->
+      <collision name="deck_collision">
+        <pose>0.35 0 0.16 0 0 0</pose>
+        <geometry><box><size>1.05 0.824 0.22</size></box></geometry>
+      </collision>
+      <visual name="deck_visual">
+        <pose>0.35 0 0.16 0 0 0</pose>
+        <geometry><box><size>1.05 0.824 0.22</size></box></geometry>
+        <material><ambient>0.035 0.04 0.045 1</ambient><diffuse>0.07 0.08 0.09 1</diffuse><specular>0.5 0.5 0.5 1</specular></material>
+      </visual>
+
+      <!-- Battery / main body. -->
+      <collision name="battery_collision">
+        <pose>0.54 0 0.48 0 0 0</pose>
+        <geometry><box><size>0.60 0.70 0.58</size></box></geometry>
+      </collision>
+      <visual name="battery_body">
+        <pose>0.54 0 0.48 0 0 0</pose>
+        <geometry><box><size>0.60 0.70 0.58</size></box></geometry>
+        <material><ambient>0.045 0.05 0.055 1</ambient><diffuse>0.09 0.10 0.11 1</diffuse><specular>0.35 0.35 0.35 1</specular></material>
+      </visual>
+      <visual name="battery_yellow_left">
+        <pose>0.54 0.365 0.48 0 0 0</pose>
+        <geometry><box><size>0.46 0.025 0.48</size></box></geometry>
+        <material><ambient>0.55 0.28 0.01 1</ambient><diffuse>0.95 0.55 0.015 1</diffuse><specular>0.25 0.25 0.25 1</specular></material>
+      </visual>
+      <visual name="battery_yellow_right">
+        <pose>0.54 -0.365 0.48 0 0 0</pose>
+        <geometry><box><size>0.46 0.025 0.48</size></box></geometry>
+        <material><ambient>0.55 0.28 0.01 1</ambient><diffuse>0.95 0.55 0.015 1</diffuse><specular>0.25 0.25 0.25 1</specular></material>
+      </visual>
+
+      <!-- Rear counterweight. -->
+      <collision name="counterweight_collision">
+        <pose>0.82 0 0.36 0 0 0</pose>
+        <geometry><box><size>0.30 0.76 0.32</size></box></geometry>
+      </collision>
+      <visual name="counterweight">
+        <pose>0.82 0 0.36 0 0 0</pose>
+        <geometry><box><size>0.30 0.76 0.32</size></box></geometry>
+        <material><ambient>0.025 0.03 0.035 1</ambient><diffuse>0.055 0.06 0.07 1</diffuse></material>
+      </visual>
+
+      <!-- Protective side rails and front/rear bumper. -->
+      <visual name="guard_left">
+        <pose>0.30 0.46 0.28 0 0 0</pose>
+        <geometry><cylinder><radius>0.035</radius><length>0.75</length></cylinder></geometry>
+        <material><ambient>0.04 0.04 0.04 1</ambient><diffuse>0.10 0.10 0.10 1</diffuse></material>
+      </visual>
+      <visual name="guard_right">
+        <pose>0.30 -0.46 0.28 0 0 0</pose>
+        <geometry><cylinder><radius>0.035</radius><length>0.75</length></cylinder></geometry>
+        <material><ambient>0.04 0.04 0.04 1</ambient><diffuse>0.10 0.10 0.10 1</diffuse></material>
+      </visual>
+      <collision name="bumper_front">
+        <pose>-0.18 0 0.17 0 0 0</pose>
+        <geometry><box><size>0.08 0.96 0.16</size></box></geometry>
+      </collision>
+      <visual name="bumper_front">
+        <pose>-0.18 0 0.17 0 0 0</pose>
+        <geometry><box><size>0.08 0.96 0.16</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material>
+      </visual>
+      <visual name="bumper_rear">
+        <pose>0.95 0 0.17 0 0 0</pose>
+        <geometry><box><size>0.08 0.96 0.16</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material>
+      </visual>
+
+      <!-- Front body and mast support. The mast reaches the top assembly; there is no floating part. -->
+      <collision name="front_body_collision">
+        <pose>-0.05 0 0.42 0 0 0</pose>
+        <geometry><box><size>0.30 0.72 0.48</size></box></geometry>
+      </collision>
+      <visual name="front_body">
+        <pose>-0.05 0 0.42 0 0 0</pose>
+        <geometry><box><size>0.30 0.72 0.48</size></box></geometry>
+        <material><ambient>0.045 0.05 0.055 1</ambient><diffuse>0.10 0.11 0.12 1</diffuse><specular>0.35 0.35 0.35 1</specular></material>
+      </visual>
+      <visual name="front_yellow_panel">
+        <pose>-0.05 0.365 0.42 0 0 0</pose>
+        <geometry><box><size>0.22 0.025 0.38</size></box></geometry>
+        <material><ambient>0.55 0.28 0.01 1</ambient><diffuse>0.95 0.55 0.015 1</diffuse></material>
+      </visual>
+
+      <!-- Two solid vertical mast columns, continuous into the top housing. -->
+      <collision name="mast_left_collision">
+        <pose>-0.24 0.36 0.76 0 0 0</pose>
+        <geometry><box><size>0.12 0.06 1.40</size></box></geometry>
+      </collision>
+      <collision name="mast_right_collision">
+        <pose>-0.24 -0.36 0.76 0 0 0</pose>
+        <geometry><box><size>0.12 0.06 1.40</size></box></geometry>
+      </collision>
+      <visual name="mast_left">
+        <pose>-0.24 0.36 0.76 0 0 0</pose>
+        <geometry><box><size>0.12 0.06 1.40</size></box></geometry>
+        <material><ambient>0.10 0.10 0.11 1</ambient><diffuse>0.23 0.24 0.25 1</diffuse></material>
+      </visual>
+      <visual name="mast_right">
+        <pose>-0.24 -0.36 0.76 0 0 0</pose>
+        <geometry><box><size>0.12 0.06 1.40</size></box></geometry>
+        <material><ambient>0.10 0.10 0.11 1</ambient><diffuse>0.23 0.24 0.25 1</diffuse></material>
+      </visual>
+
+      <!-- Cross-member explicitly connects both mast columns and the top housing. -->
+      <collision name="top_cross_member_collision">
+        <pose>-0.24 0 1.43 0 0 0</pose>
+        <geometry><box><size>0.16 0.78 0.10</size></box></geometry>
+      </collision>
+      <visual name="top_cross_member">
+        <pose>-0.24 0 1.43 0 0 0</pose>
+        <geometry><box><size>0.16 0.78 0.10</size></box></geometry>
+        <material><ambient>0.07 0.075 0.08 1</ambient><diffuse>0.15 0.16 0.17 1</diffuse></material>
+      </visual>
+
+      <!-- Top sensor housing is physically overlapping the cross member. -->
+      <collision name="top_sensor_housing_collision">
+        <pose>-0.43 0 1.43 0 0 0</pose>
+        <geometry><box><size>0.30 0.54 0.16</size></box></geometry>
+      </collision>
+      <visual name="top_sensor_housing">
+        <pose>-0.43 0 1.43 0 0 0</pose>
+        <geometry><box><size>0.30 0.54 0.16</size></box></geometry>
+        <material><ambient>0.025 0.03 0.035 1</ambient><diffuse>0.06 0.065 0.07 1</diffuse><specular>0.45 0.45 0.45 1</specular></material>
+      </visual>
+
+      <!-- Operator tiller / handle, attached to the rear body. -->
+      <visual name="tiller_post">
+        <pose>0.80 0 0.73 0 0 0</pose>
+        <geometry><box><size>0.08 0.08 0.95</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material>
+      </visual>
+      <visual name="tiller_bar">
+        <pose>0.68 0 1.18 0 0 0</pose>
+        <geometry><box><size>0.34 0.10 0.08</size></box></geometry>
+        <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material>
+      </visual>
+      <visual name="tiller_grip">
+        <pose>0.53 0 1.18 0 0 0</pose>
+        <geometry><cylinder><radius>0.045</radius><length>0.28</length></cylinder></geometry>
+        <material><ambient>0.04 0.04 0.04 1</ambient><diffuse>0.08 0.08 0.08 1</diffuse></material>
+      </visual>
+
+      <!-- Side camera / sensor housings. -->
+      <visual name="camera_left">
+        <pose>0.28 0.49 0.56 0 0 0</pose>
+        <geometry><box><size>0.14 0.07 0.20</size></box></geometry>
+        <material><ambient>0.015 0.015 0.015 1</ambient><diffuse>0.025 0.025 0.025 1</diffuse></material>
+      </visual>
+      <visual name="camera_right">
+        <pose>0.28 -0.49 0.56 0 0 0</pose>
+        <geometry><box><size>0.14 0.07 0.20</size></box></geometry>
+        <material><ambient>0.015 0.015 0.015 1</ambient><diffuse>0.025 0.025 0.025 1</diffuse></material>
+      </visual>
+
+      <!-- Low LiDAR mounting blocks. Both scanner centers are exactly 0.10 m above floor. -->
+      <collision name="lidar_mount_left_collision">
+        <pose>-0.13 0.46 0.09 0 0 0</pose>
+        <geometry><box><size>0.18 0.08 0.10</size></box></geometry>
+      </collision>
+      <visual name="lidar_mount_left">
+        <pose>-0.13 0.46 0.09 0 0 0</pose>
+        <geometry><box><size>0.18 0.08 0.10</size></box></geometry>
+        <material><ambient>0.025 0.03 0.035 1</ambient><diffuse>0.07 0.075 0.08 1</diffuse></material>
+      </visual>
+      <collision name="lidar_mount_right_collision">
+        <pose>-0.13 -0.46 0.09 0 0 0</pose>
+        <geometry><box><size>0.18 0.08 0.10</size></box></geometry>
+      </collision>
+      <visual name="lidar_mount_right">
+        <pose>-0.13 -0.46 0.09 0 0 0</pose>
+        <geometry><box><size>0.18 0.08 0.10</size></box></geometry>
+        <material><ambient>0.025 0.03 0.035 1</ambient><diffuse>0.07 0.075 0.08 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Fork carriage: the only moving lifting assembly. Initial fork top = 0.095 m. -->
+    <link name="fork_carriage">
+      <pose>-0.28 0 0.025 0 0 0</pose>
+      <inertial>
+        <mass>18</mass>
+        <inertia><ixx>0.8</ixx><iyy>0.8</iyy><izz>0.8</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+      </inertial>
+      <collision name="carriage">
+        <pose>0 0 0.04 0 0 0</pose>
+        <geometry><box><size>0.12 0.53 0.08</size></box></geometry>
+      </collision>
+      <visual name="carriage">
+        <pose>0 0 0.04 0 0 0</pose>
+        <geometry><box><size>0.12 0.53 0.08</size></box></geometry>
+        <material><ambient>0.18 0.18 0.19 1</ambient><diffuse>0.35 0.36 0.37 1</diffuse></material>
+      </visual>
+    </link>
+
+    <!-- Vertical lift. Range is 0 .. 0.80 m relative to the lowest carriage position. -->
+    <joint name="fork_lift_joint" type="prismatic">
+      <parent>base_link</parent>
+      <child>fork_carriage</child>
+      <pose>-0.28 0 0.025 0 0 0</pose>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <dynamics><damping>80</damping><friction>30</friction></dynamics>
+        <limit>
+          <lower>0.0</lower>
+          <upper>0.80</upper>
+          <effort>12000</effort>
+          <velocity>0.25</velocity>
+        </limit>
+      </axis>
+    </joint>
+
+    <!-- Forks are fixed to the carriage, so they move exactly with the lift. -->
+    <link name="fork_left">
+      <pose relative="fork_carriage">-0.57 0.1825 0.035 0 0 0</pose>
+      <inertial>
+        <mass>14</mass>
+        <inertia><ixx>0.0376</ixx><iyy>1.5219</iyy><izz>1.5480</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+      </inertial>
+      <collision name="fork"><geometry><box><size>1.14 0.165 0.07</size></box></geometry></collision>
+      <visual name="fork">
+        <geometry><box><size>1.14 0.165 0.07</size></box></geometry>
+        <material><ambient>0.18 0.19 0.20 1</ambient><diffuse>0.38 0.39 0.40 1</diffuse><specular>0.55 0.55 0.55 1</specular></material>
+      </visual>
+    </link>
+    <joint name="fork_left_joint" type="fixed">
+      <parent>fork_carriage</parent><child>fork_left</child>
+    </joint>
+
+    <link name="fork_right">
+      <pose relative="fork_carriage">-0.57 -0.1825 0.035 0 0 0</pose>
+      <inertial>
+        <mass>14</mass>
+        <inertia><ixx>0.0376</ixx><iyy>1.5219</iyy><izz>1.5480</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+      </inertial>
+      <collision name="fork"><geometry><box><size>1.14 0.165 0.07</size></box></geometry></collision>
+      <visual name="fork">
+        <geometry><box><size>1.14 0.165 0.07</size></box></geometry>
+        <material><ambient>0.18 0.19 0.20 1</ambient><diffuse>0.38 0.39 0.40 1</diffuse><specular>0.55 0.55 0.55 1</specular></material>
+      </visual>
+    </link>
+    <joint name="fork_right_joint" type="fixed">
+      <parent>fork_carriage</parent><child>fork_right</child>
+    </joint>
+
+    <!-- Main drive wheels: diameter 0.17 m, wheelbase 1.40 m nominal. -->
+    <link name="wheel_left">
+      <pose>0.58 0.34 0.085 0 1.57079632679 0</pose>
+      <inertial><mass>7</mass><inertia><ixx>0.025</ixx><iyy>0.025</iyy><izz>0.025</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      <collision name="wheel"><geometry><cylinder><radius>0.085</radius><length>0.09</length></cylinder></geometry></collision>
+      <visual name="wheel"><geometry><cylinder><radius>0.085</radius><length>0.09</length></cylinder></geometry><material><ambient>0.015 0.015 0.015 1</ambient><diffuse>0.025 0.025 0.025 1</diffuse></material></visual>
+      <visual name="hub"><geometry><cylinder><radius>0.032</radius><length>0.095</length></cylinder></geometry><material><ambient>0.15 0.15 0.16 1</ambient><diffuse>0.30 0.30 0.31 1</diffuse></material></visual>
+    </link>
+    <joint name="wheel_left_joint" type="revolute">
+      <parent>base_link</parent><child>wheel_left</child>
+      <axis><xyz>0 1 0</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis>
+    </joint>
+
+    <link name="wheel_right">
+      <pose>0.58 -0.34 0.085 0 1.57079632679 0</pose>
+      <inertial><mass>7</mass><inertia><ixx>0.025</ixx><iyy>0.025</iyy><izz>0.025</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      <collision name="wheel"><geometry><cylinder><radius>0.085</radius><length>0.09</length></cylinder></geometry></collision>
+      <visual name="wheel"><geometry><cylinder><radius>0.085</radius><length>0.09</length></cylinder></geometry><material><ambient>0.015 0.015 0.015 1</ambient><diffuse>0.025 0.025 0.025 1</diffuse></material></visual>
+      <visual name="hub"><geometry><cylinder><radius>0.032</radius><length>0.095</length></cylinder></geometry><material><ambient>0.15 0.15 0.16 1</ambient><diffuse>0.30 0.30 0.31 1</diffuse></material></visual>
+    </link>
+    <joint name="wheel_right_joint" type="revolute">
+      <parent>base_link</parent><child>wheel_right</child>
+      <axis><xyz>0 1 0</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis>
+    </joint>
+
+    <!-- Four small stabilizer rollers. -->
+    <link name="roller_fl"><pose>-0.17 0.35 0.055 0 1.57079632679 0</pose><inertial><mass>3</mass><inertia><ixx>0.008</ixx><iyy>0.008</iyy><izz>0.008</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial><collision name="roller"><geometry><cylinder><radius>0.055</radius><length>0.055</length></cylinder></geometry></collision><visual name="roller"><geometry><cylinder><radius>0.055</radius><length>0.055</length></cylinder></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material></visual></link>
+    <joint name="roller_fl_joint" type="revolute"><parent>base_link</parent><child>roller_fl</child><axis><xyz>0 1 0</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+    <link name="roller_fr"><pose>-0.17 -0.35 0.055 0 1.57079632679 0</pose><inertial><mass>3</mass><inertia><ixx>0.008</ixx><iyy>0.008</iyy><izz>0.008</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial><collision name="roller"><geometry><cylinder><radius>0.055</radius><length>0.055</length></cylinder></geometry></collision><visual name="roller"><geometry><cylinder><radius>0.055</radius><length>0.055</length></cylinder></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material></visual></link>
+    <joint name="roller_fr_joint" type="revolute"><parent>base_link</parent><child>roller_fr</child><axis><xyz>0 1 0</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+    <link name="roller_rl"><pose>0.90 0.35 0.055 0 1.57079632679 0</pose><inertial><mass>3</mass><inertia><ixx>0.008</ixx><iyy>0.008</iyy><izz>0.008</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial><collision name="roller"><geometry><cylinder><radius>0.055</radius><length>0.055</length></cylinder></geometry></collision><visual name="roller"><geometry><cylinder><radius>0.055</radius><length>0.055</length></cylinder></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material></visual></link>
+    <joint name="roller_rl_joint" type="revolute"><parent>base_link</parent><child>roller_rl</child><axis><xyz>0 1 0</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+    <link name="roller_rr"><pose>0.90 -0.35 0.055 0 1.57079632679 0</pose><inertial><mass>3</mass><inertia><ixx>0.008</ixx><iyy>0.008</iyy><izz>0.008</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial><collision name="roller"><geometry><cylinder><radius>0.055</radius><length>0.055</length></cylinder></geometry></collision><visual name="roller"><geometry><cylinder><radius>0.055</radius><length>0.055</length></cylinder></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.04 0.04 0.04 1</diffuse></material></visual></link>
+    <joint name="roller_rr_joint" type="revolute"><parent>base_link</parent><child>roller_rr</child><axis><xyz>0 1 0</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+
+    <!-- Low 2D LiDARs. Centers are exactly 0.100 m above the floor. Roll=pitch=yaw=0. -->
+    <link name="lidar_left">
+      <pose>-0.13 0.46 0.10 0 0 0</pose>
+      <inertial><mass>0.7</mass><inertia><ixx>0.001</ixx><iyy>0.001</iyy><izz>0.001</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      <collision name="housing"><geometry><cylinder><radius>0.045</radius><length>0.05</length></cylinder></geometry></collision>
+      <visual name="sensor"><geometry><cylinder><radius>0.045</radius><length>0.05</length></cylinder></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.05 0.05 0.05 1</diffuse></material></visual>
+      <sensor name="lidar_left_sensor" type="ray">
+        <always_on>true</always_on><update_rate>10</update_rate><visualize>true</visualize>
+        <ray><scan><horizontal><samples>720</samples><resolution>1</resolution><min_angle>-3.14159265359</min_angle><max_angle>3.14159265359</max_angle></horizontal></scan><range><min>0.05</min><max>30</max><resolution>0.01</resolution></range></ray>
+        <plugin name="gazebo_ros_lidar_left" filename="libgazebo_ros_ray_sensor.so"><ros><namespace>/flifltbot</namespace><remapping>~/out:=scan_front</remapping></ros><output_type>sensor_msgs/LaserScan</output_type><frame_name>lidar_left</frame_name></plugin>
+      </sensor>
+    </link>
+    <joint name="lidar_left_joint" type="fixed"><parent>base_link</parent><child>lidar_left</child></joint>
+
+    <link name="lidar_right">
+      <pose>-0.13 -0.46 0.10 0 0 0</pose>
+      <inertial><mass>0.7</mass><inertia><ixx>0.001</ixx><iyy>0.001</iyy><izz>0.001</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      <collision name="housing"><geometry><cylinder><radius>0.045</radius><length>0.05</length></cylinder></geometry></collision>
+      <visual name="sensor"><geometry><cylinder><radius>0.045</radius><length>0.05</length></cylinder></geometry><material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.05 0.05 0.05 1</diffuse></material></visual>
+      <sensor name="lidar_right_sensor" type="ray">
+        <always_on>true</always_on><update_rate>10</update_rate><visualize>true</visualize>
+        <ray><scan><horizontal><samples>720</samples><resolution>1</resolution><min_angle>-3.14159265359</min_angle><max_angle>3.14159265359</max_angle></horizontal></scan><range><min>0.05</min><max>30</max><resolution>0.01</resolution></range></ray>
+        <plugin name="gazebo_ros_lidar_right" filename="libgazebo_ros_ray_sensor.so"><ros><namespace>/flifltbot</namespace><remapping>~/out:=scan_rear</remapping></ros><output_type>sensor_msgs/LaserScan</output_type><frame_name>lidar_right</frame_name></plugin>
+      </sensor>
+    </link>
+    <joint name="lidar_right_joint" type="fixed"><parent>base_link</parent><child>lidar_right</child></joint>
+
+    <!-- ROS 2 differential drive. -->
+    <plugin name="flifltbot_diff_drive" filename="libgazebo_ros_diff_drive.so">
+      <update_rate>50</update_rate>
+      <left_joint>wheel_left_joint</left_joint><right_joint>wheel_right_joint</right_joint>
+      <wheel_separation>0.68</wheel_separation><wheel_diameter>0.17</wheel_diameter>
+      <max_wheel_torque>100</max_wheel_torque><max_wheel_acceleration>4</max_wheel_acceleration>
+      <command_topic>cmd_vel</command_topic><odometry_topic>odom</odometry_topic>
+      <odometry_frame>odom</odometry_frame><robot_base_frame>base_link</robot_base_frame>
+      <publish_odom>true</publish_odom><publish_odom_tf>true</publish_odom_tf><publish_wheel_tf>false</publish_wheel_tf>
+      <legacy_mode>false</legacy_mode>
+    </plugin>
+
+    <!-- Custom ROS 2 plugin commands the prismatic lift joint. -->
+    <plugin name="fork_lift_controller" filename="libflifltbot_fork_lift.so">
+      <joint_name>fork_lift_joint</joint_name>
+      <command_topic>/flifltbot/fork_height/command</command_topic>
+      <state_topic>/flifltbot/fork_height/state</state_topic>
+      <kp>6000.0</kp>
+      <kd>500.0</kd>
+    </plugin>
+  </model>
+</sdf>

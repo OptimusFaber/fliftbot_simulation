@@ -1,0 +1,5 @@
+id: room
+name: Measured real room
+kind: main
+world: world.sdf
+aliases: [real_room]

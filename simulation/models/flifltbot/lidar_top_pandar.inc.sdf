@@ -1,0 +1,74 @@
+    <!-- Pandar40P on 3D (Hesai manual 402-en-241220).
+         H=116.7 mm, Ø118/116 mm, 1.52 kg.
+         40 ch, HFOV 360°, approximately VFOV −25°…+15°,
+         0.3–200 m, 10 Hz.  The stock Gazebo sensor only supports a uniform
+         vertical grid, so use −24°…+15°: this puts one of 40 rows at
+         exactly 0°.  The previous −25°…+15° grid put the selected row at
+         −0.385°, unlike the real channel-13 horizon (≈−0.052°).
+         The 8x8x2 cm foot stands on the 3D frame top at z=1.595 m.
+         Topics stay lidar_top/scan (+ /points) so ROS bridges are unchanged.
+         Horizontal samples are capped at 900 (0.4°) so GPU rendering does not
+         stall vehicle physics in detailed worlds.
+         Gazebo's stock gpu_lidar cannot express Pandar's nonuniform vertical
+         calibration; the canonical table is kept in pandar40p_calibration.json.
+         The mapping collector selects the closest-to-horizontal row. -->
+    <link name="lidar_top">
+      <pose>1.015 0 1.673 0 0 0</pose>
+      <inertial>
+        <mass>1.52</mass>
+        <inertia>
+          <ixx>0.0035</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.0035</iyy><iyz>0</iyz><izz>0.0026</izz>
+        </inertia>
+      </inertial>
+      <visual name="lidar_top_visual">
+        <geometry><cylinder><radius>0.059</radius><length>0.1167</length></cylinder></geometry>
+        <material>
+          <ambient>0.10 0.10 0.12 1</ambient>
+          <diffuse>0.12 0.12 0.14 1</diffuse>
+        </material>
+      </visual>
+      <visual name="lidar_top_window">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry><cylinder><radius>0.060</radius><length>0.040</length></cylinder></geometry>
+        <material>
+          <ambient>0.72 0.55 0.12 1</ambient>
+          <diffuse>0.82 0.64 0.16 1</diffuse>
+        </material>
+      </visual>
+      <visual name="lidar_top_stand">
+        <pose>0 0 -0.068 0 0 0</pose>
+        <geometry><box><size>0.08 0.08 0.02</size></box></geometry>
+        <material>
+          <ambient>0.30 0.32 0.34 1</ambient>
+          <diffuse>0.30 0.32 0.34 1</diffuse>
+        </material>
+      </visual>
+      <collision name="lidar_top_collision">
+        <geometry><cylinder><radius>0.059</radius><length>0.1167</length></cylinder></geometry>
+      </collision>
+      <sensor name="scan_top" type="gpu_lidar">
+        <always_on>true</always_on>
+        <update_rate>__LIDAR_RATE__</update_rate>
+        <topic>lidar_top/scan</topic>
+        <lidar>
+          <scan>
+            <horizontal>
+            <samples>__LIDAR_SAMPLES__</samples>
+              <resolution>1</resolution>
+              <min_angle>-3.14159265</min_angle>
+              <max_angle>3.14159265</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>40</samples>
+              <resolution>1</resolution>
+              <min_angle>-0.418879020</min_angle>
+              <max_angle>0.261799388</max_angle>
+            </vertical>
+          </scan>
+          <range><min>0.3</min><max>200.0</max><resolution>0.004</resolution></range>
+          <noise><type>gaussian</type><mean>0.0</mean><stddev>0.005</stddev></noise>
+        </lidar>
+        <ignition_frame_id>lidar_top</ignition_frame_id>
+      </sensor>
+    </link>
