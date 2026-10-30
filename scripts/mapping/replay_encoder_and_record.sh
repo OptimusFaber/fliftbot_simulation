@@ -89,5 +89,5 @@ if [[ -f "${OUT}/encoder.jsonl" ]]; then
   echo "encoder.jsonl lines: $(wc -l < "${OUT}/encoder.jsonl" | tr -d ' ')"
 fi
 echo "Build map:"
-echo "  ./fliftbot_mapping/scripts/mapping/map_build.sh --run-dir ${OUT} --cameras up"
 exit "${REPLAY_RC}"
+echo "Build the recorded map with fliftbot_map_build; see fliftbot_lidar_nav/docs/pipeline.md"

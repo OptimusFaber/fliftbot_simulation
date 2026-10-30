@@ -1,4 +1,4 @@
-# fliftbot_simulation
+# fliftbot_sim
 
 Единый каталог симуляции Fliftbot: Gazebo Fortress, модель робота, все миры,
 ROS↔Gazebo bridge, управление, replay и синхронная запись датчиков.
@@ -6,9 +6,9 @@ ROS↔Gazebo bridge, управление, replay и синхронная зап
 
 | Каталог | Ответственность |
 |---|---|
-| `fliftbot_simulation` | Робот в симуляции, миры, датчики, teleop, replay и симуляционные записи |
+| `fliftbot_sim` | Робот в симуляции, миры, датчики, teleop, replay и симуляционные записи |
 | `fliftbot_map_build` | Офлайн-построение карты из записей |
-| `fliftbot_mapping` / `realtime_mapping` | Существующие алгоритмы mapping и live-локализация |
+| `fliftbot_lidar_nav` | Локализация по готовой карте, ROS/CSV/ContinuousNav |
 | `DePHAN_LiDAR` | Драйвер и запись физического DePHAN |
 
 `fliftbot_sim` — сохранённое имя установленного ROS-пакета. Физическая запись
@@ -20,7 +20,7 @@ ROS↔Gazebo bridge, управление, replay и синхронная зап
 системный Python 3.10 (`/usr/bin/python3`). GPU-датчикам нужен работающий
 рендеринг и драйвер, включая запуск сервера через `--headless`.
 
-Клонируйте репозиторий как `WORKSPACE/fliftbot_simulation`. Сборочные каталоги
+Клонируйте репозиторий как `WORKSPACE/fliftbot_sim`. Сборочные каталоги
 создаются рядом: `WORKSPACE/{build,install,log}`.
 
 ```bash
@@ -111,11 +111,17 @@ GT `/odom` сохраняется отдельно.
 Переопределение для всех команд: `export ROS_DATA_ROOT=/path/to/ros-data`.
 Логи `up` и активный профиль: `$ROS_DATA_ROOT/.runtime/`.
 
-Симулятор сохраняет прежний NPZ/JSONL-формат. Поддержка этого формата в новых
-офлайн-конвертерах проверяется отдельно; объединение каталогов не меняет
-`fliftbot_map_build`, live-локализацию или запись физического DePHAN.
-Старые SLAM/replay-сценарии и опциональная постобработка через
-`fliftbot_mapping` описаны в [`docs/legacy_workflows.md`](docs/legacy_workflows.md).
+Симуляционные NPZ/JSONL передаются в `fliftbot_map_build` через
+`src/map_build/import_sim_recording.py`. Новые записи также содержат
+component-config LiDAR и `lidar/liftbot.config` с wheelbase и соглашением руля.
+GT `/odom` остаётся отдельным файлом и при импорте исключается.
+
+Готовый deploy-каталог mapper принимает `fliftbot_lidar_nav/nav.sh`:
+`check-map`, `localize-recording` для NPZ и `sim` для live-топиков симулятора.
+Live-локализация использует измеренную `/wheel_encoder_odom`, `/lidar_top/scan`,
+`/clock` и собственное TF-дерево; глобальный `/odom` симулятора не используется.
+Полные команды: **[simulation → map build → localization](../fliftbot_lidar_nav/docs/pipeline.md)**.
+Исторические эксперименты: [`docs/legacy_workflows.md`](docs/legacy_workflows.md).
 
 ## Проверки и GitHub
 

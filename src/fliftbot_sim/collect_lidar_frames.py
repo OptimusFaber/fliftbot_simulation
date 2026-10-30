@@ -139,6 +139,10 @@ class LidarFrameCollector(Node):
         lidar_type, lidar_sensor, lidar_position = lidar_profiles[selected_lidar]
         (self.output_dir / 'lidar.config').write_text(json.dumps({
             'format': 'lidar.config.v1', 'lidar_type': lidar_type,
+            'schema': 'fliftbot.component_config.v1', 'component': 'lidar',
+            'name': 'simulation_' + lidar_type, 'frame': 'rotation_axis',
+            'points_frame': 'sensor', 'encoder_speed_sign': -1.0,
+            'max_range_m': float(self.get_parameter('max_range').value),
             'sensor': lidar_sensor,
             'coordinate_system': {'frame': 'rotation_axis', 'units': 'm',
                                   'x': 'forward', 'y': 'left', 'z': 'up'},
@@ -148,6 +152,13 @@ class LidarFrameCollector(Node):
             # downstream marker projection requires this three-axis contract.
             'ray_correction_deg': {'roll': 0.0, 'pitch': 0.0, 'yaw': 0.0},
             'source': 'simulation_robot_geometry',
+        }, indent=2) + '\n', encoding='utf-8')
+        from fliftbot_sim.support.robot_geometry import DRIVE_WHEEL_X_M
+        (self.output_dir / 'liftbot.config').write_text(json.dumps({
+            'schema': 'fliftbot.component_config.v1', 'component': 'robot',
+            'name': 'simulation', 'frame': 'rotation_axis',
+            'wheelbase_m': DRIVE_WHEEL_X_M, 'steering_sign': 1.0,
+            'steering_offset_deg': 0.0,
         }, indent=2) + '\n', encoding='utf-8')
         self.horizon_dir = self.output_dir / 'horizon'
         self.horizon_dir.mkdir(parents=True, exist_ok=True)

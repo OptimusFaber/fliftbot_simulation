@@ -10,7 +10,6 @@
 #   ./replay_and_record.sh /path/to/drive_path.jsonl OUTPUT_DIR SAMPLE_HZ
 #
 # After replay finishes, build the map:
-#   ./fliftbot_mapping/scripts/mapping/map_build.sh --run-dir "$ROS_DATA_ROOT/recordings/sim/DATE/SCENE_LIDAR_run_TIME"
 set -eo pipefail
 export PYTHONNOUSERSITE=1
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -112,5 +111,5 @@ DP_N=$(wc -l < "${PATH_FILE}" | tr -d ' ')
 echo "input drive_path.jsonl lines: ${DP_N}"
 echo ""
 echo "Build map:"
-echo "  ./fliftbot_mapping/scripts/mapping/map_build.sh --run-dir ${OUT} --cameras up"
 echo "  (new runs: horizon/*.npz ; old JSON runs still work)"
+echo "Build the recorded map with fliftbot_map_build; see fliftbot_lidar_nav/docs/pipeline.md"

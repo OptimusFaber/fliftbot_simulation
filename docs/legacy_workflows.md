@@ -188,7 +188,7 @@ ros-data/recordings/sim/YYYYMMDD/HHMMSS_LIDAR_SCENE/
 Для длинного прохода с повторными посещениями рядов используйте submap-метод:
 
 ```bash
-./fliftbot_mapping/scripts/mapping/map_build.sh \
+./tools/fliftbot_lidar_nav_archive/20261030/legacy_mapping/scripts/mapping/map_build.sh \
   --run-dir ../ros-data/recordings/sim/YYYYMMDD/HHMMSS_pandar40p_warehouse \
   --method submap --source sim --cameras up
 ```
@@ -211,7 +211,7 @@ ros-data/recordings/sim/YYYYMMDD/HHMMSS_LIDAR_SCENE/
 ## Cartographer 2D
 
 Основной интерактивный pipeline этого пакета использует `slam_toolbox`. Профиль
-Cartographer не дублируется здесь: он находится в соседнем `fliftbot_mapping`
+Cartographer не дублируется здесь: он находится в архиве прежнего `fliftbot_mapping`
 (`config/cartographer/fliftbot_2d.lua` и launch
 `cartographer_mapping.launch.py`). Для запуска на живом симуляторе сначала
 поднимите Gazebo и bridge как выше, затем выполните:
@@ -326,3 +326,7 @@ yaw. `/odom` не управляет движением и использует�
 Просмотр без робота:
 `./fliftbot_simulation/scripts/simulator/view_bs.sh`.
 Описание, принятые размеры и план: [bs](../simulation/reference/bs/README.md).
+
+
+Актуальный связанный pipeline: [simulation → map build → localization](../../fliftbot_lidar_nav/docs/pipeline.md).
+Команды старого mapping выше являются историческими; рабочий mapper — fliftbot_map_build.
