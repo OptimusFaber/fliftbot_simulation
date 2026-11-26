@@ -1,0 +1,18 @@
+{
+  "source_frame": "tver_agro_first_map_local",
+  "target_frame": "tver_agro_gazebo_raster_center",
+  "source_origin_raster_px": [
+    252,
+    4203
+  ],
+  "target_origin_raster_px": [
+    2023.5,
+    2195.5
+  ],
+  "scale_px_per_m": 100,
+  "translation_source_to_target_m": [
+    -17.715,
+    -20.075
+  ],
+  "axes": "+X right, +Y up, +Z up"
+}

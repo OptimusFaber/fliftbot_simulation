@@ -27,7 +27,7 @@ def repository_files():
 
 def catalogs():
     maps = sorted((ROOT / 'simulation/maps').glob('*/manifest.yaml'))
-    assert {p.parent.name for p in maps} == {'warehouse', 'room', 'bs', 'test_polygon'}
+    assert {p.parent.name for p in maps} == {'warehouse', 'room', 'bs', 'tver_agro', 'test_polygon'}
     for path in maps:
         data = yaml.safe_load(path.read_text())
         assert data['id'] == path.parent.name, path

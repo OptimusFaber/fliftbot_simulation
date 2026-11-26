@@ -13,7 +13,7 @@ export PYTHONNOUSERSITE=1
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
-MAPS=(warehouse room bs test_polygon)
+MAPS=(warehouse room bs tver_agro test_polygon)
 EXPERIMENTS=(loader_polygon wheel_calibration)
 LIDARS=(2d dephan pandar)
 
@@ -25,7 +25,8 @@ Usage: ./fliftbot_simulation/scripts/simulator/gazebo.sh [map] [lidar]
 Maps / карты:
   warehouse        OpenRobotics склад (default)
   room             измеренная комната GT
-  bs               склад по видео
+  bs               исправленная карта BS с метками
+  tver_agro        Тверь-Агро, карта по плану и видео
   test_polygon     тестовый полигон
 
 Experimental worlds / экспериментальные миры:
@@ -82,7 +83,7 @@ while [[ $# -gt 0 ]]; do
         --odom-rate) ODOM_RATE="$2" ;;
       esac
       shift 2 ;;
-    warehouse|warehouse.sdf|bs|bs.sdf|room|room.sdf|real_room|real_room.sdf|test_polygon|test_polygon.sdf|loader_polygon|loader_polygon.sdf|wheel_calibration|wheel_calibration.sdf)
+    warehouse|warehouse.sdf|bs|bs.sdf|room|room.sdf|real_room|real_room.sdf|tver_agro|tver_agro.sdf|test_polygon|test_polygon.sdf|loader_polygon|loader_polygon.sdf|wheel_calibration|wheel_calibration.sdf)
       MAP="$(normalize_map "$1")"; shift ;;
     2d|dephan|dephan_m360|m360|pandar|pandar40|pandar40p|hesai|current|up|small)
       LIDAR="$(normalize_lidar "$1")"; shift ;;

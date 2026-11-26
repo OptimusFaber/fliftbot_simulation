@@ -48,7 +48,7 @@ Usage: ./sim.sh COMMAND [arguments]
   verify                        Offline repository checks and regression tests
   gazebo|bridges                Separate terminals (compatible old workflow)
 
-Maps: warehouse, room (alias real_room), bs, test_polygon
+Maps: warehouse, room (alias real_room), bs, tver_agro, test_polygon
 Lidars: 2d, dephan, pandar. Defaults: warehouse / 2d / 10 Hz / odom 20 Hz.
 EOF
     ;;

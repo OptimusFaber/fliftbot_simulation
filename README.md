@@ -67,27 +67,33 @@ rosdep install --from-paths . --ignore-src -r -y --rosdistro humble
 |---|---|---|
 | `warehouse` | Склад с моделями OpenRobotics/MovAi | `simulation/maps/warehouse/world.sdf` |
 | `room` | Измеренная комната; alias `real_room` | `simulation/maps/room/world.sdf` |
-| `bs` | Склад 95 × 30 м с потолочными метками | `simulation/maps/bs/world.sdf` |
+| `bs` | Исправленная карта BS, 12 открытых печей, 6 стоек и 155 меток | `simulation/maps/bs/world.sdf` |
+| `tver_agro` | Тверь-Агро, карта по плану и видео с измеренными потолочными метками | `simulation/maps/tver_agro/world.sdf` |
 | `test_polygon` | Тестовый полигон | `simulation/maps/test_polygon/world.sdf` |
 | `loader_polygon` | Калибровочный мир | `simulation/experiments/worlds/loader_polygon.sdf` |
 | `wheel_calibration` | Проверка колёсной модели | `simulation/experiments/worlds/wheel_calibration.sdf` |
 
-Все исходные миры, локальные модели, meshes, текстуры, справочные карты BS и
-JSONL-траектории сохранены. Шесть моделей из Fuel включены обычными файлами;
+Запуск карты: `./sim.sh gazebo tver_agro 2d`. Её координатный ноль находится в
+центре плана; X направлен вправо, Y вверх. 64 потолочные метки добавлены по
+измеренным координатам из `simulation/maps/tver_agro/markers_labels2coords.json`
+(x/y/h в сантиметрах). Их процедурные визуальные текстуры предназначены для
+симуляции и не являются восстановленными оригинальными кодами.
+
+Миры, локальные модели, meshes, текстуры и трек для replay включены в пакет.
+Шесть моделей из Fuel включены обычными файлами;
 абсолютных ссылок на `~/.ignition` нет. Источники перечислены в
 [`THIRD_PARTY.md`](THIRD_PARTY.md). Подробный каталог —
 [`simulation/maps/README.md`](simulation/maps/README.md).
 
-Исходный внешний `assignment.yaml` отсутствовал ещё до объединения.
-155 меток сохранены в `simulation/config/bs_markers.yaml` из существующего
-`bs/world.sdf`: коды, координаты, размеры и фактические высоты. Исходные имена
-меток не восстанавливались; локальные имена обозначают группы высот.
-Генератор BS использует этот snapshot. Готовые миры не изменялись.
+155 меток и их коды, координаты и высоты сохранены в
+`simulation/config/bs_markers.yaml`; новая сцена сохраняет их позиции.
+Исправленный план BS взят из `bs_corrected_current_map.zip`; превью сохранено в
+[`simulation/maps/bs/previews/plan.png`](simulation/maps/bs/previews/plan.png).
+Высоты меток — 7.08 м, 3.7 м и 2.75 м по группам из ТЗ.
 
 Сырые записи и результаты других проектов остаются в `../ros-data`;
 они не являются мирами Gazebo и не включаются в Git.
 Утверждённых Nav2-карт в `simulation/maps/*/navigation` сейчас нет.
-Существующие reference occupancy-карты BS находятся в `simulation/reference/bs`.
 
 ## Запись и replay
 
@@ -121,7 +127,6 @@ GT `/odom` остаётся отдельным файлом и при импор
 Live-локализация использует измеренную `/wheel_encoder_odom`, `/lidar_top/scan`,
 `/clock` и собственное TF-дерево; глобальный `/odom` симулятора не используется.
 Полные команды: **[simulation → map build → localization](../fliftbot_lidar_nav/docs/pipeline.md)**.
-Исторические эксперименты: [`docs/legacy_workflows.md`](docs/legacy_workflows.md).
 
 ## Проверки и GitHub
 
@@ -131,13 +136,12 @@ Live-локализация использует измеренную `/wheel_en
 ./sim.sh up room dephan --headless --lidar-rate 25 --duration 3
 ```
 
-`verify` проверяет контрольные суммы миров, моделей, reference-карт и треков,
+`verify` проверяет контрольные суммы миров, моделей и трека,
 локальные URI и COLLADA-текстуры, Python/Bash-синтаксис, установку ресурсов
 через setuptools и регрессионные тесты кинематики, торможения, replay и датчиков.
 Тот же offline-набор выполняется GitHub Actions. Для него достаточно
 `python3-{numpy,yaml,opencv,pytest,setuptools}`; ROS не требуется.
 
-Проверки миграции: [`docs/VALIDATION.md`](docs/VALIDATION.md).
 Сборочные выходы, runtime-модели, видео новых запусков и записи исключены
 через `.gitignore`. Репозиторий публикуется отдельно от общего workspace;
 `origin` настроен на `OptimusFaber/fliftbot_simulation`.

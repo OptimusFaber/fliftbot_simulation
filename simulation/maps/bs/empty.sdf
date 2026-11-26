@@ -1315,53 +1315,6 @@
             </box>
           </geometry>
         </collision>
-        <collision name="stack_collision_collision">
-          <pose>0.00000 0.15000 2.10000 0.00000 0.00000 0.00000</pose>
-          <geometry>
-            <box>
-              <size>1.05000 1.25000 4.20000</size>
-            </box>
-          </geometry>
-        </collision>
-        <visual name="wrap_0_visual">
-          <pose>0.00000 0.15000 0.70000 0.00000 0.00000 0.00000</pose>
-          <geometry>
-            <box>
-              <size>1.07500 1.27500 1.28000</size>
-            </box>
-          </geometry>
-          <material>
-            <ambient>.88 .89 .87 .28</ambient>
-            <diffuse>.88 .89 .87 .28</diffuse>
-          </material>
-          <transparency>0.6</transparency>
-        </visual>
-        <visual name="wrap_1_visual">
-          <pose>0.00000 0.15000 2.10000 0.00000 0.00000 0.00000</pose>
-          <geometry>
-            <box>
-              <size>1.07500 1.27500 1.28000</size>
-            </box>
-          </geometry>
-          <material>
-            <ambient>.88 .89 .87 .28</ambient>
-            <diffuse>.88 .89 .87 .28</diffuse>
-          </material>
-          <transparency>0.6</transparency>
-        </visual>
-        <visual name="wrap_2_visual">
-          <pose>0.00000 0.15000 3.50000 0.00000 0.00000 0.00000</pose>
-          <geometry>
-            <box>
-              <size>1.07500 1.27500 1.28000</size>
-            </box>
-          </geometry>
-          <material>
-            <ambient>.88 .89 .87 .28</ambient>
-            <diffuse>.88 .89 .87 .28</diffuse>
-          </material>
-          <transparency>0.6</transparency>
-        </visual>
       </link>
     </model>
     <model name="pallet_buffer_1">
@@ -1536,57 +1489,16 @@
             </box>
           </geometry>
         </collision>
-        <visual name="wrap_0_visual">
-          <pose>0.00000 0.15000 0.70000 0.00000 0.00000 0.00000</pose>
-          <geometry>
-            <box>
-              <size>1.07500 1.27500 1.28000</size>
-            </box>
-          </geometry>
-          <material>
-            <ambient>.88 .89 .87 .28</ambient>
-            <diffuse>.88 .89 .87 .28</diffuse>
-          </material>
-          <transparency>0.6</transparency>
+
+        <visual name="metal_stack_lower_visual">
+          <pose>0.00000 0.15000 1.05000 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.06000 1.26000 1.90000</size></box></geometry>
+          <material><ambient>.34 .36 .38 1</ambient><diffuse>.34 .36 .38 1</diffuse></material>
         </visual>
-        <visual name="wrap_1_visual">
-          <pose>0.00000 0.15000 2.10000 0.00000 0.00000 0.00000</pose>
-          <geometry>
-            <box>
-              <size>1.07500 1.27500 1.28000</size>
-            </box>
-          </geometry>
-          <material>
-            <ambient>.88 .89 .87 .28</ambient>
-            <diffuse>.88 .89 .87 .28</diffuse>
-          </material>
-          <transparency>0.6</transparency>
-        </visual>
-        <visual name="wrap_2_visual">
-          <pose>0.00000 0.15000 3.50000 0.00000 0.00000 0.00000</pose>
-          <geometry>
-            <box>
-              <size>1.07500 1.27500 1.28000</size>
-            </box>
-          </geometry>
-          <material>
-            <ambient>.88 .89 .87 .28</ambient>
-            <diffuse>.88 .89 .87 .28</diffuse>
-          </material>
-          <transparency>0.6</transparency>
-        </visual>
-        <visual name="wrap_3_visual">
-          <pose>0.00000 0.15000 4.90000 0.00000 0.00000 0.00000</pose>
-          <geometry>
-            <box>
-              <size>1.07500 1.27500 1.28000</size>
-            </box>
-          </geometry>
-          <material>
-            <ambient>.88 .89 .87 .28</ambient>
-            <diffuse>.88 .89 .87 .28</diffuse>
-          </material>
-          <transparency>0.6</transparency>
+        <visual name="metal_stack_upper_visual">
+          <pose>0.00000 0.15000 3.10000 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.06000 1.26000 1.90000</size></box></geometry>
+          <material><ambient>.34 .36 .38 1</ambient><diffuse>.34 .36 .38 1</diffuse></material>
         </visual>
       </link>
     </model>
@@ -1762,44 +1674,16 @@
             </box>
           </geometry>
         </collision>
-        <visual name="wrap_0_visual">
-          <pose>0.00000 0.15000 0.70000 0.00000 0.00000 0.00000</pose>
-          <geometry>
-            <box>
-              <size>1.07500 1.27500 1.28000</size>
-            </box>
-          </geometry>
-          <material>
-            <ambient>.88 .89 .87 .28</ambient>
-            <diffuse>.88 .89 .87 .28</diffuse>
-          </material>
-          <transparency>0.6</transparency>
+
+        <visual name="metal_stack_lower_visual">
+          <pose>0.00000 0.15000 1.05000 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.06000 1.26000 1.90000</size></box></geometry>
+          <material><ambient>.34 .36 .38 1</ambient><diffuse>.34 .36 .38 1</diffuse></material>
         </visual>
-        <visual name="wrap_1_visual">
-          <pose>0.00000 0.15000 2.10000 0.00000 0.00000 0.00000</pose>
-          <geometry>
-            <box>
-              <size>1.07500 1.27500 1.28000</size>
-            </box>
-          </geometry>
-          <material>
-            <ambient>.88 .89 .87 .28</ambient>
-            <diffuse>.88 .89 .87 .28</diffuse>
-          </material>
-          <transparency>0.6</transparency>
-        </visual>
-        <visual name="wrap_2_visual">
-          <pose>0.00000 0.15000 3.50000 0.00000 0.00000 0.00000</pose>
-          <geometry>
-            <box>
-              <size>1.07500 1.27500 1.28000</size>
-            </box>
-          </geometry>
-          <material>
-            <ambient>.88 .89 .87 .28</ambient>
-            <diffuse>.88 .89 .87 .28</diffuse>
-          </material>
-          <transparency>0.6</transparency>
+        <visual name="metal_stack_upper_visual">
+          <pose>0.00000 0.15000 3.10000 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.06000 1.26000 1.90000</size></box></geometry>
+          <material><ambient>.34 .36 .38 1</ambient><diffuse>.34 .36 .38 1</diffuse></material>
         </visual>
       </link>
     </model>
@@ -1975,57 +1859,16 @@
             </box>
           </geometry>
         </collision>
-        <visual name="wrap_0_visual">
-          <pose>0.00000 0.15000 0.70000 0.00000 0.00000 0.00000</pose>
-          <geometry>
-            <box>
-              <size>1.07500 1.27500 1.28000</size>
-            </box>
-          </geometry>
-          <material>
-            <ambient>.88 .89 .87 .28</ambient>
-            <diffuse>.88 .89 .87 .28</diffuse>
-          </material>
-          <transparency>0.6</transparency>
+
+        <visual name="metal_stack_lower_visual">
+          <pose>0.00000 0.15000 1.05000 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.06000 1.26000 1.90000</size></box></geometry>
+          <material><ambient>.34 .36 .38 1</ambient><diffuse>.34 .36 .38 1</diffuse></material>
         </visual>
-        <visual name="wrap_1_visual">
-          <pose>0.00000 0.15000 2.10000 0.00000 0.00000 0.00000</pose>
-          <geometry>
-            <box>
-              <size>1.07500 1.27500 1.28000</size>
-            </box>
-          </geometry>
-          <material>
-            <ambient>.88 .89 .87 .28</ambient>
-            <diffuse>.88 .89 .87 .28</diffuse>
-          </material>
-          <transparency>0.6</transparency>
-        </visual>
-        <visual name="wrap_2_visual">
-          <pose>0.00000 0.15000 3.50000 0.00000 0.00000 0.00000</pose>
-          <geometry>
-            <box>
-              <size>1.07500 1.27500 1.28000</size>
-            </box>
-          </geometry>
-          <material>
-            <ambient>.88 .89 .87 .28</ambient>
-            <diffuse>.88 .89 .87 .28</diffuse>
-          </material>
-          <transparency>0.6</transparency>
-        </visual>
-        <visual name="wrap_3_visual">
-          <pose>0.00000 0.15000 4.90000 0.00000 0.00000 0.00000</pose>
-          <geometry>
-            <box>
-              <size>1.07500 1.27500 1.28000</size>
-            </box>
-          </geometry>
-          <material>
-            <ambient>.88 .89 .87 .28</ambient>
-            <diffuse>.88 .89 .87 .28</diffuse>
-          </material>
-          <transparency>0.6</transparency>
+        <visual name="metal_stack_upper_visual">
+          <pose>0.00000 0.15000 3.10000 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.06000 1.26000 1.90000</size></box></geometry>
+          <material><ambient>.34 .36 .38 1</ambient><diffuse>.34 .36 .38 1</diffuse></material>
         </visual>
       </link>
     </model>
@@ -2201,44 +2044,16 @@
             </box>
           </geometry>
         </collision>
-        <visual name="wrap_0_visual">
-          <pose>0.00000 0.15000 0.70000 0.00000 0.00000 0.00000</pose>
-          <geometry>
-            <box>
-              <size>1.07500 1.27500 1.28000</size>
-            </box>
-          </geometry>
-          <material>
-            <ambient>.88 .89 .87 .28</ambient>
-            <diffuse>.88 .89 .87 .28</diffuse>
-          </material>
-          <transparency>0.6</transparency>
+
+        <visual name="metal_stack_lower_visual">
+          <pose>0.00000 0.15000 1.05000 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.06000 1.26000 1.90000</size></box></geometry>
+          <material><ambient>.34 .36 .38 1</ambient><diffuse>.34 .36 .38 1</diffuse></material>
         </visual>
-        <visual name="wrap_1_visual">
-          <pose>0.00000 0.15000 2.10000 0.00000 0.00000 0.00000</pose>
-          <geometry>
-            <box>
-              <size>1.07500 1.27500 1.28000</size>
-            </box>
-          </geometry>
-          <material>
-            <ambient>.88 .89 .87 .28</ambient>
-            <diffuse>.88 .89 .87 .28</diffuse>
-          </material>
-          <transparency>0.6</transparency>
-        </visual>
-        <visual name="wrap_2_visual">
-          <pose>0.00000 0.15000 3.50000 0.00000 0.00000 0.00000</pose>
-          <geometry>
-            <box>
-              <size>1.07500 1.27500 1.28000</size>
-            </box>
-          </geometry>
-          <material>
-            <ambient>.88 .89 .87 .28</ambient>
-            <diffuse>.88 .89 .87 .28</diffuse>
-          </material>
-          <transparency>0.6</transparency>
+        <visual name="metal_stack_upper_visual">
+          <pose>0.00000 0.15000 3.10000 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.06000 1.26000 1.90000</size></box></geometry>
+          <material><ambient>.34 .36 .38 1</ambient><diffuse>.34 .36 .38 1</diffuse></material>
         </visual>
       </link>
     </model>
@@ -2414,57 +2229,16 @@
             </box>
           </geometry>
         </collision>
-        <visual name="wrap_0_visual">
-          <pose>0.00000 0.15000 0.70000 0.00000 0.00000 0.00000</pose>
-          <geometry>
-            <box>
-              <size>1.07500 1.27500 1.28000</size>
-            </box>
-          </geometry>
-          <material>
-            <ambient>.88 .89 .87 .28</ambient>
-            <diffuse>.88 .89 .87 .28</diffuse>
-          </material>
-          <transparency>0.6</transparency>
+
+        <visual name="metal_stack_lower_visual">
+          <pose>0.00000 0.15000 1.05000 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.06000 1.26000 1.90000</size></box></geometry>
+          <material><ambient>.34 .36 .38 1</ambient><diffuse>.34 .36 .38 1</diffuse></material>
         </visual>
-        <visual name="wrap_1_visual">
-          <pose>0.00000 0.15000 2.10000 0.00000 0.00000 0.00000</pose>
-          <geometry>
-            <box>
-              <size>1.07500 1.27500 1.28000</size>
-            </box>
-          </geometry>
-          <material>
-            <ambient>.88 .89 .87 .28</ambient>
-            <diffuse>.88 .89 .87 .28</diffuse>
-          </material>
-          <transparency>0.6</transparency>
-        </visual>
-        <visual name="wrap_2_visual">
-          <pose>0.00000 0.15000 3.50000 0.00000 0.00000 0.00000</pose>
-          <geometry>
-            <box>
-              <size>1.07500 1.27500 1.28000</size>
-            </box>
-          </geometry>
-          <material>
-            <ambient>.88 .89 .87 .28</ambient>
-            <diffuse>.88 .89 .87 .28</diffuse>
-          </material>
-          <transparency>0.6</transparency>
-        </visual>
-        <visual name="wrap_3_visual">
-          <pose>0.00000 0.15000 4.90000 0.00000 0.00000 0.00000</pose>
-          <geometry>
-            <box>
-              <size>1.07500 1.27500 1.28000</size>
-            </box>
-          </geometry>
-          <material>
-            <ambient>.88 .89 .87 .28</ambient>
-            <diffuse>.88 .89 .87 .28</diffuse>
-          </material>
-          <transparency>0.6</transparency>
+        <visual name="metal_stack_upper_visual">
+          <pose>0.00000 0.15000 3.10000 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.06000 1.26000 1.90000</size></box></geometry>
+          <material><ambient>.34 .36 .38 1</ambient><diffuse>.34 .36 .38 1</diffuse></material>
         </visual>
       </link>
     </model>
@@ -2541,14 +2315,6 @@
             </box>
           </geometry>
         </collision>
-        <collision name="raised_door_collision">
-          <pose>0.00000 4.03000 2.57000 0.00000 0.00000 0.00000</pose>
-          <geometry>
-            <box>
-              <size>1.45000 0.08000 0.28000</size>
-            </box>
-          </geometry>
-        </collision>
         <collision name="air_duct_-1_collision">
           <pose>-0.75500 -0.10000 1.37500 0.00000 0.00000 0.00000</pose>
           <geometry>
@@ -2589,6 +2355,28 @@
             </box>
           </geometry>
         </collision>
+
+        <visual name="shell_visual">
+          <pose>0.00000 0.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.63000 8.00000 2.75000</size></box></geometry>
+          <material><ambient>.72 .74 .77 0.15</ambient><diffuse>.72 .74 .77 0.15</diffuse></material>
+          <transparency>0.85</transparency>
+        </visual>
+        <visual name="opening_frame_left_visual">
+          <pose>-0.77000 4.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>0.09000 0.12000 2.75000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
+        <visual name="opening_frame_right_visual">
+          <pose>0.77000 4.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>0.09000 0.12000 2.75000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
+        <visual name="opening_lintel_visual">
+          <pose>0.00000 4.00000 2.63000 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.45000 0.12000 0.24000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
       </link>
     </model>
     <model name="heating_chamber_1">
@@ -2707,6 +2495,28 @@
             </box>
           </geometry>
         </collision>
+
+        <visual name="shell_visual">
+          <pose>0.00000 0.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.63000 8.00000 2.75000</size></box></geometry>
+          <material><ambient>.72 .74 .77 0.15</ambient><diffuse>.72 .74 .77 0.15</diffuse></material>
+          <transparency>0.85</transparency>
+        </visual>
+        <visual name="opening_frame_left_visual">
+          <pose>-0.77000 4.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>0.09000 0.12000 2.75000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
+        <visual name="opening_frame_right_visual">
+          <pose>0.77000 4.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>0.09000 0.12000 2.75000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
+        <visual name="opening_lintel_visual">
+          <pose>0.00000 4.00000 2.63000 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.45000 0.12000 0.24000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
       </link>
     </model>
     <model name="heating_chamber_2">
@@ -2825,6 +2635,28 @@
             </box>
           </geometry>
         </collision>
+
+        <visual name="shell_visual">
+          <pose>0.00000 0.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.63000 8.00000 2.75000</size></box></geometry>
+          <material><ambient>.72 .74 .77 0.15</ambient><diffuse>.72 .74 .77 0.15</diffuse></material>
+          <transparency>0.85</transparency>
+        </visual>
+        <visual name="opening_frame_left_visual">
+          <pose>-0.77000 4.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>0.09000 0.12000 2.75000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
+        <visual name="opening_frame_right_visual">
+          <pose>0.77000 4.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>0.09000 0.12000 2.75000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
+        <visual name="opening_lintel_visual">
+          <pose>0.00000 4.00000 2.63000 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.45000 0.12000 0.24000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
       </link>
     </model>
     <model name="heating_chamber_3">
@@ -2895,14 +2727,6 @@
             </box>
           </geometry>
         </collision>
-        <collision name="raised_door_collision">
-          <pose>0.00000 4.03000 2.57000 0.00000 0.00000 0.00000</pose>
-          <geometry>
-            <box>
-              <size>1.45000 0.08000 0.28000</size>
-            </box>
-          </geometry>
-        </collision>
         <collision name="air_duct_-1_collision">
           <pose>-0.75500 -0.10000 1.37500 0.00000 0.00000 0.00000</pose>
           <geometry>
@@ -2943,6 +2767,28 @@
             </box>
           </geometry>
         </collision>
+
+        <visual name="shell_visual">
+          <pose>0.00000 0.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.63000 8.00000 2.75000</size></box></geometry>
+          <material><ambient>.72 .74 .77 0.15</ambient><diffuse>.72 .74 .77 0.15</diffuse></material>
+          <transparency>0.85</transparency>
+        </visual>
+        <visual name="opening_frame_left_visual">
+          <pose>-0.77000 4.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>0.09000 0.12000 2.75000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
+        <visual name="opening_frame_right_visual">
+          <pose>0.77000 4.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>0.09000 0.12000 2.75000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
+        <visual name="opening_lintel_visual">
+          <pose>0.00000 4.00000 2.63000 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.45000 0.12000 0.24000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
       </link>
     </model>
     <model name="heating_chamber_4">
@@ -3061,6 +2907,28 @@
             </box>
           </geometry>
         </collision>
+
+        <visual name="shell_visual">
+          <pose>0.00000 0.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.63000 8.00000 2.75000</size></box></geometry>
+          <material><ambient>.72 .74 .77 0.15</ambient><diffuse>.72 .74 .77 0.15</diffuse></material>
+          <transparency>0.85</transparency>
+        </visual>
+        <visual name="opening_frame_left_visual">
+          <pose>-0.77000 4.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>0.09000 0.12000 2.75000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
+        <visual name="opening_frame_right_visual">
+          <pose>0.77000 4.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>0.09000 0.12000 2.75000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
+        <visual name="opening_lintel_visual">
+          <pose>0.00000 4.00000 2.63000 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.45000 0.12000 0.24000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
       </link>
     </model>
     <model name="heating_chamber_5">
@@ -3179,6 +3047,28 @@
             </box>
           </geometry>
         </collision>
+
+        <visual name="shell_visual">
+          <pose>0.00000 0.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.63000 8.00000 2.75000</size></box></geometry>
+          <material><ambient>.72 .74 .77 0.15</ambient><diffuse>.72 .74 .77 0.15</diffuse></material>
+          <transparency>0.85</transparency>
+        </visual>
+        <visual name="opening_frame_left_visual">
+          <pose>-0.77000 4.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>0.09000 0.12000 2.75000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
+        <visual name="opening_frame_right_visual">
+          <pose>0.77000 4.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>0.09000 0.12000 2.75000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
+        <visual name="opening_lintel_visual">
+          <pose>0.00000 4.00000 2.63000 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.45000 0.12000 0.24000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
       </link>
     </model>
     <model name="heating_chamber_6">
@@ -3297,6 +3187,28 @@
             </box>
           </geometry>
         </collision>
+
+        <visual name="shell_visual">
+          <pose>0.00000 0.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.63000 8.00000 2.75000</size></box></geometry>
+          <material><ambient>.72 .74 .77 0.15</ambient><diffuse>.72 .74 .77 0.15</diffuse></material>
+          <transparency>0.85</transparency>
+        </visual>
+        <visual name="opening_frame_left_visual">
+          <pose>-0.77000 4.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>0.09000 0.12000 2.75000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
+        <visual name="opening_frame_right_visual">
+          <pose>0.77000 4.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>0.09000 0.12000 2.75000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
+        <visual name="opening_lintel_visual">
+          <pose>0.00000 4.00000 2.63000 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.45000 0.12000 0.24000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
       </link>
     </model>
     <model name="heating_chamber_7">
@@ -3367,14 +3279,6 @@
             </box>
           </geometry>
         </collision>
-        <collision name="raised_door_collision">
-          <pose>0.00000 4.03000 2.57000 0.00000 0.00000 0.00000</pose>
-          <geometry>
-            <box>
-              <size>1.45000 0.08000 0.28000</size>
-            </box>
-          </geometry>
-        </collision>
         <collision name="air_duct_-1_collision">
           <pose>-0.75500 -0.10000 1.37500 0.00000 0.00000 0.00000</pose>
           <geometry>
@@ -3415,6 +3319,28 @@
             </box>
           </geometry>
         </collision>
+
+        <visual name="shell_visual">
+          <pose>0.00000 0.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.63000 8.00000 2.75000</size></box></geometry>
+          <material><ambient>.72 .74 .77 0.15</ambient><diffuse>.72 .74 .77 0.15</diffuse></material>
+          <transparency>0.85</transparency>
+        </visual>
+        <visual name="opening_frame_left_visual">
+          <pose>-0.77000 4.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>0.09000 0.12000 2.75000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
+        <visual name="opening_frame_right_visual">
+          <pose>0.77000 4.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>0.09000 0.12000 2.75000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
+        <visual name="opening_lintel_visual">
+          <pose>0.00000 4.00000 2.63000 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.45000 0.12000 0.24000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
       </link>
     </model>
     <model name="heating_chamber_8">
@@ -3533,6 +3459,28 @@
             </box>
           </geometry>
         </collision>
+
+        <visual name="shell_visual">
+          <pose>0.00000 0.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.63000 8.00000 2.75000</size></box></geometry>
+          <material><ambient>.72 .74 .77 0.15</ambient><diffuse>.72 .74 .77 0.15</diffuse></material>
+          <transparency>0.85</transparency>
+        </visual>
+        <visual name="opening_frame_left_visual">
+          <pose>-0.77000 4.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>0.09000 0.12000 2.75000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
+        <visual name="opening_frame_right_visual">
+          <pose>0.77000 4.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>0.09000 0.12000 2.75000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
+        <visual name="opening_lintel_visual">
+          <pose>0.00000 4.00000 2.63000 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.45000 0.12000 0.24000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
       </link>
     </model>
     <model name="heating_chamber_9">
@@ -3651,6 +3599,28 @@
             </box>
           </geometry>
         </collision>
+
+        <visual name="shell_visual">
+          <pose>0.00000 0.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.63000 8.00000 2.75000</size></box></geometry>
+          <material><ambient>.72 .74 .77 0.15</ambient><diffuse>.72 .74 .77 0.15</diffuse></material>
+          <transparency>0.85</transparency>
+        </visual>
+        <visual name="opening_frame_left_visual">
+          <pose>-0.77000 4.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>0.09000 0.12000 2.75000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
+        <visual name="opening_frame_right_visual">
+          <pose>0.77000 4.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>0.09000 0.12000 2.75000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
+        <visual name="opening_lintel_visual">
+          <pose>0.00000 4.00000 2.63000 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.45000 0.12000 0.24000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
       </link>
     </model>
     <model name="heating_chamber_10">
@@ -3721,14 +3691,6 @@
             </box>
           </geometry>
         </collision>
-        <collision name="raised_door_collision">
-          <pose>0.00000 4.03000 2.57000 0.00000 0.00000 0.00000</pose>
-          <geometry>
-            <box>
-              <size>1.45000 0.08000 0.28000</size>
-            </box>
-          </geometry>
-        </collision>
         <collision name="air_duct_-1_collision">
           <pose>-0.75500 -0.10000 1.37500 0.00000 0.00000 0.00000</pose>
           <geometry>
@@ -3769,6 +3731,28 @@
             </box>
           </geometry>
         </collision>
+
+        <visual name="shell_visual">
+          <pose>0.00000 0.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.63000 8.00000 2.75000</size></box></geometry>
+          <material><ambient>.72 .74 .77 0.15</ambient><diffuse>.72 .74 .77 0.15</diffuse></material>
+          <transparency>0.85</transparency>
+        </visual>
+        <visual name="opening_frame_left_visual">
+          <pose>-0.77000 4.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>0.09000 0.12000 2.75000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
+        <visual name="opening_frame_right_visual">
+          <pose>0.77000 4.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>0.09000 0.12000 2.75000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
+        <visual name="opening_lintel_visual">
+          <pose>0.00000 4.00000 2.63000 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.45000 0.12000 0.24000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
       </link>
     </model>
     <model name="heating_chamber_11">
@@ -3887,6 +3871,28 @@
             </box>
           </geometry>
         </collision>
+
+        <visual name="shell_visual">
+          <pose>0.00000 0.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.63000 8.00000 2.75000</size></box></geometry>
+          <material><ambient>.72 .74 .77 0.15</ambient><diffuse>.72 .74 .77 0.15</diffuse></material>
+          <transparency>0.85</transparency>
+        </visual>
+        <visual name="opening_frame_left_visual">
+          <pose>-0.77000 4.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>0.09000 0.12000 2.75000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
+        <visual name="opening_frame_right_visual">
+          <pose>0.77000 4.00000 1.37500 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>0.09000 0.12000 2.75000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
+        <visual name="opening_lintel_visual">
+          <pose>0.00000 4.00000 2.63000 0.00000 0.00000 0.00000</pose>
+          <geometry><box><size>1.45000 0.12000 0.24000</size></box></geometry>
+          <material><ambient>.25 .25 .27 1</ambient><diffuse>.25 .25 .27 1</diffuse></material>
+        </visual>
       </link>
     </model>
     <model name="chamber_extraction">

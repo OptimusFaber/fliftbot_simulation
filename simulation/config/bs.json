@@ -7,7 +7,7 @@
   "lidar_scan": {
     "height_m": 1.954,
     "slice_tolerance_m": 0.08,
-    "basis": "DePHAN M360 on BS recordings (20261013\u201320261018); lidar.config position_m.z=1.954"
+    "basis": "DePHAN M360 on BS recordings (20261013–20261018); lidar.config position_m.z=1.954"
   },
   "ceiling_markers": {
     "enabled": true,
@@ -46,7 +46,7 @@
       0.254129
     ],
     "rotation_deg": 153,
-    "display_policy": "Warehouse overlays clip trajectory to x\u2208[0,length], y\u2208[0,width]; rigid SLAM paths may leave the hall in raw alignment.",
+    "display_policy": "Warehouse overlays clip trajectory to x∈[0,length], y∈[0,width]; rigid SLAM paths may leave the hall in raw alignment.",
     "coverage_note": "Real BS lidar maps cover roughly the first ~50 m of the 95 m hall; the east end is often incomplete in single passes."
   },
   "north_entrances": {
@@ -138,9 +138,17 @@
     "door_width": 1.45,
     "open_indices": [
       0,
+      1,
+      2,
       3,
+      4,
+      5,
+      6,
       7,
-      10
+      8,
+      9,
+      10,
+      11
     ]
   },
   "warming_staging": {
@@ -153,11 +161,6 @@
     "pen_count": 6,
     "pallets": [
       [
-        36.815,
-        14.3,
-        3
-      ],
-      [
         38.445,
         14.3,
         4
@@ -168,22 +171,17 @@
         3
       ],
       [
-        41.705,
-        14.3,
-        4
-      ],
-      [
         43.335,
         14.3,
-        3
+        4
       ],
       [
         44.965,
         14.3,
-        4
+        3
       ]
     ],
-    "basis": "Six open beam-frame pallet pens opposite the ovens, each oven-width (1.63 m) and oven-height (2.75 m), with tall wrapped pallet stacks inside. No solid walls; open to the south aisle.",
+    "basis": "Six open steel-frame pallet pens opposite the ovens; first pen is empty. Several other pens contain tall metal pallets / high stacks used near the ovens. Open to the south aisle; do not reproduce lidar beam gaps as geometry.",
     "pen_height_m": 2.75
   },
   "rack_groups": [
@@ -631,7 +629,7 @@
         95
       ]
     ],
-    "basis": "Fewer cardboard cartons along the north wall; paper spools fill most of the wall. Aisle at Y=26\u201328 stays clear."
+    "basis": "Fewer cardboard cartons along the north wall; paper spools fill most of the wall. Aisle at Y=26–28 stays clear."
   },
   "extended_storage": {
     "x0": 66.7,
@@ -914,7 +912,7 @@
         2.8
       ]
     ],
-    "basis": "Long-video audit: hand pallet jack around 35 s, blue storage cabinet around 50 s, wall exhaust fans around 350\u2013375 s.",
+    "basis": "Long-video audit: hand pallet jack around 35 s, blue storage cabinet around 50 s, wall exhaust fans around 350–375 s.",
     "pallet_stacks": [
       [
         57.2,
@@ -1131,7 +1129,7 @@
   ],
   "notes": "Topological reconstruction from sampled video, not visual odometry. All XY, object counts and detailed sizes remain estimates except 30 m width and length >60 m.",
   "static_plan": {
-    "source": "simulation/reference/bs/Untitled.jpg",
+    "source": "исходный план BS (внешний источник)",
     "grid_m": 3,
     "registration": "Image bottom edge -> Y=0, left edge -> X=0. Hall width is ten cells. Approximate tracing, not a survey.",
     "restroom": {
@@ -1142,7 +1140,7 @@
         4.5
       ],
       "height": 3.2,
-      "basis": "SW cutout on real lidar maps; robot starts just north of the north wall (y\u22484.5 m), not inside the volume."
+      "basis": "SW cutout on real lidar maps; robot starts just north of the north wall (y≈4.5 m), not inside the volume."
     },
     "work_area": {
       "bounds": [

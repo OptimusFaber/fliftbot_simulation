@@ -18,7 +18,7 @@ def _metadata(path: Path) -> dict[str, str]:
 
 
 def test_canonical_map_catalog_is_complete():
-    expected = {"warehouse", "room", "bs", "test_polygon"}
+    expected = {"warehouse", "room", "bs", "tver_agro", "test_polygon"}
     actual = {path.name for path in MAPS_ROOT.iterdir() if path.is_dir()}
     assert actual == expected
 
@@ -34,6 +34,7 @@ def test_main_and_test_kinds():
     assert _metadata(MAPS_ROOT / "warehouse" / "manifest.yaml")["kind"] == "main"
     assert _metadata(MAPS_ROOT / "room" / "manifest.yaml")["kind"] == "main"
     assert _metadata(MAPS_ROOT / "bs" / "manifest.yaml")["kind"] == "main"
+    assert _metadata(MAPS_ROOT / "tver_agro" / "manifest.yaml")["kind"] == "main"
     assert _metadata(MAPS_ROOT / "test_polygon" / "manifest.yaml")["kind"] == "test"
 
 
