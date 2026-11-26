@@ -1,7 +1,5 @@
 {
   "data/real_room/nav_from_13801_enc.jsonl": "c7b0ff7c2e2232f94c3bb762606d288b8b1636698c056d24656a3c371ccb4cf4",
-  "simulation/experiments/worlds/loader_polygon.sdf": "ca747bce22f4f02446d1b3164b69ed846b0e31cc926a5b17f5fe09a98be11139",
-  "simulation/experiments/worlds/wheel_calibration.sdf": "4700df77b5a661c74efea1749b0e82d55c0f0afd4a5b6b44b952db52692755c8",
   "simulation/maps/README.md": "8d73dae5b3275a5b5aa2adc852786d6d3ec4a6c0a92dafcca117fe562bced18d",
   "simulation/maps/bs/empty.sdf": "5a1345133e779666c7f06cfdb56e284f5f19229df974a8a655e58fc0062501e9",
   "simulation/maps/bs/manifest.yaml": "7b1c31d8810250d83ddbfb7b6cf439591a30f60f50c71f14d130d69d05ff3008",

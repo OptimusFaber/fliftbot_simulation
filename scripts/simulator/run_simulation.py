@@ -11,7 +11,6 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / 'scripts/tests'))
 from check_runtime import wait_for_topics
 
 
@@ -52,7 +51,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('map', nargs='?', default='warehouse',
                         choices=['warehouse', 'room', 'real_room', 'bs', 'test_polygon',
-                                 'loader_polygon', 'wheel_calibration'])
+                                 'tver_agro'])
     parser.add_argument('lidar', nargs='?', default='2d', choices=['2d', 'dephan', 'pandar'])
     parser.add_argument('--lidar-rate', type=int, default=10, choices=[10, 20, 25])
     parser.add_argument('--odom-rate', type=int, default=20, choices=[10, 20])

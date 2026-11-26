@@ -25,7 +25,7 @@ from fliftbot_sim.support.robot_geometry import (
 from .tricycle_model import (
     WHEELBASE_M, approach_without_overshoot, update_drive_speed,
 )
-from ..experiments.wheel_odometry_math import bicycle_increment, compose
+from .wheel_odometry_math import bicycle_increment, compose
 
 
 class RearPivotCmdVel(Node):

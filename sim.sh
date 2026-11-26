@@ -14,8 +14,7 @@ case "${COMMAND}" in
   teleop) exec "${ROOT}/scripts/simulator/teleop.sh" "$@" ;;
   record) exec "${ROOT}/scripts/mapping/record_simulation_dataset.sh" "$@" ;;
   replay) exec "${ROOT}/scripts/mapping/replay_real_gt.sh" "$@" ;;
-  maps) exec /usr/bin/python3 "${ROOT}/scripts/tests/verify_repository.py" --maps ;;
-  verify) exec "${ROOT}/scripts/tests/verify.sh" "$@" ;;
+  maps) find "${ROOT}/simulation/maps" -name manifest.yaml -print ;;
   up|check)
     set +u
     source /opt/ros/humble/setup.bash
@@ -29,7 +28,7 @@ case "${COMMAND}" in
     if [[ "${COMMAND}" == up ]]; then
       exec /usr/bin/python3 "${ROOT}/scripts/simulator/run_simulation.py" "$@"
     fi
-    exec /usr/bin/python3 "${ROOT}/scripts/tests/check_runtime.py" "$@"
+    exec /usr/bin/python3 "${ROOT}/scripts/simulator/check_runtime.py" "$@"
     ;;
   help|-h|--help)
     cat <<'EOF'
@@ -45,7 +44,6 @@ Usage: ./sim.sh COMMAND [arguments]
   replay [TRACK.jsonl]           Bundled room GT replay (room world required)
   check [--timeout SECONDS]      Require live clock, odom, lidar, camera, wheel
   maps                          List all maps and calibration worlds
-  verify                        Offline repository checks and regression tests
   gazebo|bridges                Separate terminals (compatible old workflow)
 
 Maps: warehouse, room (alias real_room), bs, tver_agro, test_polygon

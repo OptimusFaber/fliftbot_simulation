@@ -14,7 +14,6 @@ export PYTHONNOUSERSITE=1
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
 MAPS=(warehouse room bs tver_agro test_polygon)
-EXPERIMENTS=(loader_polygon wheel_calibration)
 LIDARS=(2d dephan pandar)
 
 usage() {
@@ -28,10 +27,6 @@ Maps / карты:
   bs               исправленная карта BS с метками
   tver_agro        Тверь-Агро, карта по плану и видео
   test_polygon     тестовый полигон
-
-Experimental worlds / экспериментальные миры:
-  loader_polygon
-  wheel_calibration  пустая плоскость для проверки колёсной модели
 
 Upper lidar / верхний лидар (нижние 4A/4B не меняются):
   2d               текущий Ø5×3 см, 360°, 12 м (default)
@@ -83,7 +78,7 @@ while [[ $# -gt 0 ]]; do
         --odom-rate) ODOM_RATE="$2" ;;
       esac
       shift 2 ;;
-    warehouse|warehouse.sdf|bs|bs.sdf|room|room.sdf|real_room|real_room.sdf|tver_agro|tver_agro.sdf|test_polygon|test_polygon.sdf|loader_polygon|loader_polygon.sdf|wheel_calibration|wheel_calibration.sdf)
+    warehouse|warehouse.sdf|bs|bs.sdf|room|room.sdf|real_room|real_room.sdf|tver_agro|tver_agro.sdf|test_polygon|test_polygon.sdf)
       MAP="$(normalize_map "$1")"; shift ;;
     2d|dephan|dephan_m360|m360|pandar|pandar40|pandar40p|hesai|current|up|small)
       LIDAR="$(normalize_lidar "$1")"; shift ;;
@@ -145,7 +140,7 @@ MAP="$(normalize_map "${MAP}")"
 LIDAR="$(normalize_lidar "${LIDAR}")"
 
 valid_map=0
-for m in "${MAPS[@]}" "${EXPERIMENTS[@]}"; do
+for m in "${MAPS[@]}"; do
   [[ "${MAP}" == "${m}" ]] && valid_map=1
 done
 if [[ "${valid_map}" -ne 1 ]]; then
@@ -177,11 +172,7 @@ printf 'SIM_SCENE=%s\nSIM_LIDAR=%s\nLIDAR_RATE=%s\nODOM_RATE=%s\n' \
   "${MAP}" "${LIDAR}" "${LIDAR_RATE}" "${ODOM_RATE}" \
   > "${DATA_ROOT}/.runtime/simulation.env"
 
-if [[ " ${MAPS[*]} " == *" ${MAP} "* ]]; then
-  WORLD_PATH="${ROOT}/simulation/maps/${MAP}/world.sdf"
-else
-  WORLD_PATH="${ROOT}/simulation/experiments/worlds/${MAP}.sdf"
-fi
+WORLD_PATH="${ROOT}/simulation/maps/${MAP}/world.sdf"
 if [[ ! -f "${WORLD_PATH}" ]]; then
   echo "Missing world file: ${WORLD_PATH}" >&2
   exit 1
@@ -189,7 +180,7 @@ fi
 
 /usr/bin/python3 "${ROOT}/scripts/simulator/tools/assemble_flifltbot_lidar.py" "${LIDAR}" --rate "${LIDAR_RATE}"
 
-export IGN_GAZEBO_RESOURCE_PATH="${ROOT}/simulation/models/.runtime:${ROOT}/simulation/models:${ROOT}/simulation/maps:${ROOT}/simulation/experiments/worlds:${IGN_GAZEBO_RESOURCE_PATH:-}"
+export IGN_GAZEBO_RESOURCE_PATH="${ROOT}/simulation/models/.runtime:${ROOT}/simulation/models:${ROOT}/simulation/maps:${IGN_GAZEBO_RESOURCE_PATH:-}"
 export GZ_SIM_RESOURCE_PATH="${IGN_GAZEBO_RESOURCE_PATH}"
 
 # Same partition as ./fliftbot_simulation/scripts/simulator/build.sh — otherwise teleop /cmd_vel never reaches Gazebo.

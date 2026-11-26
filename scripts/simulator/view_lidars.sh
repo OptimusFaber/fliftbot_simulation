@@ -17,7 +17,7 @@ echo "Topics: /lidar_top/scan  /lidar_left/scan  /lidar_right/scan  /lidar_top/p
 echo "Stereo: /camera_stereo/image  /camera_stereo/points"
 echo ""
 echo "Requires ./fliftbot_simulation/scripts/simulator/gazebo.sh + ./fliftbot_simulation/scripts/simulator/build.sh in other terminals."
-echo "If scans missing: close RViz, run ./fliftbot_simulation/scripts/tests/check.sh, restart ./fliftbot_simulation/scripts/simulator/build.sh"
+echo "If scans missing: close RViz, run ./fliftbot_sim/sim.sh check, restart ./fliftbot_simulation/scripts/simulator/build.sh"
 echo ""
 
 export ROS_DOMAIN_ID="${ROS_DOMAIN_ID:-0}"

@@ -10,7 +10,7 @@ package_name = "fliftbot_sim"
 def simulation_data_files():
     data_files = []
     for path, subdirs, files in chain.from_iterable(os.walk(d) for d in ["simulation"] if os.path.isdir(d)):
-        subdirs[:] = [name for name in subdirs if name not in {"__pycache__", ".runtime"}]
+        subdirs[:] = [name for name in subdirs if name not in {"__pycache__", ".runtime", "experiments"}]
         install_dir = (
             os.path.join("share", package_name, "launch")
             if path == "simulation/launch"
@@ -19,7 +19,7 @@ def simulation_data_files():
         sources = [
             os.path.join(path, name)
             for name in files
-            if not name.startswith(".") and not name.endswith((".pyc", ".pyo"))
+            if not name.startswith(".") and not name.endswith((".pyc", ".pyo")) and name != "sensor_logging_experiment.launch.py"
         ]
         if sources:
             data_files.append((install_dir, sources))
@@ -31,7 +31,7 @@ def replay_data_files():
     for path, subdirs, files in chain.from_iterable(
         os.walk(d) for d in ["data"] if os.path.isdir(d)
     ):
-        subdirs[:] = [name for name in subdirs if name not in {"__pycache__", ".runtime"}]
+        subdirs[:] = [name for name in subdirs if name not in {"__pycache__", ".runtime", "experiments"}]
         sources = [
             os.path.join(path, name) for name in files
             if not name.startswith(".")
@@ -44,7 +44,7 @@ def replay_data_files():
 setup(
     name=package_name,
     version="0.1.0",
-    packages=find_packages(where="src"),
+    packages=find_packages(where="src", exclude=["fliftbot_sim.experiments", "fliftbot_sim.experiments.*"]),
     package_dir={"": "src"},
     data_files=[
         ("share/ament_index/resource_index/packages", [f"resource/{package_name}"]),
@@ -65,8 +65,7 @@ setup(
             "stereo_stitch = fliftbot_sim.control.stereo_stitch:main",
             "camera_mosaic = fliftbot_sim.camera_mosaic:main",
             "ceiling_camera_recorder = fliftbot_sim.ceiling_camera_recorder:main",
-            "wheel_odometry_experiment = fliftbot_sim.experiments.wheel_odometry_experiment:main",
-            "replay_real_encoder = fliftbot_sim.experiments.replay_real_encoder:main",
+            "replay_real_encoder = fliftbot_sim.control.replay_real_encoder:main",
         ],
     },
     zip_safe=True,

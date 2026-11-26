@@ -70,8 +70,6 @@ rosdep install --from-paths . --ignore-src -r -y --rosdistro humble
 | `bs` | Исправленная карта BS, 12 открытых печей, 6 стоек и 155 меток | `simulation/maps/bs/world.sdf` |
 | `tver_agro` | Тверь-Агро, карта по плану и видео с измеренными потолочными метками | `simulation/maps/tver_agro/world.sdf` |
 | `test_polygon` | Тестовый полигон | `simulation/maps/test_polygon/world.sdf` |
-| `loader_polygon` | Калибровочный мир | `simulation/experiments/worlds/loader_polygon.sdf` |
-| `wheel_calibration` | Проверка колёсной модели | `simulation/experiments/worlds/wheel_calibration.sdf` |
 
 Запуск карты: `./sim.sh gazebo tver_agro 2d`. Её координатный ноль находится в
 центре плана; X направлен вправо, Y вверх. 64 потолочные метки добавлены по
@@ -127,21 +125,3 @@ GT `/odom` остаётся отдельным файлом и при импор
 Live-локализация использует измеренную `/wheel_encoder_odom`, `/lidar_top/scan`,
 `/clock` и собственное TF-дерево; глобальный `/odom` симулятора не используется.
 Полные команды: **[simulation → map build → localization](../fliftbot_lidar_nav/docs/pipeline.md)**.
-
-## Проверки и GitHub
-
-```bash
-./sim.sh verify
-./sim.sh build
-./sim.sh up room dephan --headless --lidar-rate 25 --duration 3
-```
-
-`verify` проверяет контрольные суммы миров, моделей и трека,
-локальные URI и COLLADA-текстуры, Python/Bash-синтаксис, установку ресурсов
-через setuptools и регрессионные тесты кинематики, торможения, replay и датчиков.
-Тот же offline-набор выполняется GitHub Actions. Для него достаточно
-`python3-{numpy,yaml,opencv,pytest,setuptools}`; ROS не требуется.
-
-Сборочные выходы, runtime-модели, видео новых запусков и записи исключены
-через `.gitignore`. Репозиторий публикуется отдельно от общего workspace;
-`origin` настроен на `OptimusFaber/fliftbot_simulation`.

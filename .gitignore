@@ -21,3 +21,18 @@ __pycache__/
 Thumbs.db
 .idea/
 .vscode/
+
+# Local development and experiments (kept outside published sources)
+/local_experiments/
+/tests/
+/scripts/tests
+/.github/workflows/verify.yml
+/simulation/config/experiments
+/simulation/experiments
+/simulation/launch/sensor_logging_experiment.launch.py
+/src/fliftbot_sim/experiments
+/scripts/evaluate_encoder_room_path.py
+/scripts/evaluate_real_encoder_replay.py
+/scripts/simulator/tools/preview_bs_lidar_compare.py
+/scripts/simulator/tools/preview_bs_lidar_map.py
+/scripts/simulator/tools/render_dephan_mount_layout.py
