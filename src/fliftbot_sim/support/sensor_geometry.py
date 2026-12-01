@@ -3,7 +3,9 @@ import math
 from .robot_geometry import UP_LIDAR_X_FORKS_DOWN_M
 
 CAMERA_POSE_BODY = {
-    'left': (1.71, 0.385, 0.135, math.pi / 4.0),
-    'right': (1.71, -0.385, 0.135, -math.pi / 4.0),
-    'up': (UP_LIDAR_X_FORKS_DOWN_M, 0.0, 1.645, 0.0),
+    # Measured lower lidars, forks down, relative to rear ICR.
+    'left': (1.630, 0.370, 0.117, math.pi / 4.0),
+    'right': (1.630, -0.370, 0.117, -math.pi / 4.0),
+    # Measured DePHAN centre with forks down.
+    'up': (UP_LIDAR_X_FORKS_DOWN_M, 0.301, 2.104, 0.0),
 }

@@ -14,9 +14,12 @@ ENCODER_STEERING_OFFSET_RAD = 0.0
 ROBOT_ACCELERATION_MPS2 = 2.0
 ROBOT_BRAKE_DECELERATION_MPS2 = 2.3
 ROBOT_STEERING_RATE_DEG_S = 60.0
-UP_LIDAR_X_FORKS_DOWN_M = 1.015
-UP_LIDAR_X_FORKS_UP_M = 0.985
-NOMINAL_FORK_LIFT_M = 0.15
+# DePHAN centre measured from rear ICR with forks down. The raised-fork
+# value applies the measured 7 cm rear-ICR-to-body shift; raised lidar pose
+# still needs a direct measurement.
+UP_LIDAR_X_FORKS_DOWN_M = 1.376
+UP_LIDAR_X_FORKS_UP_M = 1.306
+NOMINAL_FORK_LIFT_M = 0.06
 
 
 def up_lidar_x(fork_lift_m=0.0):

@@ -64,18 +64,24 @@ from fliftbot_sim.support.real_room_gt import (  # noqa: E402
     TV_FOOT,
     TV_SCREEN,
     TV_STEM,
+    load_ceiling_labels,
     pallet_zone_tape_rects,
     window_sill_rects,
     TV_TABLE,
 )
 
 OUT = _ROOT / "simulation" / "maps" / "room" / "world.sdf"
+ROOM_LABELS_JSON = _ROOT / "simulation" / "maps" / "room" / "labels2coords.json"
 
 WALL_T = 0.15
-WALL_H = 3.0
+CEILING_UNDERSIDE_Z = 3.03
+WALL_H = CEILING_UNDERSIDE_Z
 WIN_OPEN_H = 1.60  # glass from sill 0.80 → 2.40 (covers up lidar @ 1.60)
 WIN_TOP = WIN_Z0 + WIN_OPEN_H
 NORTH_T = WIN_DEPTH + WIN_GLASS + WIN_STREET  # 0.47 m outer envelope
+CEILING_THICKNESS = 0.06
+CEILING_TILE_M = 0.12
+CEILING_MARKER_RADIUS_M = 0.05
 
 # flifltbot: origin = rear ICR; +X = head. Face +Y (north) in the east aisle.
 FLIFLTBOT_POSE = (15.05, 1.35, 0.0, 0.0, 0.0, 1.5708)
@@ -478,6 +484,80 @@ def furniture() -> list[str]:
     return out
 
 
+def ceiling() -> list[str]:
+    """L-shaped ceiling with 12 cm image tiles over the measured tag centers."""
+    out = [
+        box(
+            "ceiling_main", 0.0, CUT_H, CEILING_UNDERSIDE_Z,
+            ROOM_X, ROOM_Y - CUT_H, CEILING_THICKNESS,
+            "0.78 0.80 0.82 1",
+        ),
+        box(
+            "ceiling_south", CUT_W, 0.0, CEILING_UNDERSIDE_Z,
+            ROOM_X - CUT_W, CUT_H, CEILING_THICKNESS,
+            "0.78 0.80 0.82 1",
+        ),
+    ]
+
+    # Use the navigation package's exact Hamming marker encoding. The creator
+    # draws a 10 cm diameter circular mark; placing it on a 12 cm white square
+    # gives the specified 1 cm margin on each side.
+    import cv2
+    import numpy as np
+
+    navigation_labels_dir = _ROOT / "scripts" / "simulator" / "tools" / "navigation_labels"
+    if str(navigation_labels_dir) not in sys.path:
+        sys.path.insert(0, str(navigation_labels_dir))
+    from creator import Marker  # noqa: PLC0415
+
+    marker_dir = _ROOT / "simulation" / "maps" / "room" / "markers"
+    marker_dir.mkdir(parents=True, exist_ok=True)
+    image_px = 1200
+    circle_px = round(image_px * (2.0 * CEILING_MARKER_RADIUS_M) / CEILING_TILE_M)
+    marker_radius_px = circle_px // 2
+    margin_px = (image_px - circle_px) // 2
+
+    for record in load_ceiling_labels(ROOM_LABELS_JSON):
+        marker_id = int(record["id"])
+        marker = Marker(
+            code=marker_id,
+            radius=marker_radius_px,
+            bits=16,
+            center_type="slice",
+            encode_1_to="black",
+            use_hamming=True,
+        )
+        tile = np.full((image_px, image_px, 3), 255, dtype=np.uint8)
+        tile[
+            margin_px:margin_px + circle_px,
+            margin_px:margin_px + circle_px,
+        ] = marker.image
+        image_path = marker_dir / f"{marker_id}.png"
+        if not cv2.imwrite(str(image_path), tile):
+            raise OSError(f"Could not write ceiling marker texture: {image_path}")
+
+        x, y, z = record["xyz_m"]
+        texture_uri = f"model://room/markers/{marker_id}.png"
+        out.append(
+            f"""
+    <model name="ceiling_marker_{marker_id}">
+      <static>true</static>
+      <pose>{x:.5f} {y:.5f} {z - 0.001:.5f} 0 0 0</pose>
+      <link name="link">
+        <visual name="tile">
+          <geometry><plane><normal>0 0 -1</normal><size>{CEILING_TILE_M:.3f} {CEILING_TILE_M:.3f}</size></plane></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <pbr><metal><albedo_map>{texture_uri}</albedo_map></metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>"""
+        )
+    return out
+
+
 def build() -> str:
     cx, cy, cz, rr, rp, ry = FLIFLTBOT_POSE
     cam = f"{ROOM_X / 2:.2f} -3.50 7.00 0 0.70 1.57"
@@ -544,6 +624,7 @@ def build() -> str:
     ]
     parts.extend(walls())
     parts.extend(furniture())
+    parts.extend(ceiling())
     def _inc(name: str, uri: str, pose: tuple) -> str:
         x, y, z, rr, rp, ry = pose
         return (

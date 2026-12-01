@@ -13,6 +13,9 @@ case "${COMMAND}" in
   bridges) exec "${ROOT}/scripts/simulator/bridges.sh" "$@" ;;
   teleop) exec "${ROOT}/scripts/simulator/teleop.sh" "$@" ;;
   record) exec "${ROOT}/scripts/mapping/record_simulation_dataset.sh" "$@" ;;
+  record-benchmark) exec "${ROOT}/scripts/lidar_benchmark/record_full_run.sh" "$@" ;;
+  compare-benchmark) exec "${ROOT}/scripts/lidar_benchmark/bench.sh" compare "$@" ;;
+  compare-all) exec "${ROOT}/scripts/lidar_benchmark/compare_all.sh" "$@" ;;
   replay) exec "${ROOT}/scripts/mapping/replay_real_gt.sh" "$@" ;;
   maps) find "${ROOT}/simulation/maps" -name manifest.yaml -print ;;
   up|check)
@@ -36,18 +39,22 @@ Usage: ./sim.sh COMMAND [arguments]
   build                         Build the standalone ROS package
   up [MAP] [LIDAR] [options]     Gazebo + bridges; Ctrl+C stops both
        --headless               Server only (GPU sensors still need rendering)
-       --lidar-rate 10|20|25     25 Hz is DePHAN only
+       --lidar-rate 10|20|25     25 Hz is dephan_stick only
        --odom-rate 10|20
        --duration SECONDS       Stop after SECONDS of wall time after readiness
   teleop                        Keyboard control in a second terminal
   record [WHEEL_HZ CAMERA_HZ [OUTPUT_DIR [DURATION_S]]]
+  record-benchmark [OUTPUT_DIR] Record both lower scans, GT, measured wheel, camera video
+  compare-benchmark RUN.jsonl --output DIR  Compare all lidar methods and wheel odometry
+  compare-all RUN.jsonl [DIR]     Also replay four experimental rough variants
   replay [TRACK.jsonl]           Bundled room GT replay (room world required)
-  check [--timeout SECONDS]      Require live clock, odom, lidar, camera, wheel
+  check [--timeout SECONDS]      Require clock, odom, cameras, lower lidars, wheel
   maps                          List all maps and calibration worlds
   gazebo|bridges                Separate terminals (compatible old workflow)
 
-Maps: warehouse, room (alias real_room), bs, tver_agro, test_polygon
-Lidars: 2d, dephan, pandar. Defaults: warehouse / 2d / 10 Hz / odom 20 Hz.
+Maps: warehouse, room (alias real_room), bs (measured BS), bs_new (alias), bs_legacy, bs_new_workcell, tver_agro, test_polygon
+Upper config: none, dephan_stick, rplidar_old, pandar.
+Defaults: warehouse / rplidar_old / 10 Hz / odom 20 Hz.
 EOF
     ;;
   *) echo "Unknown command: ${COMMAND}. See ./sim.sh help" >&2; exit 2 ;;

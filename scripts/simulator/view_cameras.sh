@@ -2,6 +2,10 @@
 # Upward dataset-camera viewer. Requires gazebo.sh + bridges.sh.
 set -eo pipefail
 export PYTHONNOUSERSITE=1
+# ROS 2 Humble's rclpy binaries target system Python 3.10. Keep Conda's
+# Python 3.14 ahead of /usr/bin out of the ROS CLI process.
+export PATH="/usr/bin:/bin:/opt/ros/humble/bin:${PATH}"
+unset PYTHONHOME PYTHONPATH VIRTUAL_ENV
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
 set +u

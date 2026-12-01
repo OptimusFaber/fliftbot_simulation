@@ -27,6 +27,7 @@ k      — остановить движение, сохранив угол ко
 r      — остановить движение и сбросить угол
 f      — сбросить угол, сохранив движение
 w / s  — поднять / опустить вилы на один шаг
+   t      — переключить вилы между нижним и верхним положением (6 см)
 Ctrl+C — выход
 
 Команда запоминается: удерживать клавишу не нужно.
@@ -77,7 +78,7 @@ def main():
     ) * 3.141592653589793 / 180.0
     fork_step = float(node.declare_parameter('fork_step_m', 0.01).value)
     fork_min = float(node.declare_parameter('fork_min_m', 0.0).value)
-    fork_max = float(node.declare_parameter('fork_max_m', 0.8).value)
+    fork_max = float(node.declare_parameter('fork_max_m', 0.06).value)
     topic = node.declare_parameter('cmd_vel_topic', '/cmd_vel').value
     fork_topic = node.declare_parameter(
         'fork_command_topic', '/flifltbot/fork_height/command').value
@@ -172,6 +173,11 @@ def main():
                                else state['fork_height'])
                     state['fork_height'] = max(
                         fork_min, current - fork_step)
+                elif key == 't':
+                    current = (fork_min if state['fork_height'] is None
+                               else state['fork_height'])
+                    state['fork_height'] = (
+                        fork_max if current < 0.5 * fork_max else fork_min)
                 elif key == '\x03':
                     break
                 else:

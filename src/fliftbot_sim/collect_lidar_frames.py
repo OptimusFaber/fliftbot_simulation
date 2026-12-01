@@ -122,10 +122,17 @@ class LidarFrameCollector(Node):
         # so readers never have to choose between two recording formats.
         selected_lidar = str(self.get_parameter('lidar_type').value).lower()
         lidar_profiles = {
-            '2d': ('rplidar', 'RPLIDAR', {'x': 1.015, 'y': 0.0, 'z': 1.630}),
+            '2d': ('rplidar', 'RPLIDAR', {'x': 1.015, 'y': 0.0, 'z': 1.620}),
+            'rplidar_old': (
+                'rplidar', 'RPLIDAR', {'x': 1.015, 'y': 0.0, 'z': 1.620},
+            ),
             'dephan': (
                 'dephan_m360', 'DePHAN_M360',
-                {'x': 1.37, 'y': 0.315, 'z': 2.04},
+                {'x': 1.376, 'y': 0.301, 'z': 2.104},
+            ),
+            'dephan_stick': (
+                'dephan_m360', 'DePHAN_M360',
+                {'x': 1.376, 'y': 0.301, 'z': 2.104},
             ),
             'pandar': (
                 'pandar40p', 'Pandar40P',

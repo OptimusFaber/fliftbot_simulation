@@ -1,82 +1,110 @@
 #!/usr/bin/env python3
-"""Swap the simulated upper lidar in simulation/models/.runtime/flifltbot/."""
+"""Assemble one optional upper-lidar configuration for the Gazebo robot."""
 
 from __future__ import annotations
 
 import argparse
+import re
 import shutil
-import sys
 from pathlib import Path
 
-# scripts/simulator/tools/<file>.py -> repository root
 ROOT = Path(__file__).resolve().parents[3]
 SRC = ROOT / "simulation" / "models" / "flifltbot"
 DST = ROOT / "simulation" / "models" / ".runtime" / "flifltbot"
-BEGIN = "<!-- LIDAR_TOP_BEGIN -->"
-END = "<!-- LIDAR_TOP_END -->"
-FRAME_BEGIN = "<!-- LIDAR_FRAME_BEGIN"
-FRAME_END = "<!-- LIDAR_FRAME_END -->"
+
+TOP_BEGIN = "<!-- LIDAR_TOP_BEGIN -->"
+TOP_END = "<!-- LIDAR_TOP_END -->"
+JOINT = re.compile(r'\n\s*<joint name="lidar_top_joint"[\s\S]*?</joint>')
+PARTS = {
+    "rplidar_old": ("<!-- RPLIDAR_OLD_PARTS_BEGIN", "<!-- RPLIDAR_OLD_PARTS_END -->"),
+    "dephan_stick": ("<!-- DEPHAN_STICK_PARTS_BEGIN -->", "<!-- DEPHAN_STICK_PARTS_END -->"),
+}
+ALIASES = {
+    "2d": "rplidar_old", "rplidar": "rplidar_old", "rplidar_old": "rplidar_old",
+    "dephan": "dephan_stick", "dephan_stick": "dephan_stick", "m360": "dephan_stick",
+    "none": "none", "no_top": "none", "no_upper": "none", "without": "none",
+    "pandar": "pandar", "pandar40": "pandar", "pandar40p": "pandar",
+}
 SNIPPETS = {
-    "2d": SRC / "lidar_top_2d.inc.sdf",
-    "dephan": SRC / "lidar_top_dephan.inc.sdf",
+    "rplidar_old": SRC / "lidar_top_2d.inc.sdf",
     "pandar": SRC / "lidar_top_pandar.inc.sdf",
 }
 
 
+def _replace_block(text: str, begin: str, end: str, keep: bool) -> str:
+    start = text.find(begin)
+    stop = text.find(end, start + len(begin)) if start >= 0 else -1
+    if start < 0 or stop < 0:
+        raise SystemExit(f"missing assembly markers {begin!r} / {end!r} in model.sdf")
+    stop += len(end)
+    if keep:
+        return text
+    return text[:start] + text[stop:]
+
+
+def _replace_top(text: str, profile: str, rate_hz: int) -> str:
+    start = text.find(TOP_BEGIN)
+    end = text.find(TOP_END, start + len(TOP_BEGIN)) if start >= 0 else -1
+    if start < 0 or end < 0:
+        raise SystemExit("missing LIDAR_TOP markers in model.sdf")
+    end += len(TOP_END)
+
+    if profile == "dephan_stick":
+        block = text[start:end]
+        block = block.replace("<update_rate>10</update_rate>",
+                              f"<update_rate>{rate_hz}</update_rate>", 1)
+    elif profile == "none":
+        block = ""
+    else:
+        snippet_path = SNIPPETS[profile]
+        block = snippet_path.read_text(encoding="utf-8")
+        samples = 500 if profile == "rplidar_old" and rate_hz == 10 else 1000
+        replacements = {"__LIDAR_RATE__": str(rate_hz),
+                        "__LIDAR_SAMPLES__": str(samples)}
+        if profile == "pandar":
+            replacements["__LIDAR_SAMPLES__"] = "900"
+        for key, value in replacements.items():
+            block = block.replace(key, value)
+        block = TOP_BEGIN + "\n" + block.rstrip() + "\n    " + TOP_END
+
+    assembled = text[:start] + block + text[end:]
+    if profile == "none":
+        assembled = JOINT.sub("", assembled)
+    return assembled
+
+
 def assemble(lidar: str, rate_hz: int = 10) -> Path:
-    lidar = lidar.lower().strip()
-    if lidar not in SNIPPETS:
-        raise SystemExit(f"unknown lidar {lidar!r}; expected 2d, dephan or pandar")
+    requested = lidar.lower().strip()
+    if requested not in ALIASES:
+        raise SystemExit("unknown upper configuration; choose none, dephan_stick, "
+                         "rplidar_old or pandar")
+    profile = ALIASES[requested]
     if rate_hz not in (10, 20, 25):
         raise SystemExit(f"unsupported lidar rate {rate_hz}; expected 10, 20 or 25 Hz")
-    if lidar != "dephan" and rate_hz == 25:
-        raise SystemExit("25 Hz is supported only by the DePHAN profile")
-    snippet = SNIPPETS[lidar].read_text(encoding="utf-8")
-    if lidar == "2d":
-        replacements = {
-            "__LIDAR_RATE__": str(rate_hz),
-            "__LIDAR_SAMPLES__": str(500 if rate_hz == 10 else 1000),
-        }
-    elif lidar == "pandar":
-        replacements = {
-            "__LIDAR_RATE__": str(rate_hz),
-            # Keep all 40 vertical channels, but cap the simulated horizontal
-            # density at 0.4°.  Rendering 1800 azimuths against the detailed BS
-            # world stalls the whole simulation at every scan; 900 preserves a
-            # useful Pandar cloud while allowing real-time vehicle control.
-            "__LIDAR_SAMPLES__": "900",
-        }
-    else:
-        replacements = {"__LIDAR_RATE__": str(rate_hz)}
-    for key, value in replacements.items():
-        snippet = snippet.replace(key, value)
-    snippet = snippet.rstrip() + "\n"
-    src = (SRC / "model.sdf").read_text(encoding="utf-8")
-    if lidar == "dephan":
-        frame_start = src.find(FRAME_BEGIN)
-        frame_end = src.find(FRAME_END)
-        if frame_start < 0 or frame_end < 0 or frame_end <= frame_start:
-            raise SystemExit(f"missing {FRAME_BEGIN} / {FRAME_END} in {SRC / 'model.sdf'}")
-        src = src[:frame_start] + src[frame_end + len(FRAME_END):]
-    i0 = src.find(BEGIN)
-    i1 = src.find(END)
-    if i0 < 0 or i1 < 0 or i1 <= i0:
-        raise SystemExit(f"missing {BEGIN} / {END} in {SRC / 'model.sdf'}")
-    i1 += len(END)
-    assembled = src[:i0] + BEGIN + "\n" + snippet + "    " + END + src[i1:]
+    if rate_hz == 25 and profile != "dephan_stick":
+        raise SystemExit("25 Hz is supported only for the DePHAN stick configuration")
+
+    text = (SRC / "model.sdf").read_text(encoding="utf-8")
+    for name, (begin, end) in PARTS.items():
+        text = _replace_block(text, begin, end,
+                              keep=(name == "dephan_stick" and profile == "dephan_stick")
+                              or (name == "rplidar_old" and profile in ("rplidar_old", "pandar")))
+    text = _replace_top(text, profile, rate_hz)
+
     DST.mkdir(parents=True, exist_ok=True)
-    (DST / "model.sdf").write_text(assembled, encoding="utf-8")
+    (DST / "model.sdf").write_text(text, encoding="utf-8")
     shutil.copy2(SRC / "model.config", DST / "model.config")
     return DST
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("lidar", choices=sorted(SNIPPETS))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("lidar", choices=sorted(ALIASES))
     parser.add_argument("--rate", type=int, choices=(10, 20, 25), default=10)
     args = parser.parse_args()
+    profile = ALIASES[args.lidar]
     out = assemble(args.lidar, args.rate)
-    print(f"flifltbot upper lidar={args.lidar} rate={args.rate}Hz → {out}", file=sys.stderr)
+    print(f"flifltbot upper configuration={profile} rate={args.rate}Hz → {out}")
 
 
 if __name__ == "__main__":

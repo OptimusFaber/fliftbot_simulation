@@ -19,7 +19,7 @@ def pose(e):
 
 
 def check():
-    cfg=json.loads(CONFIG.read_text());w=E.parse(ROOT/'simulation/maps/bs/empty.sdf').getroot().find('world')
+    cfg=json.loads(CONFIG.read_text());w=E.parse(ROOT/'simulation/maps/bs_legacy/empty.sdf').getroot().find('world')
     L,W,H=(cfg['hall'][k] for k in ['length','width','height'])
     lidar=cfg.get('lidar_scan') or {}
     lidar_z=float(lidar.get('height_m',1.954))

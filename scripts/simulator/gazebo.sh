@@ -1,42 +1,46 @@
 #!/usr/bin/env bash
-# Launch Ignition Gazebo. Pick a world and the upper lidar (lower lidars stay 4A/4B).
+# Launch Ignition Gazebo with a selectable upper-lidar assembly.
 #
 # Interactive (TTY, no args):
 #   ./fliftbot_simulation/scripts/simulator/gazebo.sh
 #
 # Non-interactive:
 #   ./fliftbot_simulation/scripts/simulator/gazebo.sh warehouse
-#   ./fliftbot_simulation/scripts/simulator/gazebo.sh room pandar
-#   ./fliftbot_simulation/scripts/simulator/gazebo.sh --map warehouse --lidar 2d --lidar-rate 20 --odom-rate 20
+#   ./fliftbot_simulation/scripts/simulator/gazebo.sh room dephan_stick
+#   ./fliftbot_simulation/scripts/simulator/gazebo.sh --map warehouse --lidar none
 set -eo pipefail
 export PYTHONNOUSERSITE=1
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
-MAPS=(warehouse room bs tver_agro test_polygon)
-LIDARS=(2d dephan pandar)
+MAPS=(warehouse room bs bs_new bs_legacy bs_new_workcell tver_agro test_polygon)
+LIDARS=(none dephan_stick rplidar_old pandar)
 
 usage() {
   cat <<EOF
 Usage: ./fliftbot_simulation/scripts/simulator/gazebo.sh [map] [lidar]
-       ./fliftbot_simulation/scripts/simulator/gazebo.sh --map MAP --lidar LIDAR [--lidar-rate 10|20|25] [--odom-rate 10|20]
+       ./fliftbot_simulation/scripts/simulator/gazebo.sh --map MAP --lidar CONFIG [--lidar-rate 10|20|25] [--odom-rate 10|20]
 
 Maps / карты:
   warehouse        OpenRobotics склад (default)
   room             измеренная комната GT
-  bs               исправленная карта BS с метками
+  bs               актуальная измеренная карта BS (84 метки)
+  bs_new           совместимый alias карты bs
+  bs_legacy        прежняя реконструкция BS из видео
+  bs_new_workcell  отдельная версия с производственным участком
   tver_agro        Тверь-Агро, карта по плану и видео
   test_polygon     тестовый полигон
 
-Upper lidar / верхний лидар (нижние 4A/4B не меняются):
-  2d               текущий Ø5×3 см, 360°, 12 м (default)
-  dephan           DePHAN M360, 2300 points, 360°, 150 м, 10/20/25 Hz
-  pandar           Pandar40P, 40 ch, −25°…+15°, 0.3–200 м
+Upper assembly / верхняя конфигурация (камера и нижние лидары всегда включены):
+  none             без верхнего лидара и его дополнительных деталей
+  dephan_stick     M1 + M2 + D1 + DePHAN M360 (10/20/25 Hz)
+  rplidar_old      стойки R-up + R-top + RPLidar по центру R-top
+  pandar           Pandar40P на верхней рамке (совместимость)
 
 Examples:
   ./fliftbot_simulation/scripts/simulator/gazebo.sh
-  ./fliftbot_simulation/scripts/simulator/gazebo.sh warehouse pandar
-  ./fliftbot_simulation/scripts/simulator/gazebo.sh --map room --lidar 2d --lidar-rate 20 --odom-rate 20
+  ./fliftbot_simulation/scripts/simulator/gazebo.sh warehouse dephan_stick
+  ./fliftbot_simulation/scripts/simulator/gazebo.sh --map room --lidar rplidar_old --lidar-rate 20 --odom-rate 20
 EOF
 }
 
@@ -50,8 +54,9 @@ normalize_map() {
 normalize_lidar() {
   local v="${1,,}"
   case "${v}" in
-    2d|current|up|small) printf '2d' ;;
-    dephan|dephan_m360|m360) printf 'dephan' ;;
+    none|no_top|no_upper|without) printf 'none' ;;
+    2d|current|up|small|rplidar|rplidar_old) printf 'rplidar_old' ;;
+    dephan|dephan_m360|m360|dephan_stick) printf 'dephan_stick' ;;
     pandar|pandar40|pandar40p|hesai) printf 'pandar' ;;
     *) printf '%s' "${v}" ;;
   esac
@@ -78,9 +83,9 @@ while [[ $# -gt 0 ]]; do
         --odom-rate) ODOM_RATE="$2" ;;
       esac
       shift 2 ;;
-    warehouse|warehouse.sdf|bs|bs.sdf|room|room.sdf|real_room|real_room.sdf|tver_agro|tver_agro.sdf|test_polygon|test_polygon.sdf)
+    warehouse|warehouse.sdf|bs|bs.sdf|bs_new|bs_new.sdf|bs_legacy|bs_legacy.sdf|bs_new_workcell|bs_new_workcell.sdf|room|room.sdf|real_room|real_room.sdf|tver_agro|tver_agro.sdf|test_polygon|test_polygon.sdf)
       MAP="$(normalize_map "$1")"; shift ;;
-    2d|dephan|dephan_m360|m360|pandar|pandar40|pandar40p|hesai|current|up|small)
+    none|no_top|no_upper|without|2d|dephan|dephan_m360|m360|dephan_stick|pandar|pandar40|pandar40p|hesai|current|up|small|rplidar|rplidar_old)
       LIDAR="$(normalize_lidar "$1")"; shift ;;
     *.sdf)
       MAP="$(normalize_map "$1")"; shift ;;
@@ -120,19 +125,21 @@ if [[ -z "${MAP}" || -z "${LIDAR}" ]]; then
       MAP="$(pick "Карта / Map:" "${MAPS[@]}")"
     fi
     if [[ -z "${LIDAR}" ]]; then
-      LIDAR="$(pick "Верхний лидар / Upper lidar:" \
-        "2d  (Ø5×3 см, 360°, 12 м)" \
-        "dephan  (M360, 2300 points, 150 м)" \
-        "pandar  (Pandar40P, 40 ch, 200 м)")"
+      LIDAR="$(pick "Верхняя конфигурация / Upper assembly:" \
+        "none  (без верхнего лидара и дополнительных деталей)" \
+        "dephan_stick  (M1 + M2 + D1 + DePHAN M360)" \
+        "rplidar_old  (R-up + R-top + RPLidar по центру)" \
+        "pandar  (Pandar40P на верхней рамке)")"
       case "${LIDAR}" in
-        dephan*) LIDAR=dephan ;;
+        dephan*) LIDAR=dephan_stick ;;
+        rplidar_old*) LIDAR=rplidar_old ;;
         pandar*) LIDAR=pandar ;;
-        *) LIDAR=2d ;;
+        none*) LIDAR=none ;;
       esac
     fi
   else
     MAP="${MAP:-warehouse}"
-    LIDAR="${LIDAR:-2d}"
+    LIDAR="${LIDAR:-rplidar_old}"
   fi
 fi
 
@@ -148,7 +155,7 @@ if [[ "${valid_map}" -ne 1 ]]; then
   usage >&2
   exit 1
 fi
-if [[ "${LIDAR}" != "2d" && "${LIDAR}" != "dephan" && "${LIDAR}" != "pandar" ]]; then
+if [[ "${LIDAR}" != "none" && "${LIDAR}" != "rplidar_old" && "${LIDAR}" != "dephan_stick" && "${LIDAR}" != "pandar" ]]; then
   echo "Unknown lidar: ${LIDAR}" >&2
   usage >&2
   exit 1
@@ -160,8 +167,8 @@ if [[ "${LIDAR_RATE}" != "10" && "${LIDAR_RATE}" != "20" && "${LIDAR_RATE}" != "
   echo "LIDAR_RATE must be 10, 20 or 25 (got ${LIDAR_RATE})" >&2
   exit 1
 fi
-if [[ "${LIDAR_RATE}" == "25" && "${LIDAR}" != "dephan" ]]; then
-  echo "LIDAR_RATE=25 is supported only for DePHAN (got ${LIDAR})" >&2
+if [[ "${LIDAR_RATE}" == "25" && "${LIDAR}" != "dephan_stick" ]]; then
+  echo "LIDAR_RATE=25 is supported only for dephan_stick (got ${LIDAR})" >&2
   exit 1
 fi
 if [[ "${ODOM_RATE}" != "10" && "${ODOM_RATE}" != "20" ]]; then
@@ -172,7 +179,9 @@ printf 'SIM_SCENE=%s\nSIM_LIDAR=%s\nLIDAR_RATE=%s\nODOM_RATE=%s\n' \
   "${MAP}" "${LIDAR}" "${LIDAR_RATE}" "${ODOM_RATE}" \
   > "${DATA_ROOT}/.runtime/simulation.env"
 
-WORLD_PATH="${ROOT}/simulation/maps/${MAP}/world.sdf"
+WORLD_MAP="${MAP}"
+[[ "${MAP}" == "bs_new" ]] && WORLD_MAP="bs"
+WORLD_PATH="${ROOT}/simulation/maps/${WORLD_MAP}/world.sdf"
 if [[ ! -f "${WORLD_PATH}" ]]; then
   echo "Missing world file: ${WORLD_PATH}" >&2
   exit 1
@@ -197,7 +206,7 @@ source /opt/ros/humble/setup.bash
 set -u
 
 echo "Gazebo world: ${WORLD_PATH}"
-echo "Upper lidar:  ${LIDAR}   (dock 4A/4B unchanged)"
+echo "Upper config: ${LIDAR}   (cameras and lower lidars always enabled)"
 echo "flifltbot: launch only via this script (needs models/ on IGN_GAZEBO_RESOURCE_PATH)"
 GAZEBO_ARGS=(-v 4 -r)
 [[ "${HEADLESS}" == 1 ]] && GAZEBO_ARGS+=(-s)

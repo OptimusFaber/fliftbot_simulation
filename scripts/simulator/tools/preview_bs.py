@@ -121,7 +121,7 @@ def render():
         'robot_dephan_mount':([8.6,7.2,2.45],[6.9,9.1,1.42]),
     }
     with tempfile.TemporaryDirectory(prefix='warehouse-render-') as tmp:
-        tmp=Path(tmp);tree=E.parse(ROOT/'simulation/maps/bs/world.sdf');w=tree.getroot().find('world')
+        tmp=Path(tmp);tree=E.parse(ROOT/'simulation/maps/bs_legacy/world.sdf');w=tree.getroot().find('world')
         for name,(a,b) in views.items():
             dx,dy,dz=[b[i]-a[i] for i in range(3)];yaw=math.atan2(dy,dx);pitch=-math.atan2(dz,math.hypot(dx,dy))
             link=model(w,'review_camera_'+name,(*a,0,pitch,yaw))

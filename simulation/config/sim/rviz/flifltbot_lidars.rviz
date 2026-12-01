@@ -20,27 +20,6 @@ Visualization Manager:
       Show Axes: true
       Show Names: true
     - Alpha: 1
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz_default_plugins/PointCloud2
-      Color Transformer: AxisColor
-      Decay Time: 0
-      Enabled: true
-      Name: LidarTopCloud
-      Position Transformer: XYZ
-      Size (Pixels): 4
-      Size (m): 0.05
-      Style: Points
-      Topic:
-        Value: /lidar_top/points
-        Depth: 10
-        Reliability Policy: Reliable
-      Use Fixed Frame: true
-    - Alpha: 1
       Class: rviz_default_plugins/LaserScan
       Enabled: true
       Name: LidarTop
@@ -97,35 +76,14 @@ Visualization Manager:
       Max Value: 1
       Median window: 5
       Min Value: 0
-      Name: Stereo
+      Name: Upward camera
       Normalize Range: false
-      Topic: /camera_stereo/image
+      Topic: /camera_up/image
       Unreliable: true
-    - Alpha: 1
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-      Axis: Z
-      Channel Name: rgb
-      Class: rviz_default_plugins/PointCloud2
-      Color Transformer: RGB8
-      Decay Time: 0
-      Enabled: false
-      Name: StereoCloud
-      Position Transformer: XYZ
-      Size (Pixels): 3
-      Size (m): 0.04
-      Style: Points
-      Topic:
-        Value: /camera_stereo/points
-        Depth: 5
-        Reliability Policy: Reliable
-      Use Fixed Frame: true
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
-    Fixed Frame: base_footprint
+    Fixed Frame: base_link
     Frame Rate: 30
   Name: root
   Tools:

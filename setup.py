@@ -19,7 +19,10 @@ def simulation_data_files():
         sources = [
             os.path.join(path, name)
             for name in files
-            if not name.startswith(".") and not name.endswith((".pyc", ".pyo")) and name != "sensor_logging_experiment.launch.py"
+            if not name.startswith(".")
+            and not name.endswith((".pyc", ".pyo"))
+            and name != "sensor_logging_experiment.launch.py"
+            and os.path.isfile(os.path.join(path, name))
         ]
         if sources:
             data_files.append((install_dir, sources))
@@ -35,6 +38,7 @@ def replay_data_files():
         sources = [
             os.path.join(path, name) for name in files
             if not name.startswith(".")
+            and os.path.isfile(os.path.join(path, name))
         ]
         if sources:
             data_files.append((os.path.join("share", package_name, path), sources))
@@ -62,6 +66,7 @@ setup(
             "replay_drive_path = fliftbot_sim.control.replay_drive_path:main",
             "replay_drive_path_fixed = fliftbot_sim.control.replay_drive_path_fixed:main",
             "rear_pivot_cmd_vel = fliftbot_sim.control.rear_pivot_cmd_vel:main",
+            "fork_lift_coupler = fliftbot_sim.control.fork_lift_coupler:main",
             "stereo_stitch = fliftbot_sim.control.stereo_stitch:main",
             "camera_mosaic = fliftbot_sim.camera_mosaic:main",
             "ceiling_camera_recorder = fliftbot_sim.ceiling_camera_recorder:main",

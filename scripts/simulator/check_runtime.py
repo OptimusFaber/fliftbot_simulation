@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Require fresh messages from the complete simulation sensor/control graph."""
 import argparse
+import os
+from pathlib import Path
 import time
 
 
-def wait_for_topics(timeout=60.0, processes=()):
+def wait_for_topics(timeout=60.0, processes=(), upper_profile=None):
     import rclpy
     from rclpy.qos import qos_profile_sensor_data
     from rosgraph_msgs.msg import Clock
@@ -12,14 +14,29 @@ def wait_for_topics(timeout=60.0, processes=()):
     from sensor_msgs.msg import Image, LaserScan
     from geometry_msgs.msg import TwistStamped
 
+    profile = upper_profile or os.environ.get('SIM_LIDAR')
+    if profile is None:
+        root = Path(__file__).resolve().parents[2]
+        data_root = Path(os.environ.get('ROS_DATA_ROOT', root.parent / 'ros-data'))
+        state = data_root / '.runtime' / 'simulation.env'
+        if state.is_file():
+            for row in state.read_text(encoding='utf-8').splitlines():
+                if row.startswith('SIM_LIDAR='):
+                    profile = row.partition('=')[2].strip()
+                    break
+    profile = str(profile or 'rplidar_old').lower()
+    has_upper = profile not in ('none', 'no_top', 'no_upper', 'without')
     topics = {
         '/clock': Clock,
         '/odom': Odometry,
-        '/lidar_top/scan': LaserScan,
+        '/lidar_left/scan': LaserScan,
+        '/lidar_right/scan': LaserScan,
         '/camera_up/image': Image,
         '/wheel_odometry': TwistStamped,
         '/wheel_encoder_odom': Odometry,
     }
+    if has_upper:
+        topics['/lidar_top/scan'] = LaserScan
     stamps = {name: set() for name in topics}
 
     def received(name, msg):
@@ -56,8 +73,9 @@ def wait_for_topics(timeout=60.0, processes=()):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--timeout', type=float, default=30.0)
+    parser.add_argument('--upper-profile', default=os.environ.get('SIM_LIDAR', 'rplidar_old'))
     args = parser.parse_args()
     try:
-        wait_for_topics(args.timeout)
+        wait_for_topics(args.timeout, upper_profile=args.upper_profile)
     except (RuntimeError, KeyboardInterrupt) as exc:
         parser.exit(1, f'{exc}\n')

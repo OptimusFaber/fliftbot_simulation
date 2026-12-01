@@ -14,7 +14,16 @@ _odom_live() {
 }
 
 _lidar_live() {
-  local pub
+  _load_sim_state
+  local topic pub
+  if [[ "${SIM_LIDAR}" == "none" ]]; then
+    for topic in /lidar_left/scan /lidar_right/scan; do
+      pub=$(ros2 topic info "${topic}" 2>/dev/null | awk '/Publisher count/ {print $3}')
+      [[ "${pub:-0}" -gt 0 ]] || return 1
+      timeout 5 ros2 topic echo "${topic}" --once >/dev/null 2>&1 || return 1
+    done
+    return 0
+  fi
   pub=$(ros2 topic info /lidar_top/scan 2>/dev/null | awk '/Publisher count/ {print $3}')
   [[ "${pub:-0}" -gt 0 ]] || return 1
   timeout 5 ros2 topic echo /lidar_top/scan --once >/dev/null 2>&1
@@ -45,7 +54,7 @@ _load_sim_state() {
     fi
   fi
   SIM_SCENE="${SIM_SCENE:-warehouse}"
-  SIM_LIDAR="${SIM_LIDAR:-pandar}"
+  SIM_LIDAR="${SIM_LIDAR:-rplidar_old}"
 }
 
 _maps_run_dir() {
@@ -83,8 +92,12 @@ _write_lidar_metadata() {
   rate="${rate:-10}"
   case "${lidar}" in
     pandar) x=1.015; y=0.0; z=1.673 ;;
-    dephan) x=1.37; y=0.315; z=2.04 ;;
-    2d)     x=1.015; y=0.0; z=1.630 ;;
+    dephan|dephan_stick) x=1.376; y=0.301; z=2.104 ;;
+    2d|rplidar_old) x=1.015; y=0.0; z=1.620 ;;
+    none)
+      echo "ERROR: no upper lidar selected; top-lidar metadata is not available." >&2
+      return 2
+      ;;
     *)
       echo "ERROR: unsupported simulated lidar '${lidar}'" >&2
       return 2

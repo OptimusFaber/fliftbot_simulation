@@ -50,9 +50,11 @@ def stop_processes(processes):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('map', nargs='?', default='warehouse',
-                        choices=['warehouse', 'room', 'real_room', 'bs', 'test_polygon',
+                        choices=['warehouse', 'room', 'real_room', 'bs', 'bs_new', 'bs_legacy', 'bs_new_workcell', 'test_polygon',
                                  'tver_agro'])
-    parser.add_argument('lidar', nargs='?', default='2d', choices=['2d', 'dephan', 'pandar'])
+    parser.add_argument('lidar', nargs='?', default='rplidar_old',
+                        choices=['none', 'dephan_stick', 'rplidar_old', 'pandar',
+                                 '2d', 'dephan', 'no_top'])
     parser.add_argument('--lidar-rate', type=int, default=10, choices=[10, 20, 25])
     parser.add_argument('--odom-rate', type=int, default=20, choices=[10, 20])
     parser.add_argument('--headless', action='store_true')
@@ -60,8 +62,10 @@ def main():
     parser.add_argument('--duration', type=float, default=0.0,
                         help='Wall seconds after readiness; 0 waits for Ctrl+C')
     args = parser.parse_args()
-    if args.lidar_rate == 25 and args.lidar != 'dephan':
-        parser.error('25 Hz is supported only for DePHAN')
+    args.lidar = {'2d': 'rplidar_old', 'dephan': 'dephan_stick',
+                  'no_top': 'none'}.get(args.lidar, args.lidar)
+    if args.lidar_rate == 25 and args.lidar != 'dephan_stick':
+        parser.error('25 Hz is supported only for dephan_stick')
     if args.duration < 0 or args.ready_timeout <= 0:
         parser.error('duration must be >= 0; ready-timeout must be > 0')
     data_root = Path(os.environ.get('ROS_DATA_ROOT', ROOT.parent / 'ros-data')).resolve()
@@ -107,7 +111,7 @@ def main():
                 raise RuntimeError('Gazebo did not advertise robot odometry before timeout')
             time.sleep(0.3)
         start('bridges', [str(ROOT / 'scripts/simulator/bridges.sh')])
-        wait_for_topics(args.ready_timeout, processes)
+        wait_for_topics(args.ready_timeout, processes, upper_profile=args.lidar)
         print('Simulation ready. Use sim.sh teleop / record in another terminal. Ctrl+C stops it.',
               flush=True)
         deadline = time.monotonic() + args.duration if args.duration else None

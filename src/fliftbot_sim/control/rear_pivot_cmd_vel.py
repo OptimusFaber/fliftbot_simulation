@@ -55,7 +55,8 @@ class RearPivotCmdVel(Node):
         wheel_topic = self.get_parameter('wheel_command_topic').value
         steering_topic = self.get_parameter('steering_command_topic').value
         self.pivot_x = float(self.get_parameter('pivot_x').value)
-        self.wheelbase = float(self.get_parameter('wheelbase_m').value)
+        self.nominal_wheelbase = float(self.get_parameter('wheelbase_m').value)
+        self.wheelbase = self.nominal_wheelbase
         self.wheel_radius = float(self.get_parameter('wheel_radius_m').value)
         self.acceleration = float(self.get_parameter('acceleration_mps2').value)
         self.deceleration = float(self.get_parameter('deceleration_mps2').value)
@@ -108,6 +109,15 @@ class RearPivotCmdVel(Node):
             steering_i = msg.name.index('drive_steering_joint')
         except ValueError:
             return
+        try:
+            axle_slide_i = msg.name.index('rear_axle_slide_joint')
+        except ValueError:
+            axle_slide_i = None
+        if axle_slide_i is not None and axle_slide_i < len(msg.position):
+            # The rear axle translates +X relative to the body as forks rise,
+            # shortening the wheelbase from the moving ICR.
+            self.wheelbase = max(
+                0.10, self.nominal_wheelbase - float(msg.position[axle_slide_i]))
         if wheel_i >= len(msg.velocity) or steering_i >= len(msg.position):
             return
         measured_speed = (

@@ -6,6 +6,7 @@
 #   j / l  — stop and select +45 / -45 deg steering
 #   arrows — change speed or steering
 #   w / s  — raise / lower forks
+#   t      — toggle forks down / 6 cm up
 #   k      — stop while retaining steering
 set -eo pipefail
 export PYTHONNOUSERSITE=1
@@ -41,6 +42,7 @@ echo "  k         остановиться, сохранив угол"
 echo "  r         остановиться и сбросить угол"
 echo "  f         сбросить угол, сохранив движение"
 echo "  w / s     поднять / опустить вилы на 1 см"
+echo "  t         переключить вилы вниз / вверх на 6 см"
 echo "  Ctrl+C    выход"
 echo "  Удерживать клавиши не нужно."
 echo ""

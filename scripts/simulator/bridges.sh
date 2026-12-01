@@ -15,7 +15,7 @@ if [[ -z "${SIM_LIDAR}" && -f "${RUNTIME_ENV}" ]]; then
   SIM_LIDAR="$(awk -F= '$1 == "SIM_LIDAR" {print $2; exit}' "${RUNTIME_ENV}")"
 fi
 ODOM_RATE="${ODOM_RATE:-20}"
-SIM_LIDAR="${SIM_LIDAR:-2d}"
+SIM_LIDAR="${SIM_LIDAR:-rplidar_old}"
 export SIM_LIDAR
 export FLIFTBOT_SIM_MODEL="${ROOT}/simulation/models/.runtime/flifltbot/model.sdf"
 if [[ "${ODOM_RATE}" != "10" && "${ODOM_RATE}" != "20" ]]; then
