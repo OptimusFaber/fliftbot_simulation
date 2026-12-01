@@ -1,4 +1,4 @@
-# Snapshot recovered from simulation/maps/bs/world.sdf; original assignment.yaml was absent.
+# Snapshot recovered from simulation/maps/bs_legacy/world.sdf; original assignment.yaml was absent.
 assignment:
 - index: 0
   code: 16367

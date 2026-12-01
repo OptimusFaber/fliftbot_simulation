@@ -1,0 +1,5 @@
+id: bs_new
+name: BS v9 robot compact beams — 84 measured markers
+kind: main
+world: world.sdf
+preview_world: empty.sdf

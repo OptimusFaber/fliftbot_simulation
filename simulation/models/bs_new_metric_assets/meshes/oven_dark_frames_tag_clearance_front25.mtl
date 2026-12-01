@@ -1,0 +1,8 @@
+# Self-contained MTL for Gazebo Sim Ogre/Ogre2 OBJ importer
+newmtl oven_dark_frames_tag_clearance_front25_mat
+Ka 0.09900 0.10450 0.11000
+Kd 0.18000 0.19000 0.20000
+Ks 0.04 0.04 0.04
+Ns 15
+illum 2
+d 1.0

@@ -1,0 +1,6 @@
+newmtl pen_platform_steel
+Ka 0.19 0.34 0.33
+Kd 0.19 0.34 0.33
+Ks 0.02 0.02 0.02
+Ns 12
+illum 2

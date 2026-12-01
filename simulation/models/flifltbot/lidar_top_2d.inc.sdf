@@ -1,6 +1,6 @@
-    <!-- 5 up on 3D: Ø5×3 cm cylinder on 5×5×2 stand. Floor → top = 1.645 m. -->
+    <!-- Legacy RPLidar centered on R_top; foot rests on the 4 x 2 cm bar. -->
     <link name="lidar_top">
-      <pose>1.015 0 1.630 0 0 0</pose>
+      <pose>1.015 0 1.620 0 0 0</pose>
       <inertial>
         <mass>0.3</mass>
         <inertia>

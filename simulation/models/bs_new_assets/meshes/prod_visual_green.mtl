@@ -1,0 +1,8 @@
+# Self-contained MTL for Gazebo Sim Ogre/Ogre2 OBJ importer
+newmtl prod_visual_green_mat
+Ka 0.09900 0.22000 0.17600
+Kd 0.18000 0.40000 0.32000
+Ks 0.04 0.04 0.04
+Ns 15
+illum 2
+d 1.0
