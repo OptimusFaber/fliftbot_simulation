@@ -12,6 +12,7 @@ from matplotlib.patches import Rectangle, Circle
 ROOT=Path(__file__).resolve().parents[3]
 SDF=Path(os.environ.get('FLIFTBOT_RENDER_SDF', ROOT/'simulation/models/flifltbot/model.sdf'))
 OUT=ROOT.parent/'sizes'
+SUFFIX=os.environ.get('FLIFTBOT_RENDER_SUFFIX','')
 model=ET.parse(SDF).getroot().find('model')
 
 def pose(el, path='pose'):
@@ -147,8 +148,8 @@ if model.find("link[@name='lidar_top']") is None:
     ax3=preview.add_axes([.675,.12,.29,.78]);view(ax3,(1,2),'YZ — спереди',(-.62,.62),(-.18,1.85),codes=False)
     preview.text(.5,.04,'W2 — ведущее/рулевое колесо: R = 11.5 см; центр X = 141 см от оси вращения',
                  ha='center',fontsize=12,color='#263238')
-    preview.savefig(OUT/'robot_without_upper_lidar.png',dpi=180,facecolor=preview.get_facecolor())
-    print(OUT/'robot_without_upper_lidar.png')
+    preview.savefig(OUT/f'robot_without_upper_lidar{SUFFIX}.png',dpi=180,facecolor=preview.get_facecolor())
+    print(OUT/f'robot_without_upper_lidar{SUFFIX}.png')
     raise SystemExit(0)
 
 OUT.mkdir(exist_ok=True)
@@ -193,7 +194,7 @@ key=['C1 корпус 64×73×70; C2 крышка 64×73×10; C3 кожух 14×
 'На деталях нанесены коды. Полный размер каждого элемента и центра координат — в перечне.']
 for i,t in enumerate(key):keyax.text(.01,.89-i*.097,t,fontsize=8.1,va='top',wrap=True)
 f.text(.04,.025,'Ось задних колёс — начало координат; +X к корпусу, +Y влево. Размеры, оценённые по фото, отмечены отдельно.',fontsize=10,color='#48545e')
-f.savefig(OUT/'robot_all_dimensions.png',dpi=190,facecolor=f.get_facecolor())
+f.savefig(OUT/f'robot_all_dimensions{SUFFIX}.png',dpi=190,facecolor=f.get_facecolor())
 
 # Upper assembly close-up, codes printed on each part and dimension arrows on the visible cross section.
 upper= [v for v in V if v['name'].startswith(('post_','arm_','crossbar','box3_','frame3_','dephan_','tiller_','cam_')) or v['name']=='body_top_hood']
@@ -214,7 +215,7 @@ wheel_ax.add_patch(Circle((.32,.48),.29,facecolor='#d62828',edgecolor='#15191c',
 wheel_ax.text(.68,.65,'W2',fontsize=10,fontweight='bold',color='#b71c1c',ha='left')
 wheel_ax.text(.68,.32,'R 11.5 см',fontsize=8,color='#263238',ha='left')
 wheel_ax.annotate('',(.32,.77),(.32,.48),arrowprops={'arrowstyle':'<->','color':'#b71c1c','lw':1.2})
-f2.savefig(OUT/'robot_upper_detail_dimensions.png',dpi=190,facecolor=f2.get_facecolor())
+f2.savefig(OUT/f'robot_upper_detail_dimensions{SUFFIX}.png',dpi=190,facecolor=f2.get_facecolor())
 
 # Complete visual component inventory to make small and overlapping details measurable too.
 f3=plt.figure(figsize=(19,22),facecolor='white');f3.suptitle('ПОЛНЫЙ ПЕРЕЧЕНЬ ГЕОМЕТРИИ: КОДЫ, ГАБАРИТЫ И КООРДИНАТЫ ИЗ SDF',fontsize=20,fontweight='bold',y=.985)
@@ -228,7 +229,7 @@ for (r,col),cell in t.get_celld().items():
  if r==0:cell.get_text().set_color('white');cell.get_text().set_weight('bold')
  if r>0 and rows[r-1][0]=='W2' and col==0:cell.get_text().set_color('#b71c1c');cell.get_text().set_weight('bold')
 f3.text(.04,.012,'W2 ведущее/рулевое колесо: R=11.5 см; центр по Ox=141 см от оси вращения.',fontsize=10,color='#263238')
-f3.savefig(OUT/'robot_all_parts_dimension_legend.png',dpi=190,facecolor='white')
+f3.savefig(OUT/f'robot_all_parts_dimension_legend{SUFFIX}.png',dpi=190,facecolor='white')
 
 # Roof plan close-up: show the complete camera opening and camera footprint.
 roof_names={'box3_top_xneg_front_lip','box3_top_xneg_rear','box3_top_xneg_inner',
@@ -238,20 +239,20 @@ roof=[v for v in V if v['name'] in roof_names]
 f4=plt.figure(figsize=(10,8),facecolor='#f7f9fb')
 f4.suptitle('КАМЕРА, СМОТРЯЩАЯ ВВЕРХ — ОТВЕРСТИЕ В КРЫШКЕ',fontsize=17,fontweight='bold',y=.96)
 roofax=f4.add_axes([.10,.12,.80,.75]);roofax.set_aspect('equal');roofax.set_facecolor('white');roofax.grid(True,color='#dce3e8',lw=.6)
-roofax.set_xlim(.98,1.18);roofax.set_ylim(-.38,-.18);roofax.set_xlabel('X (м)');roofax.set_ylabel('Y (м)')
+roofax.set_xlim(1.00,1.25);roofax.set_ylim(-.38,.48);roofax.set_xlabel('X (м)');roofax.set_ylabel('Y (м)')
 for v in roof:
     c=v['center'];s=v['size'];roofax.add_patch(Rectangle((c[0]-s[0]/2,c[1]-s[1]/2),s[0],s[1],
         facecolor=v['color'],edgecolor='#17212b',lw=1.1,alpha=.92))
-hole_x0,hole_x1=1.037,1.117;hole_y0,hole_y1=-.314,-.234
+hole_x0,hole_x1=1.125,1.205;hole_y0,hole_y1=-.314,-.234
 roofax.add_patch(Rectangle((hole_x0,hole_y0),hole_x1-hole_x0,hole_y1-hole_y0,
     fill=False,edgecolor='#c62828',lw=2,linestyle='--',zorder=9))
-roofax.add_patch(Rectangle((1.077-.055/2,-.274-.055/2),.055,.055,
+roofax.add_patch(Rectangle((1.127-.055/2,-.274-.055/2),.055,.055,
     facecolor='#58a6d6',edgecolor='#145477',alpha=.8,lw=1.4,zorder=10))
-roofax.plot(1.077,-.274,'o',color='#ef6c00',ms=5,zorder=11)
+roofax.plot(1.127,-.274,'o',color='#ef6c00',ms=5,zorder=11)
 roofax.text(1.082,-.278,'CAM-up',fontsize=9,color='#103f5c',weight='bold',zorder=12)
 dim(roofax,(hole_x0,hole_y0),(hole_x1,hole_y0),'8 см',(.0,-.013),fs=9)
 dim(roofax,(hole_x1,hole_y0),(hole_x1,hole_y1),'8 см',(.012,0),fs=9)
-roofax.text(.985,-.195,'Синее — камера 5.5×5.5 см; красная рамка — квадратное отверстие 8×8 см.',fontsize=9,
+roofax.text(1.005,.435,'Синее — камера 5.5×5.5 см; красная рамка — квадратное отверстие 8×8 см.',fontsize=9,
             bbox=dict(facecolor='white',edgecolor='none',alpha=.9,pad=2))
-f4.savefig(OUT/'camera_up_aperture.png',dpi=180,facecolor=f4.get_facecolor())
-print(OUT/'robot_all_dimensions.png');print(OUT/'robot_upper_detail_dimensions.png');print(OUT/'robot_all_parts_dimension_legend.png');print(OUT/'camera_up_aperture.png')
+f4.savefig(OUT/f'camera_up_aperture{SUFFIX}.png',dpi=180,facecolor=f4.get_facecolor())
+print(OUT/f'robot_all_dimensions{SUFFIX}.png');print(OUT/f'robot_upper_detail_dimensions{SUFFIX}.png');print(OUT/f'robot_all_parts_dimension_legend{SUFFIX}.png');print(OUT/f'camera_up_aperture{SUFFIX}.png')

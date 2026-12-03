@@ -20,13 +20,15 @@ PARTS = {
     "dephan_stick": ("<!-- DEPHAN_STICK_PARTS_BEGIN -->", "<!-- DEPHAN_STICK_PARTS_END -->"),
 }
 ALIASES = {
-    "2d": "rplidar_old", "rplidar": "rplidar_old", "rplidar_old": "rplidar_old",
+    "2d": "rplidar_old", "rplidar_old": "rplidar_old",
+    "rplidar": "rplidar_box", "rplidar_box": "rplidar_box",
     "dephan": "dephan_stick", "dephan_stick": "dephan_stick", "m360": "dephan_stick",
     "none": "none", "no_top": "none", "no_upper": "none", "without": "none",
     "pandar": "pandar", "pandar40": "pandar", "pandar40p": "pandar",
 }
 SNIPPETS = {
     "rplidar_old": SRC / "lidar_top_2d.inc.sdf",
+    "rplidar_box": SRC / "lidar_top_2d_box.inc.sdf",
     "pandar": SRC / "lidar_top_pandar.inc.sdf",
 }
 
@@ -58,7 +60,7 @@ def _replace_top(text: str, profile: str, rate_hz: int) -> str:
     else:
         snippet_path = SNIPPETS[profile]
         block = snippet_path.read_text(encoding="utf-8")
-        samples = 500 if profile == "rplidar_old" and rate_hz == 10 else 1000
+        samples = 500 if profile in ("rplidar_old", "rplidar_box") and rate_hz == 10 else 1000
         replacements = {"__LIDAR_RATE__": str(rate_hz),
                         "__LIDAR_SAMPLES__": str(samples)}
         if profile == "pandar":
@@ -73,11 +75,11 @@ def _replace_top(text: str, profile: str, rate_hz: int) -> str:
     return assembled
 
 
-def assemble(lidar: str, rate_hz: int = 10) -> Path:
+def assemble(lidar: str, rate_hz: int = 10, output_dir: Path | None = None) -> Path:
     requested = lidar.lower().strip()
     if requested not in ALIASES:
         raise SystemExit("unknown upper configuration; choose none, dephan_stick, "
-                         "rplidar_old or pandar")
+                         "rplidar, rplidar_old or pandar")
     profile = ALIASES[requested]
     if rate_hz not in (10, 20, 25):
         raise SystemExit(f"unsupported lidar rate {rate_hz}; expected 10, 20 or 25 Hz")
@@ -91,19 +93,22 @@ def assemble(lidar: str, rate_hz: int = 10) -> Path:
                               or (name == "rplidar_old" and profile in ("rplidar_old", "pandar")))
     text = _replace_top(text, profile, rate_hz)
 
-    DST.mkdir(parents=True, exist_ok=True)
-    (DST / "model.sdf").write_text(text, encoding="utf-8")
-    shutil.copy2(SRC / "model.config", DST / "model.config")
-    return DST
+    destination = Path(output_dir).resolve() if output_dir else DST
+    destination.mkdir(parents=True, exist_ok=True)
+    (destination / "model.sdf").write_text(text, encoding="utf-8")
+    shutil.copy2(SRC / "model.config", destination / "model.config")
+    return destination
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("lidar", choices=sorted(ALIASES))
     parser.add_argument("--rate", type=int, choices=(10, 20, 25), default=10)
+    parser.add_argument("--output-dir", type=Path,
+                        help="write model elsewhere; useful for previews without touching the live runtime model")
     args = parser.parse_args()
     profile = ALIASES[args.lidar]
-    out = assemble(args.lidar, args.rate)
+    out = assemble(args.lidar, args.rate, args.output_dir)
     print(f"flifltbot upper configuration={profile} rate={args.rate}Hz → {out}")
 
 

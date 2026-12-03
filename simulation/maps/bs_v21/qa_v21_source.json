@@ -1,0 +1,61 @@
+{
+  "base": "BS v20",
+  "version": "BS v21",
+  "copy_from_region_1": {
+    "original_center_m": [
+      71.348022,
+      21.016041
+    ],
+    "target_center_m": [
+      14.85,
+      20.55
+    ],
+    "horizontal_scale": [
+      0.47,
+      0.6
+    ]
+  },
+  "removed_wall_groups": [],
+  "source_machine_preserved": true,
+  "other_models_preserved": true,
+  "checks": {
+    "world_lidar.sdf": {
+      "copied_source_visuals": 24,
+      "copied_source_collisions": 11,
+      "removed_wall_elements": 34,
+      "models": 98,
+      "visuals": 1714,
+      "collisions": 763,
+      "invalid_poses": 0,
+      "markers": 84,
+      "mesh_collisions": 0
+    },
+    "world.sdf": {
+      "copied_source_visuals": 24,
+      "copied_source_collisions": 11,
+      "removed_wall_elements": 34,
+      "models": 98,
+      "visuals": 1714,
+      "collisions": 763,
+      "invalid_poses": 0,
+      "markers": 84,
+      "mesh_collisions": 0
+    },
+    "clone_collision_vs_old_overlap_area_gt_0.003_m2": 0,
+    "nearest_other_box_collision_xy_separation_m": 0.2242
+  },
+  "changed_existing_models": [
+    "v20_real_machine_uneven_wall_stock"
+  ],
+  "exit_cleared_wall_stock_x_span_m": [
+    9.015,
+    15.81
+  ],
+  "wall_groups_before": 36,
+  "wall_groups_after": 32,
+  "limitations": [
+    "An XY-scaled copy (47% x 60%) of the v18 winding station was placed near zone 2 to fit among existing machines; original station in zone 1 remains. The copied machine keeps source height.",
+    "Only the four marked wall-stock groups were removed from the northwest exit. No structural walls were moved.",
+    "Static XML/collision checks passed. Actual Gazebo boot, lidar measurement and forklift navigation not run."
+  ]
+}

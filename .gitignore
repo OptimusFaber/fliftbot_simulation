@@ -36,3 +36,6 @@ Thumbs.db
 /scripts/simulator/tools/preview_bs_lidar_compare.py
 /scripts/simulator/tools/preview_bs_lidar_map.py
 /scripts/simulator/tools/render_dephan_mount_layout.py
+
+# Generated model copies for preview rendering
+/simulation/models/.render_models/

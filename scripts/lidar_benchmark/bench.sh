@@ -20,7 +20,7 @@ case "${1:-help}" in
   ;;
  *)
   echo "bench.sh build"
-  echo "bench.sh record --output NEW/run.jsonl [--duration 42] [--drive]"
-  echo "bench.sh compare NEW/run.jsonl --output NEW/report"
+  echo "bench.sh record --binary-output NEW/lidar_scans.bin --gt-output NEW/gt_trajectory.csv [--duration 42]"
+  echo "bench.sh compare NEW/lidar_scans.bin --output NEW/report"
   ;;
 esac

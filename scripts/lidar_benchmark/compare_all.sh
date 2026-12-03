@@ -3,7 +3,7 @@
 set -euo pipefail
 export PYTHONNOUSERSITE=1
 BENCH_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-RUN="${1:?usage: compare_all.sh RUN.jsonl [OUTPUT_DIR]}"
+RUN="${1:?usage: compare_all.sh lidar_scans.bin|run.jsonl [OUTPUT_DIR]}"
 OUT="${2:-$(dirname "${RUN}")/report}"
 "${BENCH_DIR}/bench.sh" compare "${RUN}" --output "${OUT}"
 for variant in prediction refine combined stable_map; do

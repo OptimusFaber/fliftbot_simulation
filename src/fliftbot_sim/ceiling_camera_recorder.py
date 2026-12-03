@@ -19,15 +19,14 @@ import numpy as np
 import rclpy
 from geometry_msgs.msg import TwistStamped
 from rclpy.node import Node
-from rclpy.qos import HistoryPolicy, QoSProfile, ReliabilityPolicy
+from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import Image
 
 
-SENSOR_QOS = QoSProfile(
-    reliability=ReliabilityPolicy.RELIABLE,
-    history=HistoryPolicy.KEEP_LAST,
-    depth=20,
-)
+# Gazebo camera/image and encoder-like streams may use BEST_EFFORT. A
+# RELIABLE-only subscriber is incompatible with those publishers and silently
+# receives zero samples. SensorDataQoS accepts both best-effort and reliable.
+SENSOR_QOS = qos_profile_sensor_data
 
 
 def _stamp_sec(msg) -> float:

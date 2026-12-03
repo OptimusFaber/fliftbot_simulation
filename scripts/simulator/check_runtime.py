@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Require fresh messages from the complete simulation sensor/control graph."""
 import argparse
+import math
 import os
 from pathlib import Path
 import time
@@ -38,8 +39,13 @@ def wait_for_topics(timeout=60.0, processes=(), upper_profile=None):
     if has_upper:
         topics['/lidar_top/scan'] = LaserScan
     stamps = {name: set() for name in topics}
+    usable_scans = set()
 
     def received(name, msg):
+        if isinstance(msg, LaserScan):
+            if any(math.isfinite(value) and msg.range_min + 1e-4 < value < msg.range_max
+                   for value in msg.ranges):
+                usable_scans.add(name)
         stamp = msg.clock if name == '/clock' else msg.header.stamp
         stamps[name].add((stamp.sec, stamp.nanosec))
         # Two distinct simulation timestamps prove that time is advancing.
@@ -58,10 +64,15 @@ def wait_for_topics(timeout=60.0, processes=(), upper_profile=None):
                 if process.poll() is not None:
                     raise RuntimeError(f'{name} exited with status {process.returncode}')
             rclpy.spin_once(node, timeout_sec=0.2)
-            if all(len(values) >= 2 for values in stamps.values()):
+            if (all(len(values) >= 2 for values in stamps.values())
+                    and all(name in usable_scans for name, kind in topics.items()
+                            if kind is LaserScan)):
                 print('READY: ' + ', '.join(topics), flush=True)
                 return
         missing = [name for name, values in stamps.items() if len(values) < 2]
+        missing.extend(name + ' (no usable ranges; check GPU render engine)'
+                       for name, kind in topics.items()
+                       if kind is LaserScan and name not in usable_scans)
         raise RuntimeError('No advancing data on: ' + ', '.join(missing))
     finally:
         for subscription in subscriptions:

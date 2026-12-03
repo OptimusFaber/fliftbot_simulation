@@ -9,6 +9,10 @@
         </inertia>
       </inertial>
       <visual name="lidar_top_visual">
+        <!-- Keep the housing below the horizontal scan plane. GPU LiDAR uses
+             rendered geometry; centering this cylinder on the ray origin
+             makes every beam return the sensor's 5 cm minimum range. -->
+        <pose>0 0 -0.020 0 0 0</pose>
         <geometry><cylinder><radius>0.025</radius><length>0.03</length></cylinder></geometry>
         <material>
           <ambient>0.18 0.49 0.20 1</ambient>

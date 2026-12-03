@@ -50,10 +50,10 @@ def stop_processes(processes):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('map', nargs='?', default='warehouse',
-                        choices=['warehouse', 'room', 'real_room', 'bs', 'bs_new', 'bs_legacy', 'bs_new_workcell', 'test_polygon',
+                        choices=['warehouse', 'room', 'real_room', 'bs', 'bs_new', 'bs_v21', 'bs_legacy', 'bs_new_workcell', 'test_polygon',
                                  'tver_agro'])
     parser.add_argument('lidar', nargs='?', default='rplidar_old',
-                        choices=['none', 'dephan_stick', 'rplidar_old', 'pandar',
+                        choices=['none', 'dephan_stick', 'rplidar', 'rplidar_old', 'rplidar_box', 'pandar',
                                  '2d', 'dephan', 'no_top'])
     parser.add_argument('--lidar-rate', type=int, default=10, choices=[10, 20, 25])
     parser.add_argument('--odom-rate', type=int, default=20, choices=[10, 20])
@@ -62,7 +62,7 @@ def main():
     parser.add_argument('--duration', type=float, default=0.0,
                         help='Wall seconds after readiness; 0 waits for Ctrl+C')
     args = parser.parse_args()
-    args.lidar = {'2d': 'rplidar_old', 'dephan': 'dephan_stick',
+    args.lidar = {'2d': 'rplidar_old', 'rplidar': 'rplidar_box', 'dephan': 'dephan_stick',
                   'no_top': 'none'}.get(args.lidar, args.lidar)
     if args.lidar_rate == 25 and args.lidar != 'dephan_stick':
         parser.error('25 Hz is supported only for dephan_stick')

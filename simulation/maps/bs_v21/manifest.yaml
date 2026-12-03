@@ -1,0 +1,5 @@
+id: bs_v21
+name: BS v21 — winding machine and clear exit
+kind: main
+world: world.sdf
+preview_world: world.sdf

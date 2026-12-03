@@ -35,7 +35,7 @@ In another terminal, with the same ROS environment:
 | Launch name | Scene |
 |---|---|
 | `bs` | Current measured BS map with 84 markers |
-| `bs_new` | Backward-compatible alias for `bs` |
+| `bs_new` | BS Hybrid v2 map with a winding machine |
 | `bs_legacy` | Previous BS reconstruction from video |
 | `bs_new_workcell` | Measured BS variant with a production workcell |
 | `warehouse` | OpenRobotics warehouse |
@@ -43,7 +43,7 @@ In another terminal, with the same ROS environment:
 | `tver_agro` | Tver Agro map with measured ceiling markers |
 | `test_polygon` | Test area |
 
-The `bs` world uses the geometry and marker coordinates from the former `bs_new` map.
+The `bs_new` world runs separately from the measured `bs` map and contains the new BS Hybrid v2 geometry.
 
 ![BS simulation world](simulation/maps/bs/preview_v6.png)
 

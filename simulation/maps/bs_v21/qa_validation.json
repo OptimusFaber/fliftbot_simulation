@@ -1,0 +1,23 @@
+{
+  "map": "bs_v21",
+  "base_archive": "BS_v21_Gazebo_winder_and_exit.zip",
+  "base_sdf": "world_lidar.sdf",
+  "models": 98,
+  "markers": 84,
+  "marker_ids_match_bs": true,
+  "marker_poses_match_bs": true,
+  "collision_elements": 763,
+  "model_resource_references": 170,
+  "missing_model_resources": 0,
+  "pens": {
+    "source_model": "v12_six_pens",
+    "pallet_collision_boxes_inside_pen_cells": 8,
+    "divider_crossings": 0
+  },
+  "northwest_exit": {
+    "source_removed_wall_stock_groups": 4,
+    "structural_walls_removed": 0
+  },
+  "gazebo_server_load": "direct headless server remained alive until the 30 s watchdog without reported SDF/resource errors; the normal launcher test was blocked by an already-running bs pipeline",
+  "navigation_test": "not run"
+}

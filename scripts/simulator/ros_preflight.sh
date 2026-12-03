@@ -94,6 +94,7 @@ _write_lidar_metadata() {
     pandar) x=1.015; y=0.0; z=1.673 ;;
     dephan|dephan_stick) x=1.376; y=0.301; z=2.104 ;;
     2d|rplidar_old) x=1.015; y=0.0; z=1.620 ;;
+    rplidar|rplidar_box) x=1.1005; y=0.3425; z=1.790 ;;
     none)
       echo "ERROR: no upper lidar selected; top-lidar metadata is not available." >&2
       return 2

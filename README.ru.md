@@ -37,6 +37,7 @@ rosdep install --from-paths . --ignore-src -r -y --rosdistro humble
 
 ```bash
 ./sim.sh up warehouse rplidar_old
+./sim.sh up bs_new rplidar
 ./sim.sh up room dephan_stick --lidar-rate 25
 ./sim.sh up test_polygon none --headless --duration 5
 ./sim.sh maps
@@ -50,7 +51,8 @@ rosdep install --from-paths . --ignore-src -r -y --rosdistro humble
 | Имя запуска | Сцена | Описание |
 |---|---|---|
 | `bs` | [`simulation/maps/bs/world.sdf`](simulation/maps/bs/world.sdf) | Актуальная измеренная модель BS, 84 метки |
-| `bs_new` | карта `bs` | Совместимый alias для старого имени |
+| `bs_new` | [`simulation/maps/bs_new/world.sdf`](simulation/maps/bs_new/world.sdf) | Новая карта BS Hybrid v2 с намоточным станком |
+| `bs_v21` | [`simulation/maps/bs_v21/world.sdf`](simulation/maps/bs_v21/world.sdf) | Намоточный станок и свободный северо-западный выход, 84 метки |
 | `bs_legacy` | [`simulation/maps/bs_legacy/world.sdf`](simulation/maps/bs_legacy/world.sdf) | Прежняя реконструкция BS из видео |
 | `bs_new_workcell` | [`simulation/maps/bs_new_workcell/world.sdf`](simulation/maps/bs_new_workcell/world.sdf) | Версия с производственным участком |
 | `warehouse` | `simulation/maps/warehouse/world.sdf` | Склад OpenRobotics |
@@ -58,7 +60,7 @@ rosdep install --from-paths . --ignore-src -r -y --rosdistro humble
 | `tver_agro` | `simulation/maps/tver_agro/world.sdf` | Сцена Тверь-Агро с измеренными метками |
 | `test_polygon` | `simulation/maps/test_polygon/world.sdf` | Тестовый полигон |
 
-Сцена, которая запускается командой `bs`, использует ту же геометрию, крепления и координаты меток, что и прежняя папка `bs_new`.
+Карта `bs_new` запускается отдельно от измеренной карты `bs` и содержит новую геометрию BS Hybrid v2.
 
 ![Сцена склада BS в Gazebo](simulation/maps/bs/preview_v6.png)
 

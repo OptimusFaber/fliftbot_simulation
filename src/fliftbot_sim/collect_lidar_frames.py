@@ -126,6 +126,12 @@ class LidarFrameCollector(Node):
             'rplidar_old': (
                 'rplidar', 'RPLIDAR', {'x': 1.015, 'y': 0.0, 'z': 1.620},
             ),
+            'rplidar': (
+                'rplidar', 'RPLIDAR', {'x': 1.1005, 'y': 0.3425, 'z': 1.790},
+            ),
+            'rplidar_box': (
+                'rplidar', 'RPLIDAR', {'x': 1.1005, 'y': 0.3425, 'z': 1.790},
+            ),
             'dephan': (
                 'dephan_m360', 'DePHAN_M360',
                 {'x': 1.376, 'y': 0.301, 'z': 2.104},
@@ -144,6 +150,11 @@ class LidarFrameCollector(Node):
                 f'lidar_type must be one of {sorted(lidar_profiles)}, '
                 f'got {selected_lidar!r}')
         lidar_type, lidar_sensor, lidar_position = lidar_profiles[selected_lidar]
+        # PointCloud2 is only required by the simulated 3D Pandar.  The 2D
+        # RPLIDAR profiles publish a LaserScan and should not produce Pandar
+        # fallback warnings just because the generic points topic is silent.
+        self.lidar_type = lidar_type
+        self.UP_POSE = tuple(lidar_position[key] for key in ('x', 'y', 'z')) + (0.0, 0.0, 0.0)
         (self.output_dir / 'lidar.config').write_text(json.dumps({
             'format': 'lidar.config.v1', 'lidar_type': lidar_type,
             'schema': 'fliftbot.component_config.v1', 'component': 'lidar',
@@ -341,9 +352,9 @@ class LidarFrameCollector(Node):
         self.create_timer(5.0, self._check_data)
 
     def _check_data(self):
+        elapsed = time.monotonic() - self._wall_start
         if self.frame_id > 0:
             return
-        elapsed = time.monotonic() - self._wall_start
         missing = []
         if self.latest_scan['left'] is None:
             missing.append('left')
@@ -356,12 +367,19 @@ class LidarFrameCollector(Node):
                 f'No lidar frames yet after {elapsed:.0f}s '
                 f'(missing: {", ".join(missing)}). '
                 'Run ./gazebo.sh and ./bridges.sh.')
-        elif self._clouds_seen == 0:
+        elif self.lidar_type == 'pandar40p' and self._clouds_seen == 0:
             self.get_logger().warn(
                 f'No {self.get_parameter("up_points_topic").value} after '
                 f'{elapsed:.0f}s — falling back to LaserScan. '
                 'Pandar 3D horizon needs PointCloud2 (bridges remap '
                 '/lidar_top/scan/points → /lidar_top/points).')
+        elif self._scans_seen > 0 and self._skipped_empty > 0:
+            self.get_logger().warn(
+                f'Upper LiDAR is configured as {self.lidar_type}; received '
+                f'{self._scans_seen} LaserScan messages but no usable '
+                f'horizon points ({self._skipped_empty} empty scans). '
+                'PointCloud2/Pandar is not expected for this profile; check '
+                'the LaserScan ranges and whether the sensor is occluded.')
 
     def _on_wheel_odom(self, msg: TwistStamped):
         self.latest_wheel_odom = msg
@@ -378,8 +396,12 @@ class LidarFrameCollector(Node):
         self.latest_scan['up'] = msg
         if self._prefer_points:
             return
-        # Wait briefly for PointCloud2 so Pandar does not log the −25° LaserScan slice.
-        if self._clouds_seen == 0 and (time.monotonic() - self._wall_start) < 1.5:
+        # Wait briefly for PointCloud2 so Pandar does not log its −25° slice.
+        if (
+            self.lidar_type == 'pandar40p'
+            and self._clouds_seen == 0
+            and (time.monotonic() - self._wall_start) < 1.5
+        ):
             return
         xy, xyz, intensity, times, channel, t0 = _scan_to_horizon(msg)
         self._save_horizon(xy, xyz, intensity, times, channel, t0, source='scan')

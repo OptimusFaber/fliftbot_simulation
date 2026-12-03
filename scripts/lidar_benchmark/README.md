@@ -36,7 +36,7 @@ ICP — наша реализация, не библиотека CSM. Обраб
 Терминал 2 — пассивная запись ручного заезда (в новом каталоге):
 
 ```bash
-./scripts/lidar_benchmark/bench.sh record --output ../ros-data/results/sim/my_lower_run/run.jsonl --duration 120
+./scripts/lidar_benchmark/bench.sh record --binary-output ../ros-data/results/sim/my_lower_run/lidar_scans.bin --gt-output ../ros-data/results/sim/my_lower_run/gt_trajectory.csv --duration 120
 ```
 
 Терминал 3 — управление:
@@ -48,7 +48,7 @@ ICP — наша реализация, не библиотека CSM. Обраб
 Вместо teleop можно явно выбрать встроенный тестовый маршрут:
 
 ```bash
-./scripts/lidar_benchmark/bench.sh record --output ../ros-data/results/sim/my_auto_run/run.jsonl --duration 42 --drive
+./scripts/lidar_benchmark/bench.sh record --binary-output ../ros-data/results/sim/my_auto_run/lidar_scans.bin --gt-output ../ros-data/results/sim/my_auto_run/gt_trajectory.csv --duration 42 --drive
 ```
 
 `--drive` запускает короткий тест прямого/обратного хода и поворотов в room.
@@ -59,7 +59,7 @@ ICP — наша реализация, не библиотека CSM. Обраб
 Сравнение после окончания записи, симулятор уже не нужен:
 
 ```bash
-./scripts/lidar_benchmark/bench.sh compare ../ros-data/results/sim/my_lower_run/run.jsonl --output ../ros-data/results/sim/my_lower_run/report
+./scripts/lidar_benchmark/bench.sh compare ../ros-data/results/sim/my_lower_run/lidar_scans.bin --output ../ros-data/results/sim/my_lower_run/report
 ```
 
 Команда сама собирает RF2O при первом запуске. Результаты: comparison.png,
@@ -69,7 +69,7 @@ icp_diagnostics.csv и логи RF2O. Время обработки — офла
 устойчивость в длинных коридорах, среди людей или при потере видимости.
 
 Исходный benchmark 2026-11-27:
-`../ros-data/results/sim/lower_benchmark_20261127/run.jsonl`.
+`../ros-data/results/sim/lower_benchmark_20261127/run.jsonl` (legacy JSONL; new recordings use the binary format).
 
 ## Серия маршрутов BS
 

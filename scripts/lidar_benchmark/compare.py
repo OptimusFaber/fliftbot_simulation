@@ -4,7 +4,7 @@ ICP is our point-to-line implementation, not a claim to be the CSM package.
 RF2O left/right use archived MAPIR code; dual is experimental equal-weight
 fusion of body-frame SE(2) increments, not an independent observation.
 """
-import argparse,csv,hashlib,json,math,subprocess,sys,time
+import argparse,csv,hashlib,json,math,struct,subprocess,sys,time
 from pathlib import Path
 from types import SimpleNamespace
 import numpy as np
@@ -73,7 +73,25 @@ class ICP:
   return pose.copy(),rmse,quality,degenerate
 
 def load(path):
- rows=[json.loads(x) for x in path.read_text().splitlines()];gt=np.array([[r['t'],*r['pose']] for r in rows if r['kind']=='gt']);gt=gt[np.argsort(gt[:,0])];gt[:,3]=np.unwrap(gt[:,3])
+ if path.suffix=='.bin':
+  rows=[];record=struct.Struct('<BdfffffH')
+  with path.open('rb') as stream:
+   if stream.read(8)!=b'FLIFTLS1':raise ValueError(f'Bad lidar binary magic in {path}')
+   while True:
+    header=stream.read(record.size)
+    if not header:break
+    if len(header)!=record.size:raise ValueError('Truncated lidar binary header')
+    side,t,amin,ainc,rmin,rmax,scan_time,n=record.unpack(header)
+    if side not in (0,1):raise ValueError(f'Unknown lidar id {side} in {path}')
+    raw=stream.read(4*n)
+    if len(raw)!=4*n:raise ValueError('Truncated lidar binary ranges')
+    ranges=np.frombuffer(raw,dtype='<f4').astype(float);ranges[~np.isfinite(ranges)]=np.nan
+    rows.append(dict(kind='left' if side==0 else 'right',t=t,angle_min=amin,angle_max=amin+ainc*(n-1),ranges=[float(v) if np.isfinite(v) else None for v in ranges]))
+  with (path.parent/'gt_trajectory.csv').open(newline='') as stream:
+   gt=np.array([[float(r['timestamp_sec']),float(r['x_m']),float(r['y_m']),float(r['yaw_rad'])] for r in csv.DictReader(stream)])
+ else:
+  rows=[json.loads(x) for x in path.read_text().splitlines()];gt=np.array([[r['t'],*r['pose']] for r in rows if r['kind']=='gt'])
+ gt=gt[np.argsort(gt[:,0])];gt[:,3]=np.unwrap(gt[:,3])
  l=[r for r in rows if r['kind']=='left'];r=[r for r in rows if r['kind']=='right'];pairs=[];j=0
  for left in l:
   while j<len(r) and r[j]['t']<left['t']-.002:j+=1

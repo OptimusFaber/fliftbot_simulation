@@ -9,7 +9,7 @@
 
     Lower lidars 4A/4B:  measured x = +1.630, y = ±0.370, z = 0.117 m.
     DePHAN lidar 5:      measured forks-down pose x = +1.376, y = +0.301, z = 2.104 m.
-    Up camera:           measured forks-down pose x = +1.077, y = -0.274, z = 1.248 m.
+    Up camera:           forks-down pose x = +1.127, y = -0.274, z = 1.248 m.
     Corpus 6:            0.64 × 0.73 × 0.80, clearance 0.025 (+3 cm toward forks)
     Boards 7/8:          height 0.075, top z = 0.10 (lidar mount face)
     Forks 9A/9B:         length 1.14, width 0.17, gap 0.20, bottom z = 5 cm
@@ -241,12 +241,12 @@
       <!-- 3C: visual hollow + cutouts. Collision stays one solid box (tiny hole
            colliders previously black-screened Ogre). -->
       <collision name="box3_collision">
-        <pose>1.085 0 1.090 0 0 0</pose>
-        <geometry><box><size>0.19 0.71 0.15</size></box></geometry>
+        <pose>1.1005 0.0025 1.090 0 0 0</pose>
+        <geometry><box><size>0.195 0.705 0.15</size></box></geometry>
       </collision>
       <visual name="box3_bottom">
-        <pose>1.085 0 1.020 0 0 0</pose>
-        <geometry><box><size>0.19 0.71 0.01</size></box></geometry>
+        <pose>1.1005 0.0025 1.020 0 0 0</pose>
+        <geometry><box><size>0.195 0.705 0.01</size></box></geometry>
         <material>
           <ambient>0.10 0.12 0.14 1</ambient>
           <diffuse>0.10 0.12 0.14 1</diffuse>
@@ -254,23 +254,23 @@
       </visual>
       <!-- −X face: matching 6 cm centre aperture for the fork camera. -->
       <visual name="box3_back_bottom">
-        <pose>0.995 0 1.0375 0 0 0</pose>
-        <geometry><box><size>0.01 0.71 0.045</size></box></geometry>
+        <pose>1.008 0.0025 1.0375 0 0 0</pose>
+        <geometry><box><size>0.01 0.705 0.045</size></box></geometry>
         <material>
           <ambient>0.10 0.12 0.14 1</ambient>
           <diffuse>0.10 0.12 0.14 1</diffuse>
         </material>
       </visual>
       <visual name="box3_back_top">
-        <pose>0.995 0 1.1425 0 0 0</pose>
-        <geometry><box><size>0.01 0.71 0.045</size></box></geometry>
+        <pose>1.008 0.0025 1.1425 0 0 0</pose>
+        <geometry><box><size>0.01 0.705 0.045</size></box></geometry>
         <material>
           <ambient>0.10 0.12 0.14 1</ambient>
           <diffuse>0.10 0.12 0.14 1</diffuse>
         </material>
       </visual>
       <visual name="box3_back_left">
-        <pose>0.995 0.1925 1.090 0 0 0</pose>
+        <pose>1.008 0.1925 1.090 0 0 0</pose>
         <geometry><box><size>0.01 0.325 0.06</size></box></geometry>
         <material>
           <ambient>0.10 0.12 0.14 1</ambient>
@@ -278,24 +278,24 @@
         </material>
       </visual>
       <visual name="box3_back_right">
-        <pose>0.995 -0.1925 1.090 0 0 0</pose>
-        <geometry><box><size>0.01 0.325 0.06</size></box></geometry>
+        <pose>1.008 -0.190 1.090 0 0 0</pose>
+        <geometry><box><size>0.01 0.32 0.06</size></box></geometry>
         <material>
           <ambient>0.10 0.12 0.14 1</ambient>
           <diffuse>0.10 0.12 0.14 1</diffuse>
         </material>
       </visual>
       <visual name="box3_left">
-        <pose>1.085 0.350 1.090 0 0 0</pose>
-        <geometry><box><size>0.19 0.01 0.15</size></box></geometry>
+        <pose>1.1005 0.350 1.090 0 0 0</pose>
+        <geometry><box><size>0.195 0.01 0.15</size></box></geometry>
         <material>
           <ambient>0.10 0.12 0.14 1</ambient>
           <diffuse>0.10 0.12 0.14 1</diffuse>
         </material>
       </visual>
       <visual name="box3_right">
-        <pose>1.085 -0.350 1.090 0 0 0</pose>
-        <geometry><box><size>0.19 0.01 0.15</size></box></geometry>
+        <pose>1.1005 -0.345 1.090 0 0 0</pose>
+        <geometry><box><size>0.195 0.01 0.15</size></box></geometry>
         <material>
           <ambient>0.10 0.12 0.14 1</ambient>
           <diffuse>0.10 0.12 0.14 1</diffuse>
@@ -303,87 +303,60 @@
       </visual>
       <!-- +X face: two ~6 cm cutouts at y=±0.3025 (cameras look +X) -->
       <visual name="box3_front_bot">
-        <pose>1.175 0 1.0375 0 0 0</pose>
-        <geometry><box><size>0.01 0.71 0.045</size></box></geometry>
+        <pose>1.193 0.0025 1.0375 0 0 0</pose>
+        <geometry><box><size>0.01 0.705 0.045</size></box></geometry>
         <material>
           <ambient>0.10 0.12 0.14 1</ambient>
           <diffuse>0.10 0.12 0.14 1</diffuse>
         </material>
       </visual>
       <visual name="box3_front_top">
-        <pose>1.175 0 1.1425 0 0 0</pose>
-        <geometry><box><size>0.01 0.71 0.045</size></box></geometry>
+        <pose>1.193 0.0025 1.1425 0 0 0</pose>
+        <geometry><box><size>0.01 0.705 0.045</size></box></geometry>
         <material>
           <ambient>0.10 0.12 0.14 1</ambient>
           <diffuse>0.10 0.12 0.14 1</diffuse>
         </material>
       </visual>
       <visual name="box3_front_mid">
-        <pose>1.175 0 1.090 0 0 0</pose>
-        <geometry><box><size>0.01 0.545 0.06</size></box></geometry>
+        <pose>1.193 0.0025 1.090 0 0 0</pose>
+        <geometry><box><size>0.01 0.54 0.06</size></box></geometry>
         <material>
           <ambient>0.10 0.12 0.14 1</ambient>
           <diffuse>0.10 0.12 0.14 1</diffuse>
         </material>
       </visual>
-      <!-- +Z face around the upward camera: 4 x 8 cm open-edge notch
-           centered on camera_up (x=1.077, y=-0.274). -->
+      <!-- +Z face around the upward camera. Box footprint X=1.003..1.198 m;
+           8 x 8 cm square opening centered at camera X=1.127, Y=-0.274 m. -->
       <visual name="box3_top_xneg_front_lip">
-        <pose>1.035 -0.3345 1.160 0 0 0</pose>
-        <geometry><box><size>0.09 0.041 0.01</size></box></geometry>
-        <material>
-          <ambient>0.10 0.12 0.14 1</ambient>
-          <diffuse>0.10 0.12 0.14 1</diffuse>
-        </material>
+        <pose>1.045 -0.332 1.160 0 0 0</pose>
+        <geometry><box><size>0.084 0.036 0.01</size></box></geometry>
+        <material><ambient>0.10 0.12 0.14 1</ambient><diffuse>0.10 0.12 0.14 1</diffuse></material>
       </visual>
       <visual name="box3_top_xneg_rear">
-        <pose>1.035 0.0605 1.160 0 0 0</pose>
-        <geometry><box><size>0.09 0.589 0.01</size></box></geometry>
-        <material>
-          <ambient>0.10 0.12 0.14 1</ambient>
-          <diffuse>0.10 0.12 0.14 1</diffuse>
-        </material>
+        <pose>1.045 0.0605 1.160 0 0 0</pose>
+        <geometry><box><size>0.084 0.589 0.01</size></box></geometry>
+        <material><ambient>0.10 0.12 0.14 1</ambient><diffuse>0.10 0.12 0.14 1</diffuse></material>
       </visual>
       <visual name="box3_top_xneg_inner">
-        <pose>1.0135 -0.274 1.160 0 0 0</pose>
-        <geometry><box><size>0.047 0.08 0.01</size></box></geometry>
-        <material>
-          <ambient>0.10 0.12 0.14 1</ambient>
-          <diffuse>0.10 0.12 0.14 1</diffuse>
-        </material>
+        <pose>1.045 -0.274 1.160 0 0 0</pose>
+        <geometry><box><size>0.084 0.08 0.01</size></box></geometry>
+        <material><ambient>0.10 0.12 0.14 1</ambient><diffuse>0.10 0.12 0.14 1</diffuse></material>
       </visual>
       <visual name="box3_top_xpos">
-        <pose>1.160 0 1.160 0 0 0</pose>
-        <geometry><box><size>0.04 0.71 0.01</size></box></geometry>
-        <material>
-          <ambient>0.10 0.12 0.14 1</ambient>
-          <diffuse>0.10 0.12 0.14 1</diffuse>
-        </material>
+        <pose>1.1825 0.0025 1.160 0 0 0</pose>
+        <geometry><box><size>0.031 0.705 0.01</size></box></geometry>
+        <material><ambient>0.10 0.12 0.14 1</ambient><diffuse>0.10 0.12 0.14 1</diffuse></material>
       </visual>
-      <!-- Continue the square 8 x 8 cm aperture from x=1.08 to x=1.117 m. -->
       <visual name="box3_top_camera_hole_rear">
-        <pose>1.0985 0.0605 1.160 0 0 0</pose>
-        <geometry><box><size>0.037 0.589 0.01</size></box></geometry>
-        <material>
-          <ambient>0.10 0.12 0.14 1</ambient>
-          <diffuse>0.10 0.12 0.14 1</diffuse>
-        </material>
-      </visual>
-      <visual name="box3_top_camera_hole_outer">
-        <pose>1.1285 0.050 1.160 0 0 0</pose>
-        <geometry><box><size>0.023 0.610 0.01</size></box></geometry>
-        <material>
-          <ambient>0.10 0.12 0.14 1</ambient>
-          <diffuse>0.10 0.12 0.14 1</diffuse>
-        </material>
+        <pose>1.127 0.0605 1.160 0 0 0</pose>
+        <geometry><box><size>0.08 0.589 0.01</size></box></geometry>
+        <material><ambient>0.10 0.12 0.14 1</ambient><diffuse>0.10 0.12 0.14 1</diffuse></material>
       </visual>
       <visual name="box3_top_yneg">
-        <pose>1.110 -0.3345 1.160 0 0 0</pose>
-        <geometry><box><size>0.06 0.041 0.01</size></box></geometry>
-        <material>
-          <ambient>0.10 0.12 0.14 1</ambient>
-          <diffuse>0.10 0.12 0.14 1</diffuse>
-        </material>
+        <pose>1.127 -0.332 1.160 0 0 0</pose>
+        <geometry><box><size>0.08 0.036 0.01</size></box></geometry>
+        <material><ambient>0.10 0.12 0.14 1</ambient><diffuse>0.10 0.12 0.14 1</diffuse></material>
       </visual>
 
       <!-- Dataset camera: the only active camera sensor.  The three former
@@ -392,8 +365,8 @@
       <sensor name="camera_up" type="camera">
         <always_on>true</always_on>
         <update_rate>10</update_rate>
-        <!-- Measured from the rear ICR with forks down: x=1.077, y=-0.274, z=1.248 m above floor. base_link is at z=0.10. -->
-        <pose>1.077 -0.274 1.148 0 -1.5708 0</pose>
+        <!-- Forks down: x=1.127, y=-0.274, z=1.248 m above floor. -->
+        <pose>1.127 -0.274 1.148 0 -1.5708 0</pose>
         <topic>camera_up/image</topic>
         <ignition_frame_id>camera_up</ignition_frame_id>
         <camera>
@@ -405,7 +378,7 @@
       <!-- Same cylindrical modules as camera_up; the pair fills the existing
            6 cm apertures on the +X face of the 3C box. -->
       <visual name="cam_forward_left_visual">
-        <pose>1.175 0.3025 1.090 0 1.5708 0</pose>
+        <pose>1.193 0.3025 1.090 0 1.5708 0</pose>
         <geometry><cylinder><radius>0.0275</radius><length>0.03</length></cylinder></geometry>
         <material>
           <ambient>0.15 0.55 1.0 1</ambient>
@@ -414,7 +387,7 @@
         </material>
       </visual>
       <visual name="cam_forward_right_visual">
-        <pose>1.175 -0.3025 1.090 0 1.5708 0</pose>
+        <pose>1.193 -0.3025 1.090 0 1.5708 0</pose>
         <geometry><cylinder><radius>0.0275</radius><length>0.03</length></cylinder></geometry>
         <material>
           <ambient>0.15 0.55 1.0 1</ambient>
@@ -423,7 +396,7 @@
         </material>
       </visual>
       <visual name="cam_fork_center_visual">
-        <pose>0.985 0 1.090 0 -1.5708 0</pose>
+        <pose>1.008 0 1.090 0 -1.5708 0</pose>
         <geometry><cylinder><radius>0.0275</radius><length>0.03</length></cylinder></geometry>
         <material>
           <ambient>0.15 0.55 1.0 1</ambient>
@@ -432,7 +405,7 @@
         </material>
       </visual>
       <visual name="cam_up_visual">
-        <pose>1.077 -0.274 1.148 0 0 0</pose>
+        <pose>1.127 -0.274 1.148 0 0 0</pose>
         <geometry><cylinder><radius>0.0275</radius><length>0.03</length></cylinder></geometry>
         <material>
           <ambient>0.15 0.55 1.0 1</ambient>
