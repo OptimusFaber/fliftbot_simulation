@@ -1,0 +1,78 @@
+{
+  "source": "BS_Hybrid_v1_Gazebo.zip",
+  "model_count_before": 171,
+  "model_count_after": 172,
+  "added_models": [
+    "hybrid_v2_winding_roller_line"
+  ],
+  "modified_existing_models": [
+    "mapped_blue_05_vertical_machine",
+    "mapped_blue_07_machine_cabinet",
+    "mapped_blue_08_machine_north",
+    "mapped_blue_08_machine_south",
+    "mapped_green_02_machine"
+  ],
+  "protected_models": 92,
+  "protected_modified": [],
+  "markers": 84,
+  "pose_errors": [],
+  "missing_mesh_resources": [],
+  "station": {
+    "center_xyz_m": [
+      62.5,
+      25.55,
+      0
+    ],
+    "footprint_m": [
+      4.1,
+      1.72
+    ],
+    "maximum_height_m": 2.255,
+    "new_visuals": 70,
+    "new_collisions": 41,
+    "intersections_with_existing_collisions": [],
+    "overlapping_production_visual_meshes": {},
+    "nearest_preexisting_collision_xy_m": 0.883,
+    "north_wall_clearance_m": 2.934,
+    "range_visible_lidar_z_m": [
+      1.7,
+      1.95,
+      2.2
+    ]
+  },
+  "machine_supports_added": 40,
+  "route_check": {
+    "method": "0.2 m occupancy of SDF collision footprints, approximate protected zone bounding, inflated by 1.05 m; not robot dynamics",
+    "points": {
+      "start_5_6p5": {
+        "clear": true,
+        "component": 7
+      },
+      "west_10_12": {
+        "clear": true,
+        "component": 7
+      },
+      "middle_30_12": {
+        "clear": true,
+        "component": 7
+      },
+      "central_60_12": {
+        "clear": true,
+        "component": 7
+      },
+      "east_95_12": {
+        "clear": true,
+        "component": 7
+      },
+      "north_65_28": {
+        "clear": true,
+        "component": 7
+      }
+    }
+  },
+  "caveats": [
+    "Объекты внутри загонов не изменялись, включая прежний стеллаж с выявленными потенциально неподдерживаемыми полками.",
+    "Объединённые старые OBJ имеют только упрощённые коллизии; гарантия полного отсутствия старых визуальных наложений требует проверки Gazebo.",
+    "Навигационные проверки 2D не учитывают кинематические ограничения и реальные LiDAR-сканы."
+  ]
+}

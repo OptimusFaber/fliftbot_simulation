@@ -1,0 +1,76 @@
+{
+  "source": "BS_Hybrid_v2_Gazebo.zip",
+  "protected_models_unchanged": 92,
+  "markers_unchanged": 84,
+  "unsupported_upper_boxes_removed": [
+    {
+      "model": "production_visual_cardboard",
+      "component": 175,
+      "bounds": [
+        [
+          79.3102098,
+          17.3699796,
+          2.3975
+        ],
+        [
+          80.7720967,
+          18.6530196,
+          3.0225
+        ]
+      ]
+    },
+    {
+      "model": "production_visual_cardboard",
+      "component": 219,
+      "bounds": [
+        [
+          36.9991977,
+          23.1440423,
+          0.135
+        ],
+        [
+          38.3618209,
+          23.2336929,
+          0.215
+        ]
+      ]
+    },
+    {
+      "model": "production_visual_wrapped",
+      "component": 3,
+      "bounds": [
+        [
+          47.4398095,
+          24.156551,
+          2.3975
+        ],
+        [
+          48.8166267,
+          24.730315,
+          3.0225
+        ]
+      ]
+    }
+  ],
+  "orphan_collisions_removed": [
+    "cargo_11",
+    "cargo_44"
+  ],
+  "wall_crate_translations_m": {
+    "mapped_green_01_wall_cartons_1": -0.29,
+    "mapped_green_01_wall_cartons_5": -0.19
+  },
+  "pallet_groups_footed": 155,
+  "floated_short_crates_with_stands": 9,
+  "paper_roll_mounts": 18,
+  "tube_row_supported": 7,
+  "roller_bed_frames_supported": 12,
+  "wood_visual_boxes": 935,
+  "steel_visual_boxes": 194,
+  "collision_geometry_additions": 0,
+  "duplicate_column_collisions_removed": [
+    "wall_column_0",
+    "wall_column_2"
+  ],
+  "note": "Support hardware is visual only, kept inside existing collision envelopes to avoid double collision proxies."
+}

@@ -1,0 +1,29 @@
+{
+  "source": "BS_Hybrid_v3_grounded_Gazebo.zip",
+  "new_version": "BS_Hybrid_v4_realistic",
+  "machine_rebuilds": [
+    "mapped_blue_05_vertical_machine",
+    "mapped_blue_07_machine_cabinet",
+    "mapped_blue_08_machine_north",
+    "mapped_blue_08_machine_south",
+    "mapped_green_02_machine"
+  ],
+  "conveyor_repairs": [
+    "mapped_blue_04_roller_conveyor",
+    "mapped_blue_08_diagonal_roller_line",
+    "mapped_blue_07_transfer_rail"
+  ],
+  "unneeded_braces_removed": 2,
+  "protected_models_untouched": 92,
+  "markers_untouched": 84,
+  "dynamic": false,
+  "notes": [
+    "Model footprints and center poses unchanged for rebuilt production lines",
+    "No global moved cargo, no changes to 12 ovens, 6 pens or 84 fiducial markers",
+    "Actual Gazebo 6 simulation not executed; physical and visual QA offline only"
+  ],
+  "removed_tall_flat_black_panel_components": 1448,
+  "roll_chocks_wall_positions": 15,
+  "removed_unsupported_steel_roller_faces": 30,
+  "new_rails_have_collision": true
+}

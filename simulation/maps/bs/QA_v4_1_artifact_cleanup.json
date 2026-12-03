@@ -1,0 +1,77 @@
+{
+  "base_version": "BS_Hybrid_v4_realistic",
+  "result": "BS_Hybrid_v4_1_no_fragments",
+  "cleanup": [
+    {
+      "model": "production_visual_black",
+      "source_obj": "prod_visual_black_v4_without_tall_orphan_sheets.obj",
+      "clean_obj": "prod_visual_black_v4_1_closed_only.obj",
+      "triangles_before": 1532,
+      "triangles_after": 36,
+      "incomplete_fragments_removed": 724,
+      "orphan_closed_strips_removed": 4,
+      "intact_solids_retained": 3,
+      "loose_triangles_removed": 1496,
+      "bounds_unchanged_under_overall_scene": true,
+      "roundtrip_watertight": true
+    },
+    {
+      "model": "production_visual_steel",
+      "source_obj": "prod_visual_steel_v4_clean_unsupported_rollers.obj",
+      "clean_obj": "prod_visual_steel_v4_1_closed_only.obj",
+      "triangles_before": 4376,
+      "triangles_after": 4316,
+      "incomplete_fragments_removed": 6,
+      "orphan_closed_strips_removed": 0,
+      "intact_solids_retained": 177,
+      "loose_triangles_removed": 60,
+      "bounds_unchanged_under_overall_scene": true,
+      "roundtrip_watertight": true
+    }
+  ],
+  "changed_SDF_models": [
+    "production_visual_steel",
+    "production_visual_black"
+  ],
+  "protected_models_count": 92,
+  "protected_models_modified": 0,
+  "marker_count": 84,
+  "collision_geometry_modified": false,
+  "dynamic_added": false,
+  "active_resource_missing": [],
+  "production_mesh_manifold_QA": {
+    "production_visual_black": {
+      "total_components": 3,
+      "non_watertight_components": 0
+    },
+    "production_visual_steel": {
+      "total_components": 177,
+      "non_watertight_components": 0
+    },
+    "production_visual_cardboard": {
+      "total_components": 1354,
+      "non_watertight_components": 0
+    },
+    "production_visual_cardboard_light": {
+      "total_components": 1125,
+      "non_watertight_components": 0
+    },
+    "production_visual_paper": {
+      "total_components": 19,
+      "non_watertight_components": 0
+    },
+    "production_visual_green": {
+      "total_components": 60,
+      "non_watertight_components": 0
+    },
+    "production_visual_green_dark": {
+      "total_components": 46,
+      "non_watertight_components": 0
+    },
+    "production_visual_wrapped": {
+      "total_components": 90,
+      "non_watertight_components": 0
+    }
+  },
+  "note": "Removed open fragments left by earlier per-face cleanup. Does not verify every construction contact or run Gazebo."
+}

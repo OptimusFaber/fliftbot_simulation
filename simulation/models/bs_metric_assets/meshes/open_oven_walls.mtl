@@ -1,0 +1,8 @@
+# Self-contained MTL for Gazebo Sim Ogre/Ogre2 OBJ importer
+newmtl open_oven_walls_mat
+Ka 0.38500 0.39050 0.39600
+Kd 0.70000 0.71000 0.72000
+Ks 0.04 0.04 0.04
+Ns 15
+illum 2
+d 1.0

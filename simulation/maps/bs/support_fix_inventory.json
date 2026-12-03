@@ -1,0 +1,37 @@
+{
+  "mapped_blue_05_vertical_machine": {
+    "supports_added": 8,
+    "original_footprint_m": [
+      3.69,
+      1.77
+    ]
+  },
+  "mapped_blue_07_machine_cabinet": {
+    "supports_added": 8,
+    "original_footprint_m": [
+      5.61,
+      4.19
+    ]
+  },
+  "mapped_blue_08_machine_north": {
+    "supports_added": 8,
+    "original_footprint_m": [
+      5.5,
+      2.98
+    ]
+  },
+  "mapped_blue_08_machine_south": {
+    "supports_added": 8,
+    "original_footprint_m": [
+      5.56,
+      2.81
+    ]
+  },
+  "mapped_green_02_machine": {
+    "supports_added": 8,
+    "original_footprint_m": [
+      4.13,
+      2.87
+    ]
+  }
+}

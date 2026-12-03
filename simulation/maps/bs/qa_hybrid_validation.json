@@ -1,0 +1,36 @@
+{
+  "source": "BS_map_bs_portable.zip",
+  "protected_model_count": 92,
+  "all_protected_unchanged": true,
+  "marker_count": 84,
+  "model_count_before": 172,
+  "model_count_after": 171,
+  "sdf_pose_errors": 0,
+  "missing_mesh_references": 0,
+  "remaining_mesh_collisions": 0,
+  "resource_refs": 106,
+  "virtual_lidar_2d_slice_bbox_approx": {
+    "1.7": {
+      "occupied_cells_original": 49099,
+      "occupied_cells_hybrid": 47001,
+      "delta_union_percent": 7.9,
+      "added_m2_approx": 9.26,
+      "removed_m2_approx": 30.24
+    },
+    "1.95": {
+      "occupied_cells_original": 44362,
+      "occupied_cells_hybrid": 43284,
+      "delta_union_percent": 2.5,
+      "added_m2_approx": 0.16,
+      "removed_m2_approx": 10.94
+    },
+    "2.2": {
+      "occupied_cells_original": 39020,
+      "occupied_cells_hybrid": 38030,
+      "delta_union_percent": 2.54,
+      "added_m2_approx": 0.0,
+      "removed_m2_approx": 9.9
+    }
+  },
+  "note": "Срезы основаны на ортопроекции bounding boxes SDF/OBJ, это НЕ симуляция лучей Ignition Gazebo. Проверка физики и распознавания маркеров требуется в Gazebo."
+}

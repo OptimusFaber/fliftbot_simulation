@@ -1,3 +1,14 @@
-# BS new
+# BS
 
-This map is the `BS_v9_robot_compact_beams_84_FULL` world. Its geometry, beam supports, textures, and other scene contents are taken from that archive. The 84 marker XY positions and measured heights are updated from the LiDAR `labels2coords.json`; oven markers and pen markers (IDs 66–86) are 6 × 6 cm. Marker 87 has no measured height and retains its v9 height.
+Источник: `BS_Hybrid_v4_1_clean_OBJ_Gazebo.zip`, BS Hybrid v4.1.
+
+Запуск: `./sim.sh up bs rplidar`. Используется актуальный робот репозитория. Ресурсы карты изолированы в `simulation/models/bs_metric_assets`.
+
+Для совместимости с Ogre2 в пяти активных OBJ добавлены нормали граней и убраны вырожденные UV; в двух мешах black/steel исправлены ссылки на материалы. Координаты вершин и грани сохранены.
+
+
+## Тестовая расстановка сушек
+
+- В `bs` добавлены 5 парных дверей на загрузочной стороне (+Y); секция с метками оставлена открытой.
+- Добавлены 4 высокие палеты на разной глубине: Y=9.2, 6.5, 3.5 и 1.0 м.
+- Из объединённого стального визуального меша удалена одиночная стойка `machine_extra_05_028` (X=55.7139, Y=26.3125); соседние элементы стеллажа сохранены.

@@ -1,0 +1,8 @@
+# Self-contained MTL for Gazebo Sim Ogre/Ogre2 OBJ importer
+newmtl robot_fence_posts_mat
+Ka 0.13200 0.16500 0.16500
+Kd 0.24000 0.30000 0.30000
+Ks 0.04 0.04 0.04
+Ns 15
+illum 2
+d 1.0

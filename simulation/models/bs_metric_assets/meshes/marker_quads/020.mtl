@@ -1,0 +1,7 @@
+newmtl tag_020
+Ka 0.70 0.70 0.70
+Kd 1.0 1.0 1.0
+Ks 0.00 0.00 0.00
+illum 1
+d 1.0
+map_Kd textures/020.png

@@ -1,0 +1,577 @@
+{
+  "sdf_model_count": 175,
+  "visual_component_count": 6347,
+  "mesh_components": {
+    "open_oven_walls_tag_clearance_front25.obj": {
+      "parts": 288,
+      "verts": 1152,
+      "faces": 576
+    },
+    "oven_dark_frames_tag_clearance_front25.obj": {
+      "parts": 216,
+      "verts": 864,
+      "faces": 432
+    },
+    "pen_posts_extended_84_left20.obj": {
+      "parts": 216,
+      "verts": 864,
+      "faces": 432
+    },
+    "pen_steel_frames_extended_84_left20_no_upper_rails.obj": {
+      "parts": 324,
+      "verts": 1296,
+      "faces": 648
+    },
+    "robot_fence_posts_compact_v9.obj": {
+      "parts": 42,
+      "verts": 168,
+      "faces": 84
+    },
+    "robot_wire_visual_compact_v9.obj": {
+      "parts": 546,
+      "verts": 2184,
+      "faces": 1092
+    },
+    "robot_arm_yellow.obj": {
+      "parts": 24,
+      "verts": 96,
+      "faces": 48
+    },
+    "robot_arm_base.obj": {
+      "parts": 20,
+      "verts": 98,
+      "faces": 60
+    },
+    "prod_visual_cardboard_markupclean_pen_clear_collisionclean_hybrid_grounded_qa_grounded.obj": {
+      "parts": 1354,
+      "verts": 10832,
+      "faces": 16248
+    },
+    "prod_visual_cardboard_light_markupclean_pen_clear_collisionclean_hybrid_grounded.obj": {
+      "parts": 1125,
+      "verts": 29352,
+      "faces": 57596
+    },
+    "prod_visual_cardboard_dark_pen_clear_collisionclean.obj": {
+      "parts": 3336,
+      "verts": 13344,
+      "faces": 6672
+    },
+    "prod_visual_paper_markupclean_latest_user_red_collisionclean.obj": {
+      "parts": 510,
+      "verts": 2832,
+      "faces": 1888
+    },
+    "prod_visual_wrapped_collisionclean_hybrid_grounded_qa_grounded.obj": {
+      "parts": 90,
+      "verts": 720,
+      "faces": 1080
+    },
+    "prod_visual_steel_v4_clean_unsupported_rollers.obj": {
+      "parts": 1536,
+      "verts": 7282,
+      "faces": 4376
+    },
+    "prod_visual_black_v4_without_tall_orphan_sheets.obj": {
+      "parts": 766,
+      "verts": 3064,
+      "faces": 1532
+    },
+    "prod_visual_green_markupclean_collisionclean_no_isolated_8_posts.obj": {
+      "parts": 360,
+      "verts": 1440,
+      "faces": 720
+    },
+    "prod_visual_green_dark_markupclean_latest_user_red_collisionclean.obj": {
+      "parts": 276,
+      "verts": 1104,
+      "faces": 552
+    },
+    "prod_visual_red_collisionclean.obj": {
+      "parts": 42,
+      "verts": 168,
+      "faces": 84
+    },
+    "prod_visual_blue_collisionclean.obj": {
+      "parts": 6,
+      "verts": 24,
+      "faces": 12
+    },
+    "wall_columns_visual.obj": {
+      "parts": 174,
+      "verts": 696,
+      "faces": 348
+    },
+    "002.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "003.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "004.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "005.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "006.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "007.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "008.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "009.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "010.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "011.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "012.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "013.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "014.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "015.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "016.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "017.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "018.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "019.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "020.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "021.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "022.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "023.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "024.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "025.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "026.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "027.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "028.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "029.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "030.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "031.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "032.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "033.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "034.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "035.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "036.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "037.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "038.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "039.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "040.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "041.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "042.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "043.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "045.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "046.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "047.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "048.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "049.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "051.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "052.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "053.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "054.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "055.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "056.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "057.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "058.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "059.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "060.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "061.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "062.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "063.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "064.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "065.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "066.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "067.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "068.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "069.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "070.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "071.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "072.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "073.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "074.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "075.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "076.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "077.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "078.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "079.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "080.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "081.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "082.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "083.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "084.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "085.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "086.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "087.obj": {
+      "parts": 1,
+      "verts": 4,
+      "faces": 2
+    },
+    "pen_platforms_light_steel.obj": {
+      "parts": 612,
+      "verts": 1836,
+      "faces": 612
+    },
+    "pen_platforms_light_cargo.obj": {
+      "parts": 72,
+      "verts": 216,
+      "faces": 72
+    },
+    "hybrid_v3_wood_runners.obj": {
+      "parts": 935,
+      "verts": 7480,
+      "faces": 11220
+    },
+    "hybrid_v4_braces_only_other_machines.obj": {
+      "parts": 192,
+      "verts": 1536,
+      "faces": 2304
+    }
+  },
+  "contact_pairs": 16798,
+  "ungrounded_clusters_count": 1,
+  "ungrounded_clusters": [
+    {
+      "n": 12,
+      "zmin": 1.07,
+      "bounds": [
+        [
+          28.32,
+          18.03,
+          1.07
+        ],
+        [
+          29.16,
+          18.91,
+          1.41
+        ]
+      ],
+      "names": [
+        "confirmed_robot_arm_base"
+      ],
+      "examples": [
+        "visual_mesh__8",
+        "visual_mesh__9",
+        "visual_mesh__10",
+        "visual_mesh__11",
+        "visual_mesh__12"
+      ]
+    }
+  ],
+  "model_overlaps": []
+}

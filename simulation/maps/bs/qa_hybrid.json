@@ -1,0 +1,193 @@
+{
+  "source_file": "BS_map_bs_portable.zip",
+  "source_sha256": "04e3a0dab471eb7f49a39bdc492a69fd3ac4a6d83febdb1d59a2a060a4e6675f",
+  "protected_models": 92,
+  "markers": 84,
+  "protected_equal": true,
+  "modified_machine_models": [
+    {
+      "name": "mapped_blue_05_vertical_machine",
+      "footprint_m": [
+        3.73,
+        1.81
+      ],
+      "old_visuals": "replaced",
+      "new_visuals": 24,
+      "new_collisions": 9
+    },
+    {
+      "name": "mapped_blue_07_machine_cabinet",
+      "footprint_m": [
+        5.65,
+        4.23
+      ],
+      "old_visuals": "replaced",
+      "new_visuals": 29,
+      "new_collisions": 9
+    },
+    {
+      "name": "mapped_blue_08_machine_north",
+      "footprint_m": [
+        5.54,
+        3.02
+      ],
+      "old_visuals": "replaced",
+      "new_visuals": 29,
+      "new_collisions": 9
+    },
+    {
+      "name": "mapped_blue_08_machine_south",
+      "footprint_m": [
+        5.6,
+        2.85
+      ],
+      "old_visuals": "replaced",
+      "new_visuals": 29,
+      "new_collisions": 9
+    },
+    {
+      "name": "mapped_green_02_machine",
+      "footprint_m": [
+        4.17,
+        2.91
+      ],
+      "old_visuals": "replaced",
+      "new_visuals": 25,
+      "new_collisions": 9
+    }
+  ],
+  "floating_candidates_anchored_or_supported": [
+    {
+      "index": 107,
+      "center": [
+        58.88,
+        19.59
+      ],
+      "base_before": 2.397,
+      "base_after": null,
+      "delta_z": 0.0,
+      "action": "remove_unsupported_duplicate"
+    },
+    {
+      "index": 108,
+      "center": [
+        58.88,
+        21.32
+      ],
+      "base_before": 2.397,
+      "base_after": null,
+      "delta_z": 0.0,
+      "action": "remove_unsupported_duplicate"
+    },
+    {
+      "index": 0,
+      "center": [
+        48.13,
+        22.79
+      ],
+      "base_before": 1.657,
+      "base_after": null,
+      "delta_z": 0.0,
+      "action": "remove_unsupported_duplicate"
+    },
+    {
+      "index": 437,
+      "center": [
+        70.65,
+        21.49
+      ],
+      "base_before": 1.657,
+      "base_after": null,
+      "delta_z": 0.0,
+      "action": "remove_unsupported_duplicate"
+    },
+    {
+      "index": 438,
+      "center": [
+        72.53,
+        22.93
+      ],
+      "base_before": 1.657,
+      "base_after": null,
+      "delta_z": 0.0,
+      "action": "remove_unsupported_duplicate"
+    },
+    {
+      "index": 439,
+      "center": [
+        74.41,
+        21.49
+      ],
+      "base_before": 1.657,
+      "base_after": 1.657,
+      "delta_z": 0.0,
+      "action": "add_lower_stack"
+    },
+    {
+      "index": 578,
+      "center": [
+        78.16,
+        18.01
+      ],
+      "base_before": 1.657,
+      "base_after": null,
+      "delta_z": 0.0,
+      "action": "remove_unsupported_duplicate"
+    },
+    {
+      "index": 723,
+      "center": [
+        80.04,
+        18.01
+      ],
+      "base_before": 1.657,
+      "base_after": null,
+      "delta_z": 0.0,
+      "action": "remove_unsupported_duplicate"
+    },
+    {
+      "index": 725,
+      "center": [
+        81.92,
+        18.01
+      ],
+      "base_before": 1.657,
+      "base_after": null,
+      "delta_z": 0.0,
+      "action": "remove_unsupported_duplicate"
+    },
+    {
+      "index": 3,
+      "center": [
+        48.13,
+        24.44
+      ],
+      "base_before": 1.655,
+      "base_after": null,
+      "delta_z": 0.0,
+      "action": "remove_unsupported_duplicate"
+    },
+    {
+      "index": 23,
+      "center": [
+        70.65,
+        22.93
+      ],
+      "base_before": 1.655,
+      "base_after": null,
+      "delta_z": 0.0,
+      "action": "remove_unsupported_duplicate"
+    }
+  ],
+  "legacy_collision_components_total": 574,
+  "legacy_collision_clusters": 246,
+  "legacy_added_collision_boxes": 246,
+  "legacy_collision_by_category": {
+    "cargo": 190,
+    "machine": 56
+  },
+  "wall_columns_collider_boxes": 29,
+  "total_models": 171,
+  "total_vis": 1268,
+  "total_coll": 499
+}

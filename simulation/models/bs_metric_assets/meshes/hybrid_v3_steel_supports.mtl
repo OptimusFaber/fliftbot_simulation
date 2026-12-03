@@ -1,0 +1,4 @@
+newmtl grounded_steel
+Kd 0.24 0.3 0.3
+Ka 0.24 0.3 0.3
+Ns 10

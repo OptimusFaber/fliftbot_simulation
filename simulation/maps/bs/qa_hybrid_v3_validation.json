@@ -1,0 +1,49 @@
+{
+  "source_exact": "BS_Hybrid_v2_Gazebo.zip",
+  "result_world": "BS_Hybrid_v3_grounded/world.sdf",
+  "models_original": 172,
+  "models_result": 174,
+  "new_models": [
+    "hybrid_v3_machine_braces",
+    "hybrid_v3_pallet_footings"
+  ],
+  "modified_models": [
+    "hybrid_legacy_collisions_cargo",
+    "mapped_green_01_wall_cartons_1",
+    "mapped_green_01_wall_cartons_5",
+    "production_visual_cardboard",
+    "production_visual_wrapped",
+    "wall_column_collision"
+  ],
+  "protected_models_canonical_equal": 92,
+  "reference_markers_unchanged": 84,
+  "all_original_models_preserved": true,
+  "orphan_visual_parts_original": 363,
+  "orphan_visual_parts_result": 1,
+  "last_detected_cluster": "confirmed_robot_arm_base: top ring z=1.07-1.41 m sits on lower body z=0.0-1.10 m; surface/mesh decomposition false-positive",
+  "intermodel_collision_overlap_original": 5,
+  "intermodel_collision_overlap_result_all_nonhall_models": 0,
+  "critical_interpenetrations_model_visual_bbox": 0,
+  "removed_unsupported_cargo_visuals": 3,
+  "removed_old_cargo_collision_proxies": [
+    "cargo_11",
+    "cargo_44"
+  ],
+  "pallet_stacks_new_runners": 155,
+  "metal_roll_cradle_mounts": 18,
+  "roller_lines_supported": 12,
+  "wooden_support_boxes_in_single_aggregate_obj": 935,
+  "metal_support_boxes_in_single_aggregate_obj": 194,
+  "additional_active_visual_mesh_models": 2,
+  "new_collision_meshes": 0,
+  "all_sdf_pose_errors": [],
+  "missing_active_meshes": [],
+  "mesh_uri_count": 108,
+  "notes": [
+    "Visual support feet have no separate collision shape to avoid duplicating legacy static collision proxies.",
+    "AABB component/contact graph with 5.5 cm tolerance; not an exact watertight surface intersection test.",
+    "Collision penetration uses oriented 2D footprints and vertical overlap > 5 cm, excludes the hall floor/walls; all other model pairs included.",
+    "Protected ovens, pens, 84 markers and supports are semantically unchanged; no new supports were placed within the pen or oven footprint.",
+    "Ignition Gazebo Fortress runtime / LiDAR and navigation have NOT been executed; use for validation before production experiments."
+  ]
+}

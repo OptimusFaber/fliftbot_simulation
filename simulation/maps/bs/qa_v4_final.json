@@ -1,0 +1,49 @@
+{
+  "version": "BS_Hybrid_v4_realistic",
+  "source_model_count": 174,
+  "result_model_count": 175,
+  "source_visual_primitives": 1380,
+  "result_visual_primitives": 1643,
+  "source_collision_primitives": 576,
+  "result_collision_primitives": 593,
+  "protected_models": 92,
+  "protected_models_changed": [],
+  "markers": 84,
+  "changed_sdf_models": [
+    "production_visual_steel",
+    "production_visual_black",
+    "mapped_blue_04_roller_conveyor",
+    "mapped_blue_05_vertical_machine",
+    "mapped_blue_07_machine_cabinet",
+    "mapped_blue_07_transfer_rail",
+    "mapped_blue_08_diagonal_roller_line",
+    "mapped_blue_08_machine_north",
+    "mapped_blue_08_machine_south",
+    "mapped_green_02_machine",
+    "hybrid_v3_machine_braces"
+  ],
+  "new_models": [
+    "hybrid_v4_roll_cradles"
+  ],
+  "missing_active_meshes": 0,
+  "collision_meshes": 0,
+  "malformed_poses": [],
+  "audit_ungrounded_clusters": 1,
+  "ungrounded_cluster_names": [
+    [
+      "confirmed_robot_arm_base"
+    ]
+  ],
+  "intermodel_collision_intersections_nonprotected": 0,
+  "significant_model_visual_overlap_pairs_nonprotected": 0,
+  "removed_flat_black_sheet_components": 1448,
+  "removed_unsupported_steel_roller_faces": 30,
+  "wall_roll_cradle_positions": 15,
+  "machine_rebuilt_count": 5,
+  "notes": [
+    "The single ungrounded cluster is a split-piece in protected robot arm base; it is not changed.",
+    "AABB-based collision and contact analysis is not a full surface-level mechanical verification.",
+    "No actual Ignition Gazebo Fortress runtime or LiDAR raycast has been executed.",
+    "Visible shaft-to-frame, pallet-to-cargo and other intentional constructive contacts are retained."
+  ]
+}
