@@ -50,7 +50,7 @@ def stop_processes(processes):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('map', nargs='?', default='warehouse',
-                        choices=['warehouse', 'room', 'real_room', 'bs', 'bs_new', 'bs_v21', 'bs_legacy', 'bs_new_workcell', 'test_polygon',
+                        choices=['warehouse', 'room', 'real_room', 'bs', 'test_polygon',
                                  'tver_agro'])
     parser.add_argument('lidar', nargs='?', default='rplidar_old',
                         choices=['none', 'dephan_stick', 'rplidar', 'rplidar_old', 'rplidar_box', 'pandar',

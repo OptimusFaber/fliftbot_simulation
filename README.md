@@ -34,18 +34,15 @@ In another terminal, with the same ROS environment:
 
 | Launch name | Scene |
 |---|---|
-| `bs` | Current measured BS map with 84 markers |
-| `bs_new` | BS Hybrid v2 map with a winding machine |
-| `bs_legacy` | Previous BS reconstruction from video |
-| `bs_new_workcell` | Measured BS variant with a production workcell |
+| `bs` | BS Hybrid v4.1 clean OBJ, 84 markers |
 | `warehouse` | OpenRobotics warehouse |
 | `room` | Measured room; `real_room` is a compatibility alias |
 | `tver_agro` | Tver Agro map with measured ceiling markers |
 | `test_polygon` | Test area |
 
-The `bs_new` world runs separately from the measured `bs` map and contains the new BS Hybrid v2 geometry.
+The `bs` world uses BS Hybrid v4.1 clean OBJ with 84 markers.
 
-![BS simulation world](simulation/maps/bs/preview_v6.png)
+![BS simulation world](simulation/maps/bs/map_preview.png)
 
 More map previews and metadata are in the [map catalog](simulation/maps/README.md).
 

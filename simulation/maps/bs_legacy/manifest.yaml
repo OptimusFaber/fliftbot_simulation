@@ -1,5 +1,0 @@
-id: bs_legacy
-name: BS legacy reconstruction
-kind: main
-world: world.sdf
-preview_world: empty.sdf

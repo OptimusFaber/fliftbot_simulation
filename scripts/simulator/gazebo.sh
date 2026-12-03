@@ -13,7 +13,7 @@ export PYTHONNOUSERSITE=1
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
-MAPS=(warehouse room bs bs_new bs_v21 bs_legacy bs_new_workcell tver_agro test_polygon)
+MAPS=(warehouse room bs tver_agro test_polygon)
 LIDARS=(none dephan_stick rplidar_old rplidar_box pandar)
 
 usage() {
@@ -24,11 +24,7 @@ Usage: ./fliftbot_simulation/scripts/simulator/gazebo.sh [map] [lidar]
 Maps / карты:
   warehouse        OpenRobotics склад (default)
   room             измеренная комната GT
-  bs               актуальная измеренная карта BS (84 метки)
-  bs_new           новая карта BS Hybrid v2 из BS_Hybrid_v2_Gazebo.zip
-  bs_v21           V21: намоточный станок и свободный выход (84 метки)
-  bs_legacy        прежняя реконструкция BS из видео
-  bs_new_workcell  отдельная версия с производственным участком
+  bs               BS Hybrid v4.1 clean OBJ (84 метки)
   tver_agro        Тверь-Агро, карта по плану и видео
   test_polygon     тестовый полигон
 
@@ -88,7 +84,7 @@ while [[ $# -gt 0 ]]; do
         --odom-rate) ODOM_RATE="$2" ;;
       esac
       shift 2 ;;
-    warehouse|warehouse.sdf|bs|bs.sdf|bs_new|bs_new.sdf|bs_v21|bs_v21.sdf|bs_legacy|bs_legacy.sdf|bs_new_workcell|bs_new_workcell.sdf|room|room.sdf|real_room|real_room.sdf|tver_agro|tver_agro.sdf|test_polygon|test_polygon.sdf)
+    warehouse|warehouse.sdf|bs|bs.sdf|room|room.sdf|real_room|real_room.sdf|tver_agro|tver_agro.sdf|test_polygon|test_polygon.sdf)
       MAP="$(normalize_map "$1")"; shift ;;
     none|no_top|no_upper|without|2d|dephan|dephan_m360|m360|dephan_stick|pandar|pandar40|pandar40p|hesai|current|up|small|rplidar|rplidar_old|rplidar_box)
       LIDAR="$(normalize_lidar "$1")"; shift ;;

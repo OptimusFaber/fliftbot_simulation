@@ -52,7 +52,7 @@ Usage: ./sim.sh COMMAND [arguments]
   maps                          List all maps and calibration worlds
   gazebo|bridges                Separate terminals (compatible old workflow)
 
-Maps: warehouse, room (alias real_room), bs (measured BS), bs_new (BS Hybrid v2), bs_v21 (winding machine + clear exit), bs_legacy, bs_new_workcell, tver_agro, test_polygon
+Maps: warehouse, room (alias real_room), bs (BS Hybrid v4.1), tver_agro, test_polygon
 Upper config: none, dephan_stick, rplidar (platform mount), rplidar_old, pandar.
 Defaults: warehouse / rplidar_old / 10 Hz / odom 20 Hz.
 EOF
